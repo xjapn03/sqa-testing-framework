@@ -1,0 +1,53 @@
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { trello } from "../shared/client.js";
+import { cardSchema } from "../shared/schemas.js";
+import { createCard, deleteCard, createLabel, deleteLabel } from "../shared/helpers.js";
+
+describe("[MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional", () => {
+  let card;
+  let label;
+
+  // Precondicion: tarjeta y label creadas en el mismo tablero
+  beforeAll(async () => {
+    card = await createCard();
+    label = await createLabel(card.idBoard);
+  });
+
+  // Limpieza
+  afterAll(async () => {
+    await deleteCard(card.id);
+    await deleteLabel(label.id);
+  });
+
+  it("vincula la label a la tarjeta y el vinculo persiste", async () => {
+    // Accion
+    const putRes = await trello.put(`cards/${card.id}`, { idLabels: label.id });
+    const updated = await putRes.json();
+
+    // Validacion: GET de la tarjeta
+    const getRes = await trello.get(`cards/${card.id}`);
+    const fetched = await getRes.json();
+
+    // 1. Status code
+    expect(putRes.status).toBe(200);
+    expect(getRes.status).toBe(200);
+
+    // 2. Body
+    expect(updated.id).toBe(card.id);
+    expect(updated.idLabels).toEqual([label.id]);
+    expect(updated.labels).toHaveLength(1);
+    expect(updated.labels[0].id).toBe(label.id);
+    expect(updated.labels[0].name).toBe(label.name);
+    expect(updated.labels[0].color).toBe("green");
+
+    // 3. Schema
+    expect(cardSchema.safeParse(updated).success).toBe(true);
+    expect(cardSchema.safeParse(fetched).success).toBe(true);
+
+    // 4. Integridad de datos: la label sigue vinculada y pertenece al mismo tablero
+    expect(fetched.idLabels).toContain(label.id);
+    expect(fetched.labels[0].idBoard).toBe(card.idBoard);
+    expect(fetched.name).toBe(card.name);
+    expect(fetched.closed).toBe(false);
+  });
+});
