@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "test": "vitest run",
-  "test:report": "vitest run --reporter=default --reporter=json --outputFile=reports/results.json"
+    "test": "vitest run",
+    "test:report": "vitest run --reporter=default --reporter=json --outputFile=reports/results.json"
   },
   "keywords": [],
   "author": "",

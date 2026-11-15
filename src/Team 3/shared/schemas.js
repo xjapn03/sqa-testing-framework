@@ -19,3 +19,13 @@ export const cardSchema = z.object({
   url: z.string(),
   shortUrl: z.string(),
 });
+
+export const customFieldSchema = z.object({
+  id: z.string(),
+  idModel: z.string(),
+  modelType: z.string(),
+  name: z.string(),
+  type: z.string(),
+  pos : z.number().optional(),
+  opcions : z.array(z.any()).optional(),
+})
