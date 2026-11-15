@@ -1,2 +1,3 @@
 TRELLO_KEY=tu_api_key_aqui
 TRELLO_TOKEN=tu_token_aqui
+TRELLO_ID_LIST=id_de_la_lista_de_pruebas
