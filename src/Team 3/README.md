@@ -1,0 +1,169 @@
+# Team 3 - Automatización de API de Trello
+
+Framework de pruebas automatizadas para la API REST de Trello, desarrollado por el Equipo 3 en la materia Ingeniería de Calidad de Software III.
+
+- **Lenguaje:** JavaScript (Node 22/24, ESM)
+- **Cliente HTTP:** [Ky](https://github.com/sindresorhus/ky)
+- **Test runner:** [Vitest](https://vitest.dev)
+- **Validación de schemas:** [Zod](https://zod.dev)
+
+## Integrantes y módulos
+
+| Integrante | Módulo | Carpeta |
+|---|---|---|
+| Maximo Testa | Cards | `Card - Maximo Testa` |
+| Mayoli Catari | Checklist | `Checklist -Mayoli Catari` |
+| Andreina Olivares | Custom Fields | `Custom Fields - Andreina Olivares` |
+| Alejandra Valenzuela | List | `List - Alejandra Valenzuela` |
+| Juan Peraza | Members | `Members - Juan Peraza` |
+
+## Requisitos
+
+- Node.js 22 o superior
+- Una API key y un token de Trello (https://trello.com/power-ups/admin)
+- El ID de una lista de un tablero de pruebas
+
+## Cómo ejecutar
+
+```bash
+npm install
+cp .env.example .env     # en Windows: copy .env.example .env
+# completar .env con las credenciales propias
+npm test
+```
+
+`npm test` ejecuta todos los tests con un único comando. Para generar un reporte JSON (que se adjunta al Pull Request):
+
+```bash
+npm run test:report
+```
+
+El reporte queda en `reports/results.json`.
+
+### Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `TRELLO_KEY` | API key de Trello |
+| `TRELLO_TOKEN` | Token asociado a esa API key |
+| `TRELLO_ID_LIST` | ID de la lista del tablero de pruebas donde se crean las tarjetas |
+
+> **Importante:** el archivo `.env` no se sube nunca al repositorio (está en `.gitignore`). Si una credencial se expone, hay que revocarla y generar una nueva.
+
+## Estructura del proyecto
+
+```
+src/Team 3/
+├─ shared/                       Código común a todos los integrantes
+│  ├─ config.js                  Lee y valida las variables de entorno
+│  ├─ client.js                  Cliente Ky con key y token incluidos
+│  ├─ schemas.js                 Schemas Zod por entidad
+│  └─ helpers.js                 Crear/borrar datos para hooks (cards, labels)
+├─ Card - Maximo Testa/
+├─ Checklist -Mayoli Catari/
+├─ Custom Fields - Andreina Olivares/
+├─ List - Alejandra Valenzuela/
+├─ Members - Juan Peraza/
+├─ .env.example
+├─ package.json
+└─ README.md
+```
+
+Cada carpeta de integrante contiene un archivo por caso de prueba: `HLTC-00X.test.js`.
+
+## Convenciones
+
+### Nombre de los tests
+
+```
+[MT]-[FEAT-<MÓDULO>]-[HLTC-00X] <descripción clara del comportamiento> @priority:<high|medium|low> @type:<tipo>
+```
+
+Ejemplo:
+
+```
+[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta @priority:high @type:acceptance
+```
+
+### Estructura de cada test
+
+Todos los tests siguen el mismo patrón **precondición → acción → validación → limpieza**:
+
+| Etapa | Dónde se implementa |
+|---|---|
+| Precondición | `beforeAll` (usando `shared/helpers.js`) |
+| Acción y validación | `it(...)` |
+| Limpieza | `afterAll` |
+
+### Las 4 verificaciones por test
+
+Cada test valida, como mínimo:
+
+1. **Status code** de la respuesta.
+2. **Body**: campos y valores esperados.
+3. **Schema**: estructura completa validada con Zod.
+4. **Integridad de datos**: los datos enviados coinciden con los devueltos (o con un GET posterior).
+
+### Plantilla
+
+```javascript
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { trello } from "../shared/client.js";
+import { cardSchema } from "../shared/schemas.js";
+import { createCard, deleteCard } from "../shared/helpers.js";
+
+describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional", () => {
+  let card;
+
+  beforeAll(async () => {
+    card = await createCard(); // precondición
+  });
+
+  afterAll(async () => {
+    await deleteCard(card.id); // limpieza
+  });
+
+  it("acción y validación", async () => {
+    const res = await trello.get(`cards/${card.id}`);
+    const body = await res.json();
+
+    expect(res.status).toBe(200);                          // 1. status code
+    expect(body).toHaveProperty("id", card.id);            // 2. body
+    expect(cardSchema.safeParse(body).success).toBe(true); // 3. schema
+    expect(body.name).toBe(card.name);                     // 4. integridad de datos
+  });
+});
+```
+
+Para los casos negativos, el cliente devuelve los 4xx/5xx como respuesta (`throwHttpErrors: false`). Trello responde los errores en **texto plano**, por lo que se valida con `res.text()` y no con `res.json()`.
+
+### Flujo de un test
+
+```mermaid
+flowchart LR
+  A[beforeAll: precondición] --> B[Acción: request a la API]
+  B --> C[Validación: status, body, schema, integridad]
+  C --> D[afterAll: limpieza de datos]
+```
+
+## Definition of Done (DoD) de un test
+
+Un test se considera terminado cuando cumple **todos** estos puntos:
+
+1. Tiene un nombre claro y descriptivo, siguiendo la convención establecida.
+2. Valida un solo comportamiento.
+3. Tiene un resultado esperado definido: status code, body, schema e integridad de datos.
+4. Es fácil de entender y mantener.
+5. Incluye los datos necesarios para su ejecución.
+6. Es autocontenido: crea sus propias precondiciones (tarjeta, label, etc.) y limpia los datos al finalizar.
+7. Tiene tags de prioridad y tipo en el nombre, y el reporte de ejecución está adjunto al Pull Request.
+8. El nuevo test pasa, o falla con un issue reportado, y los tests anteriores siguen pasando sin romperse.
+9. Si la implementación es nueva, está documentada en este README, con diagrama mermaid cuando corresponda.
+10. Los cambios son aprobados por al menos dos integrantes del equipo.
+
+## Flujo de trabajo con Git
+
+- La rama `main` está protegida: no se hace push directo.
+- Cada cambio se hace en una rama propia: `feat/<modulo>-<descripcion>` (ejemplo: `feat/cards-hltc-001`).
+- Se abre un Pull Request con el reporte de tests adjunto y se requieren 2 aprobaciones antes del merge.
+- Commits con formato [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
