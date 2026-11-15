@@ -1,0 +1,41 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { trello } from "../shared/client.js";
+import { config } from "../shared/config.js";
+import { cardSchema } from "../shared/schemas.js";
+
+describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:security,negative", () => {
+  const cardName = `QA Negative Card ${Date.now()}`;
+  const cardDesc = `Created without idList ${Date.now()}`;
+
+  // Precondicion: la lista de pruebas es accesible
+  beforeAll(async () => {
+    const res = await trello.get(`lists/${config.idList}/cards`);
+    expect(res.status).toBe(200);
+  });
+
+  // No hay limpieza: el test espera que no se cree ninguna tarjeta
+
+  it("rechaza la petición sin idList y no crea ninguna tarjeta", async () => {
+    // Acción: POST sin el campo obligatorio idList
+    const res = await trello.post("cards", { name: cardName, desc: cardDesc });
+    const text = await res.text();
+
+    // Validacion: estado real de la lista
+    const listAfter = await (await trello.get(`lists/${config.idList}/cards`)).json();
+
+    // 1. Status code
+    expect(res.status).toBe(400);
+
+    // 2. Body: Trello responde el error en texto plano
+    expect(text).toBe("invalid value for idList");
+    expect(text).not.toContain(cardName);
+
+    // 3. Schema / formato: la respuesta no es una tarjeta sino que es texto plano
+    expect(res.headers.get("content-type")).toContain("text/plain");
+    expect(cardSchema.safeParse(text).success).toBe(false);
+
+    // 4. Integridad de datos: ninguna tarjeta tiene el nombre ni la descripcion enviados
+    expect(listAfter.map((c) => c.name)).not.toContain(cardName);
+    expect(listAfter.map((c) => c.desc)).not.toContain(cardDesc);
+  });
+});
