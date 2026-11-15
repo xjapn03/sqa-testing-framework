@@ -10,3 +10,19 @@ export const createLabel = async (idBoard, name = `QA Label ${Date.now()}`) =>
   (await trello.post("labels", { idBoard, name, color: "green" })).json();
 
 export const deleteLabel = (id) => trello.delete(`labels/${id}`);
+
+// ====== CUSTOM FIELDS ====== 
+export const createBoard = async (name = `QA Board ${Date.now()}`) =>
+  (await trello.post("boards", { name, defaultLists: false })).json();
+
+export const deleteBoard = (id) => trello.delete(`boards/${id}`);
+
+export const createCustomField = async (idModel, name = `QA CustomField ${Date.now()}`) =>
+  (await trello.post("customFields", {
+    name,
+    idModel,
+    modelType:"board",
+    type: "text", 
+  })).json;
+
+  export const deleteCustomField = (id) => trello.delete(`customFields/${id}`);
