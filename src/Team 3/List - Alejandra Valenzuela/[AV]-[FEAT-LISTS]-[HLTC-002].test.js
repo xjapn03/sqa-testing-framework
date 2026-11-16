@@ -1,0 +1,51 @@
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { trello } from "../shared/client.js";
+import { listSchema } from "../shared/schemas.js";
+import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+
+describe("[AV]-[FEAT-LISTS]-[HLTC-002] Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression", () => {
+  const newName = "Renamed QA List";
+  let boardId;
+  let listId;
+
+  // Precondición: tablero aislado + lista base
+  beforeAll(async () => {
+    const board = await createBoard(`QA3-T3-Lists-HLTC-002-${Date.now()}`);
+    boardId = board.id;
+    const list = await createList(boardId, "QA Original List");
+    expect(list.id).toBeTruthy();
+    listId = list.id;
+  });
+
+  // Limpieza
+  afterAll(async () => {
+    if (boardId) await deleteBoard(boardId);
+  });
+
+  it("renombra la lista y el nuevo nombre se refleja en el tablero", async () => {
+    // Acción
+    const putRes = await trello.put(`lists/${listId}`, { name: newName });
+    const updated = await putRes.json();
+
+    // Validación independiente: listas del tablero
+    const listsRes = await trello.get(`boards/${boardId}/lists`);
+    const lists = await listsRes.json();
+    const found = lists.find((l) => l.id === listId);
+
+    // 1. Status code
+    expect(putRes.status).toBe(200);
+    expect(listsRes.status).toBe(200);
+
+    // 2. Body
+    expect(updated.name).toBe(newName);
+    expect(updated.closed).toBe(false);
+
+    // 3. Schema
+    expect(listSchema.safeParse(updated).success).toBe(true);
+
+    // 4. Integridad de datos
+    expect(updated.id).toBe(listId);
+    expect(found).toBeDefined();
+    expect(found.name).toBe(newName);
+  });
+});

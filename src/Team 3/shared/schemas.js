@@ -29,3 +29,11 @@ export const customFieldSchema = z.object({
   pos : z.number().optional(),
   opcions : z.array(z.any()).optional(),
 })
+
+export const listSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  closed: z.boolean(),
+  idBoard: z.string(),
+  pos: z.number(),
+});

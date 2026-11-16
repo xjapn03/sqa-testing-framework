@@ -26,3 +26,7 @@ export const createCustomField = async (idModel, name = `QA CustomField ${Date.n
   })).json;
 
   export const deleteCustomField = (id) => trello.delete(`customFields/${id}`);
+
+  // ====== LISTS ======
+export const createList = async (idBoard, name = `QA List ${Date.now()}`) =>
+  (await trello.post("lists", { name, idBoard })).json();
