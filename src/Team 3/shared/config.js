@@ -7,6 +7,7 @@ export const config = {
   idList: process.env.TRELLO_ID_LIST,
 };
 
-for (const [name, value] of Object.entries(config)) {
-  if (!value) throw new Error(`Falta la variable de entorno para "${name}". Revisá el archivo .env`);
+const required = ["key", "token"];
+for (const name of required) {
+  if (!config[name]) throw new Error(`Falta la variable de entorno para "${name}". Revisá el archivo .env`);
 }

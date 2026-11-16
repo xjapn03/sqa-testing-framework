@@ -30,6 +30,15 @@ export const customFieldSchema = z.object({
   opcions : z.array(z.any()).optional(),
 })
 
+
+export const listSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  closed: z.boolean(),
+  idBoard: z.string(),
+  pos: z.number(),
+});
+
 export const checkItemSchema = z.object({
   id: z.string(),
   idChecklist: z.string(),
