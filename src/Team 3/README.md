@@ -60,7 +60,7 @@ src/Team 3/
 │  ├─ schemas.js                 Schemas Zod por entidad
 │  └─ helpers.js                 Crear/borrar datos para hooks (cards, labels)
 ├─ Card - Maximo Testa/
-├─ Checklist -Mayoli Catari/
+├─ Checklist - Mayoli Catari/
 ├─ Custom Fields - Andreina Olivares/
 ├─ List - Alejandra Valenzuela/
 ├─ Members - Juan Peraza/
