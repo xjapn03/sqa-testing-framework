@@ -167,3 +167,28 @@ Un test se considera terminado cuando cumple **todos** estos puntos:
 - Cada cambio se hace en una rama propia: `feat/<modulo>-<descripcion>` (ejemplo: `feat/cards-hltc-001`).
 - Se abre un Pull Request con el reporte de tests adjunto y se requieren 2 aprobaciones antes del merge.
 - Commits con formato [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
+
+### Analisis de codigo con ESLint
+
+Se implemento ESLint para revisar la calidad del codigo JavaScript y detectar posibles errores, como variables no utilizadas.
+
+Para ejecutar el analisis:
+
+```bash
+npm run lint
+```
+
+La configuracion esta en `eslint.config.js`.
+
+### Variables de configuracion
+
+Se revisaron los valores hardcoded del proyecto. Las credenciales, la URL base de Trello y el ID de la lista se obtienen mediante variables de entorno desde `shared/config.js`.
+
+Las variables necesarias son:
+
+- `TRELLO_BASE_URL`
+- `TRELLO_KEY`
+- `TRELLO_TOKEN`
+- `TRELLO_ID_LIST`
+
+El archivo `.env example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.

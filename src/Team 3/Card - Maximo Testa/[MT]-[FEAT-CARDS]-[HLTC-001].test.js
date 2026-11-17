@@ -7,14 +7,12 @@ import { deleteCard } from "../shared/helpers.js";
 describe("[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance", () => {
   const cardName = `QA Test Card ${Date.now()}`;
   const cardDesc = "Created from Vitest";
-  let cardsBefore;
   let createdId;
 
   // Precondición: la lista existe 
   beforeAll(async () => {
     const res = await trello.get(`lists/${config.idList}/cards`);
     expect(res.status).toBe(200);
-    cardsBefore = (await res.json()).length;
   });
 
   // Limpieza
