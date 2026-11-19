@@ -1,17 +1,28 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { config } from "./config.js";
 
 const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
+const PROJECT_ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SENSITIVE_KEYS = new Set([
   "key",
   "token",
+  "apikey",
+  "api_key",
+  "access_token",
+  "accesstoken",
+  "refresh_token",
+  "refreshtoken",
   "authorization",
   "password",
   "secret",
 ]);
 
-const normalizeLevel = (level) => (level in LEVELS ? level : "info");
+const normalizeLevel = (level) =>
+  typeof level === "string" && level.toLowerCase() in LEVELS
+    ? level.toLowerCase()
+    : "info";
 
 const redact = (value) => {
   if (Array.isArray(value)) return value.map(redact);
@@ -31,7 +42,7 @@ const write = (level, message, meta) => {
   const entry = { timestamp: new Date().toISOString(), level, message };
   if (meta !== undefined) entry.meta = redact(meta);
 
-  const file = resolve(process.cwd(), config.logFile);
+  const file = resolve(PROJECT_ROOT, config.logFile);
   mkdirSync(dirname(file), { recursive: true });
   appendFileSync(file, `${JSON.stringify(entry)}\n`, "utf8");
 };
