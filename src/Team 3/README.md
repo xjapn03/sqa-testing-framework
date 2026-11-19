@@ -191,7 +191,7 @@ Las variables necesarias son:
 - `TRELLO_TOKEN`
 - `TRELLO_ID_LIST`
 
-El archivo `.env example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
+El archivo `.env.example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
 
 ## Reglas de revisión de merge requests
 
