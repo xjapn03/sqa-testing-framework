@@ -64,3 +64,36 @@ export const cardChecklistsSchema = z.object({
   id: z.string(),
   idChecklists: z.array(z.string()),
 });
+
+export const memberSchema = z.object({
+  id: z.string(),
+  username: z.string(),
+  fullName: z.string().optional(),
+  bio: z.string().optional(),
+  url: z.string().url().optional(),
+  avatarUrl: z.string().url().nullable().optional(),
+});
+
+export const boardSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  closed: z.boolean(),
+  url: z.string().url(),
+});
+
+export const boardStarSchema = z.object({
+  id: z.string(),
+  idBoard: z.string(),
+  pos: z.number(),
+});
+
+export const boardBackgroundSchema = z.object({
+  id: z.string(),
+  brightness: z.string(),
+  type: z.string(),
+  fullSizeUrl: z.string().url(),
+  topColor: z.string().optional(),
+  bottomColor: z.string().optional(),
+  tile: z.boolean().optional(),
+  scaled: z.array(z.unknown()).optional(),
+});
