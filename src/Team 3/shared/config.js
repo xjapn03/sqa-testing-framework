@@ -9,6 +9,7 @@ export const config = {
   key: process.env.TRELLO_KEY,
   token: process.env.TRELLO_TOKEN,
   idList: process.env.TRELLO_ID_LIST,
+  idMember: process.env.TRELLO_ID_MEMBER || "me",
   logLevel: process.env.LOG_LEVEL || DEFAULT_LOG_LEVEL,
   logFile: process.env.LOG_FILE || DEFAULT_LOG_FILE,
 };
