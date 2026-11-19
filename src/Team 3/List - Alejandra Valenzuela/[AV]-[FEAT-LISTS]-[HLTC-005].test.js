@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
 import { createBoard, deleteBoard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative", () => {
   let boardId;
@@ -26,13 +28,13 @@ describe("[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin dato
 
   it.each(cases)("rechaza crear una lista $title", async ({ params }) => {
     // Acción
-    const res = await trello.post("lists", params());
+    const res = await requestManager.post("lists", params());
     const text = await res.text();
     let body;
     try { body = JSON.parse(text); } catch { body = text; }
 
     // Validación independiente: el tablero sigue sin listas
-    const listsRes = await trello.get(`boards/${boardId}/lists`);
+    const listsRes = await requestManager.get(`boards/${boardId}/lists`);
     const lists = await listsRes.json();
 
     // 1. Status code

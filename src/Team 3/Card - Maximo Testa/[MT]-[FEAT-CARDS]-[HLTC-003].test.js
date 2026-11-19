@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
 import { createCard, deleteCard, createLabel, deleteLabel } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional", () => {
   let card;
@@ -21,11 +23,11 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule u
 
   it("vincula la label a la tarjeta y el vinculo persiste", async () => {
     // Accion
-    const putRes = await trello.put(`cards/${card.id}`, { idLabels: label.id });
+    const putRes = await requestManager.put(`cards/${card.id}`, { idLabels: label.id });
     const updated = await putRes.json();
 
     // Validacion: GET de la tarjeta
-    const getRes = await trello.get(`cards/${card.id}`);
+    const getRes = await requestManager.get(`cards/${card.id}`);
     const fetched = await getRes.json();
 
     // 1. Status code

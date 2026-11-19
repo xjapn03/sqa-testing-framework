@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
 import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[AV]-[FEAT-LISTS]-[HLTC-003] Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression", () => {
   const listName = "ArchiveTestList";
@@ -24,13 +26,13 @@ describe("[AV]-[FEAT-LISTS]-[HLTC-003] Verificar que una petición PUT archive u
 
   it("archiva la lista y deja de aparecer entre las listas activas", async () => {
     // Acción
-    const putRes = await trello.put(`lists/${listId}`, { closed: true });
+    const putRes = await requestManager.put(`lists/${listId}`, { closed: true });
     const archived = await putRes.json();
 
     // Validación independiente: GET de la lista + listas activas del tablero
-    const getRes = await trello.get(`lists/${listId}`);
+    const getRes = await requestManager.get(`lists/${listId}`);
     const fetched = await getRes.json();
-    const activeLists = await (await trello.get(`boards/${boardId}/lists`)).json();
+    const activeLists = await (await requestManager.get(`boards/${boardId}/lists`)).json();
 
     // 1. Status code
     expect(putRes.status).toBe(200);

@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
 import { checklistSchema } from "../shared/schemas.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una checklist @priority:high @type:acceptance", () => {
   let card;
@@ -22,7 +24,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una
 
   it("cambia el nombre de una checklist y verifica el valor guardado", async () => {
     // 1.2 Precondition - Crear checklist (base)
-    const createRes = await trello.post("checklists", {
+    const createRes = await requestManager.post("checklists", {
       idCard: card.id,
       name: "Checklist QA",
     });
@@ -30,13 +32,13 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una
     checklist = await createRes.json();
 
     // 2.1 Action - PUT actualizar nombre
-    const updateRes = await trello.put(`checklists/${checklist.id}`, {
+    const updateRes = await requestManager.put(`checklists/${checklist.id}`, {
       name: "Checklist QA Updated",
     });
     const updated = await updateRes.json();
 
     // 3.1 Read-back - GET consultar el nombre actualizado
-    const getRes = await trello.get(`checklists/${checklist.id}`);
+    const getRes = await requestManager.get(`checklists/${checklist.id}`);
     const getBody = await getRes.json();
 
     // 1. Status code
@@ -58,7 +60,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una
     expect(getBody.name).not.toBe("Checklist QA");
 
     // 4.1 Clean up - DELETE de la checklist
-    const deleteRes = await trello.delete(`checklists/${checklist.id}`);
+    const deleteRes = await requestManager.delete(`checklists/${checklist.id}`);
     expect(deleteRes.status).toBe(200);
   });
 });

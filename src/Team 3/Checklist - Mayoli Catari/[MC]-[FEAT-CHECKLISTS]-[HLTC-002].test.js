@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
 import { checklistSchema, checkItemSchema } from "../shared/schemas.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance", () => {
   let card;
@@ -22,7 +24,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento
 
   it("agrega un check item y verifica que aparece en la checklist", async () => {
     // 1.2 Precondition - Crear checklist base
-    const createRes = await trello.post("checklists", {
+    const createRes = await requestManager.post("checklists", {
       idCard: card.id,
       name: "Checklist QA",
     });
@@ -30,11 +32,11 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento
     checklist = await createRes.json();
 
     // 2.1 Action - POST agregar check item
-    const addRes = await trello.post(`checklists/${checklist.id}/checkItems`, {name: "prueba"});
+    const addRes = await requestManager.post(`checklists/${checklist.id}/checkItems`, {name: "prueba"});
     const item = await addRes.json();
 
     // 3.1 Read-back - GET consultar la checklist con el elemento
-    const getRes = await trello.get(`checklists/${checklist.id}`);
+    const getRes = await requestManager.get(`checklists/${checklist.id}`);
     const getBody = await getRes.json();
     const savedItem = getBody.checkItems.find((i) => i.id === item.id);
 
@@ -57,7 +59,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento
     expect(savedItem.name).toBe("prueba");
 
     // 4.1 Clean up - DELETE de la checklist
-    const deleteRes = await trello.delete(`checklists/${checklist.id}`);
+    const deleteRes = await requestManager.delete(`checklists/${checklist.id}`);
     expect(deleteRes.status).toBe(200);
   });
 });

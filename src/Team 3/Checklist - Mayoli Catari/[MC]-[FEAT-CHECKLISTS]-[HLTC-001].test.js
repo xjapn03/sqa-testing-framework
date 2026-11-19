@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
 import { checklistSchema } from "../shared/schemas.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checklist dentro de una tarjeta @priority:high @type:acceptance", () => {
   let card;
@@ -22,7 +24,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checkli
 
   it("crea una checklist y confirma que pertenece a la tarjeta", async () => {
     // 2.1 Action - POST crear checklist
-    const createRes = await trello.post("checklists", {
+    const createRes = await requestManager.post("checklists", {
       idCard: card.id,
       name: "Checklist QA",
     });
@@ -30,7 +32,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checkli
     checklist = await createRes.json();
 
     // 3.1 Read-back - GET consultar la checklist creada
-    const getRes = await trello.get(`checklists/${checklist.id}`);
+    const getRes = await requestManager.get(`checklists/${checklist.id}`);
     const getBody = await getRes.json();
 
     // 1. Status code
@@ -52,7 +54,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checkli
     expect(getBody.name).toBe("Checklist QA");
 
     // 4.1 Clean up - DELETE de la checklist
-    const deleteRes = await trello.delete(`checklists/${checklist.id}`);
+    const deleteRes = await requestManager.delete(`checklists/${checklist.id}`);
     expect(deleteRes.status).toBe(200);
   });
 });
