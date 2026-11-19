@@ -48,6 +48,7 @@ El reporte queda en `reports/results.json`.
 | `TRELLO_KEY` | API key de Trello |
 | `TRELLO_TOKEN` | Token asociado a esa API key |
 | `TRELLO_ID_LIST` | ID de la lista del tablero de pruebas donde se crean las tarjetas |
+| `TRELLO_ID_MEMBER` | ID o alias del miembro para los tests de Members (opcional, por defecto `me`) |
 | `LOG_LEVEL` | Nivel mínimo del log: `debug`, `info`, `warn` o `error` (opcional, por defecto `info`) |
 | `LOG_FILE` | Ruta del archivo de log (opcional, por defecto `logs/test-run.log`) |
 
@@ -61,7 +62,10 @@ src/Team 3/
 │  ├─ config.js                  Lee y valida las variables de entorno
 │  ├─ client.js                  Cliente Ky con key y token incluidos
 │  ├─ logger.js                  Logger a archivo con redacción de secretos
+│  ├─ reporters/
+│  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
 │  ├─ schemas.js                 Schemas Zod por entidad
+│  ├─ test-data.js               Fixtures compartidos (Members)
 │  └─ helpers.js                 Crear/borrar datos para hooks (cards, labels)
 ├─ Card - Maximo Testa/
 ├─ Checklist - Mayoli Catari/
@@ -71,10 +75,23 @@ src/Team 3/
 ├─ logs/                         Generado por las corridas (no se versiona)
 ├─ .env.example
 ├─ package.json
+├─ vitest.config.js
 └─ README.md
 ```
 
 Cada carpeta de integrante contiene un archivo por caso de prueba: `HLTC-00X.test.js`.
+
+### Casos de Members
+
+| Caso | Endpoint | Qué valida |
+|---|---|---|
+| HLTC-001 | `GET /members/{id}` | Perfil con campos seleccionados y consistencia entre `me` y el id |
+| HLTC-002 | `POST/GET/DELETE /members/{id}/boardStars` | Ciclo de vida de un board star |
+| HLTC-003 | `PUT /members/{id}` sin token | Rechazo 400 y perfil sin cambios |
+| HLTC-004 | `POST/GET/DELETE /members/{id}/boardBackgrounds` | Subida multipart de un PNG 64x64 |
+| HLTC-005 | `GET /members/{id}/boards` | Tableros abiertos, schema y tablero aislado incluido |
+
+La creación de saved searches responde `401 unauthorized feature requested` con la API key actual; por eso HLTC-001 valida la lectura del perfil y HLTC-003 la actualización rechazada sin token.
 
 ## Convenciones
 
