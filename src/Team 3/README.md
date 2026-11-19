@@ -192,3 +192,13 @@ Las variables necesarias son:
 - `TRELLO_ID_LIST`
 
 El archivo `.env example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
+=======
+## Reglas de revisión de merge requests
+
+Toda MR nueva usa la plantilla de `.gitlab/merge_request_templates/Default.md`.
+
+- Dos aprobaciones como mínimo; quien abre el MR no puede aprobarlo.
+- Al menos un revisor distinto de Maximo, para distribuir la carga.
+- La evidencia se adjunta siempre, incluso en cambios de infraestructura: salida de la corrida, `logs/test-run.log` y `reports/results.json`.
+- Un MR no mezcla infraestructura con casos de prueba nuevos.
+- Todo cambio mecánico sobre archivos de otro integrante se anuncia en el MR y se pide revisión al dueño.
