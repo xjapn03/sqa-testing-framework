@@ -198,14 +198,33 @@ El archivo `.env.example` sirve como referencia para configurar el entorno. Las 
 Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 
 ```json
-{"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"request","meta":{"method":"get","status":200}}
+{"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"suite:start","meta":{"files":26}}
+{"timestamp":"2026-11-19T18:55:01.000Z","level":"info","message":"test:result","meta":{"file":"shared/logger.test.js","name":"logger > ...","state":"passed","duration":4}}
+{"timestamp":"2026-11-19T18:55:02.000Z","level":"info","message":"suite:end","meta":{"files":26,"total":23,"passed":19,"failed":3,"skipped":1,"duration":6100}}
 ```
 
 - Niveles disponibles: `debug`, `info`, `warn` y `error`; se filtran con `LOG_LEVEL`.
 - La ruta se puede cambiar con `LOG_FILE`.
-- Las claves `key`, `token` y `authorization` se escriben como `[REDACTED]`.
+- Las claves `key`, `token`, `apiKey`, `accessToken`, `authorization`, `password` y `secret` se escriben como `[REDACTED]`.
 - El módulo `shared/logger.js` no usa `console`.
 - `logs/` está en `.gitignore`: el archivo es un artefacto local de la corrida.
+
+### Reporter y comandos por feature
+
+`vitest.config.js` registra `shared/reporters/file-reporter.js`, que escribe en el log el inicio de la corrida, el resultado de cada caso y el resumen final. El reporter tambien registra el detalle de cada fallo.
+
+| Comando | Qué ejecuta |
+|---|---|
+| `npm test` | Toda la suite y el log |
+| `npm run test:report` | Toda la suite, el log y `reports/results.json` |
+| `npm run test:logger` | Solo el test del logger |
+| `npm run test:cards` | Solo Cards |
+| `npm run test:checklists` | Solo Checklists |
+| `npm run test:customfields` | Solo Custom Fields |
+| `npm run test:lists` | Solo Lists |
+| `npm run test:members` | Solo Members |
+
+La suite corre con `fileParallelism: false` para no agotar el cupo de tableros ni el limite de peticiones de Trello.
 
 ## Reglas de revisión de merge requests
 
