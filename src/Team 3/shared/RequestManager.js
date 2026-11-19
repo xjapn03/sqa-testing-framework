@@ -1,9 +1,14 @@
 import ky from "ky";
 import { config } from "./config.js";
+import { logger } from "./logger.js";
+
+const REQUEST_TIMEOUT_MS = 15000;
+const RETRY_OPTIONS = { methods: ["get"], limit: 2 };
 
 export class RequestManager {
   static #instance = null;
   #client;
+  #anonymousClient;
 
   constructor() {
     if (RequestManager.#instance) {
@@ -20,6 +25,16 @@ export class RequestManager {
         token: config.token,
       },
       throwHttpErrors: false,
+      timeout: REQUEST_TIMEOUT_MS,
+      retry: RETRY_OPTIONS,
+    });
+
+    // Misma configuracion sin credenciales, para casos negativos y endpoints publicos
+    this.#anonymousClient = ky.create({
+      prefix: config.baseUrl,
+      throwHttpErrors: false,
+      timeout: REQUEST_TIMEOUT_MS,
+      retry: RETRY_OPTIONS,
     });
 
     RequestManager.#instance = this;
@@ -32,30 +47,55 @@ export class RequestManager {
     return RequestManager.#instance;
   }
 
-  #send(method, path, params = {}) {
+  async #send(method, path, { query = {}, formData, headers, auth = true } = {}) {
     // Ky con prefixUrl requiere que el path no empiece con '/'
     const cleanPath = path.replace(/^\/+/, "");
+    const client = auth ? this.#client : this.#anonymousClient;
+    const startedAt = Date.now();
 
-    return this.#client(cleanPath, {
-      method,
-      searchParams: params,
-    });
+    try {
+      const response = await client(cleanPath, {
+        method,
+        searchParams: query,
+        body: formData,
+        headers,
+      });
+
+      logger.info("request", {
+        method: method.toUpperCase(),
+        path: cleanPath,
+        status: response.status,
+        duration: Date.now() - startedAt,
+        auth,
+      });
+
+      return response;
+    } catch (error) {
+      logger.error("request:error", {
+        method: method.toUpperCase(),
+        path: cleanPath,
+        duration: Date.now() - startedAt,
+        auth,
+        message: error.message,
+      });
+      throw error;
+    }
   }
 
-  get(path, params) {
-    return this.#send("get", path, params);
+  get(path, params, options) {
+    return this.#send("get", path, { query: params, ...options });
   }
 
-  post(path, params) {
-    return this.#send("post", path, params);
+  post(path, params, options) {
+    return this.#send("post", path, { query: params, ...options });
   }
 
-  put(path, params) {
-    return this.#send("put", path, params);
+  put(path, params, options) {
+    return this.#send("put", path, { query: params, ...options });
   }
 
-  delete(path, params) {
-    return this.#send("delete", path, params);
+  delete(path, params, options) {
+    return this.#send("delete", path, { query: params, ...options });
   }
 }
 

@@ -40,3 +40,43 @@ export const deleteCustomField = (id) => requestManager.delete(`customFields/${i
 // ====== LISTS ======
 export const createList = async (idBoard, name = `QA List ${Date.now()}`) =>
   (await requestManager.post("lists", { name, idBoard })).json();
+
+// ====== MEMBERS ======
+export const getMember = async (
+  id = config.idMember,
+  fields = "id,username,fullName,bio,url,avatarUrl"
+) => (await requestManager.get(`members/${id}`, { fields })).json();
+
+export const listMemberBoards = async (fields = "id,name,closed,url") =>
+  (
+    await requestManager.get(`members/${config.idMember}/boards`, {
+      fields,
+      filter: "open",
+    })
+  ).json();
+
+export const createBoardStar = async (idBoard, pos = "top") =>
+  (
+    await requestManager.post(`members/${config.idMember}/boardStars`, {
+      idBoard,
+      pos,
+    })
+  ).json();
+
+export const deleteBoardStar = (id) =>
+  requestManager.delete(`members/${config.idMember}/boardStars/${id}`);
+
+export const listBoardBackgrounds = async () =>
+  (await requestManager.get(`members/${config.idMember}/boardBackgrounds`)).json();
+
+export const createBoardBackground = async (formData) =>
+  (
+    await requestManager.post(
+      `members/${config.idMember}/boardBackgrounds`,
+      {},
+      { formData }
+    )
+  ).json();
+
+export const deleteBoardBackground = (id) =>
+  requestManager.delete(`members/${config.idMember}/boardBackgrounds/${id}`);

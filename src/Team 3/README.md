@@ -44,9 +44,13 @@ El reporte queda en `reports/results.json`.
 
 | Variable | Descripción |
 |---|---|
+| `TRELLO_BASE_URL` | URL base de la API (opcional, por defecto `https://api.trello.com/1`) |
 | `TRELLO_KEY` | API key de Trello |
 | `TRELLO_TOKEN` | Token asociado a esa API key |
 | `TRELLO_ID_LIST` | ID de la lista del tablero de pruebas donde se crean las tarjetas |
+| `TRELLO_ID_MEMBER` | ID o alias del miembro para los tests de Members (opcional, por defecto `me`) |
+| `LOG_LEVEL` | Nivel mínimo del log: `debug`, `info`, `warn` o `error` (opcional, por defecto `info`) |
+| `LOG_FILE` | Ruta del archivo de log (opcional, por defecto `logs/test-run.log`) |
 
 > **Importante:** el archivo `.env` no se sube nunca al repositorio (está en `.gitignore`). Si una credencial se expone, hay que revocarla y generar una nueva.
 
@@ -56,20 +60,39 @@ El reporte queda en `reports/results.json`.
 src/Team 3/
 ├─ shared/                       Código común a todos los integrantes
 │  ├─ config.js                  Lee y valida las variables de entorno
-│  ├─ client.js                  Cliente Ky con key y token incluidos
+│  ├─ RequestManager.js          Singleton de peticiones HTTP con Ky
+│  ├─ RequestManager.test.js     Test de identidad del singleton
+│  ├─ logger.js                  Logger a archivo con redacción de secretos
+│  ├─ reporters/
+│  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
 │  ├─ schemas.js                 Schemas Zod por entidad
+│  ├─ test-data.js               Fixtures compartidos (Members)
 │  └─ helpers.js                 Crear/borrar datos para hooks (cards, labels)
 ├─ Card - Maximo Testa/
 ├─ Checklist - Mayoli Catari/
 ├─ Custom Fields - Andreina Olivares/
 ├─ List - Alejandra Valenzuela/
 ├─ Members - Juan Peraza/
+├─ logs/                         Generado por las corridas (no se versiona)
 ├─ .env.example
 ├─ package.json
+├─ vitest.config.js
 └─ README.md
 ```
 
 Cada carpeta de integrante contiene un archivo por caso de prueba: `HLTC-00X.test.js`.
+
+### Casos de Members
+
+| Caso | Endpoint | Qué valida |
+|---|---|---|
+| HLTC-001 | `GET /members/{id}` | Perfil con campos seleccionados y consistencia entre `me` y el id |
+| HLTC-002 | `POST/GET/DELETE /members/{id}/boardStars` | Ciclo de vida de un board star |
+| HLTC-003 | `PUT /members/{id}` sin token | Rechazo 400 y perfil sin cambios |
+| HLTC-004 | `POST/GET/DELETE /members/{id}/boardBackgrounds` | Subida multipart de un PNG 64x64 |
+| HLTC-005 | `GET /members/{id}/boards` | Tableros abiertos, schema y tablero aislado incluido |
+
+La creación de saved searches responde `401 unauthorized feature requested` con la API key actual; por eso HLTC-001 valida la lectura del perfil y HLTC-003 la actualización rechazada sin token.
 
 ## Convenciones
 
@@ -104,13 +127,33 @@ Cada test valida, como mínimo:
 3. **Schema**: estructura completa validada con Zod.
 4. **Integridad de datos**: los datos enviados coinciden con los devueltos (o con un GET posterior).
 
+### Cliente HTTP: RequestManager
+
+Todas las peticiones pasan por `shared/RequestManager.js`, que es un singleton:
+
+```javascript
+import { RequestManager } from "../shared/RequestManager.js";
+
+const requestManager = RequestManager.getInstance();
+```
+
+- `get/post/put/delete(path, params, options)`: `params` son los query params.
+- `options.auth = false` omite `key` y `token` para los casos negativos.
+- `options.formData` envía un cuerpo multipart (por ejemplo, un background).
+- `options.headers` agrega headers adicionales.
+- Tiene timeout de 15 s y reintenta solo `GET`.
+- Cada petición se registra en el log con método, ruta, estado y duración.
+- La instancia es única: `new RequestManager()` lanza un error.
+
 ### Plantilla
 
 ```javascript
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional", () => {
   let card;
@@ -124,7 +167,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional
   });
 
   it("acción y validación", async () => {
-    const res = await trello.get(`cards/${card.id}`);
+    const res = await requestManager.get(`cards/${card.id}`);
     const body = await res.json();
 
     expect(res.status).toBe(200);                          // 1. status code
@@ -135,7 +178,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional
 });
 ```
 
-Para los casos negativos, el cliente devuelve los 4xx/5xx como respuesta (`throwHttpErrors: false`). Trello responde los errores en **texto plano**, por lo que se valida con `res.text()` y no con `res.json()`.
+Para los casos negativos, el request manager devuelve los 4xx/5xx como respuesta (`throwHttpErrors: false`). Trello responde los errores en **texto plano**, por lo que se valida con `res.text()` y no con `res.json()`.
 
 ### Flujo de un test
 
@@ -184,15 +227,44 @@ La configuracion esta en `eslint.config.js`.
 
 Se revisaron los valores hardcoded del proyecto. Las credenciales, la URL base de Trello y el ID de la lista se obtienen mediante variables de entorno desde `shared/config.js`.
 
-Las variables necesarias son:
+Las variables obligatorias son `TRELLO_KEY`, `TRELLO_TOKEN` y `TRELLO_ID_LIST`. `TRELLO_BASE_URL` es opcional y usa `https://api.trello.com/1` si no se define.
 
-- `TRELLO_BASE_URL`
-- `TRELLO_KEY`
-- `TRELLO_TOKEN`
-- `TRELLO_ID_LIST`
+El archivo `.env.example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
 
-El archivo `.env example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
-=======
+### Logger de archivo
+
+Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
+
+```json
+{"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"suite:start","meta":{"files":26}}
+{"timestamp":"2026-11-19T18:55:01.000Z","level":"info","message":"test:result","meta":{"file":"shared/logger.test.js","name":"logger > ...","state":"passed","duration":4}}
+{"timestamp":"2026-11-19T18:55:01.500Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":120,"auth":true}}
+{"timestamp":"2026-11-19T18:55:02.000Z","level":"info","message":"suite:end","meta":{"files":26,"total":23,"passed":19,"failed":3,"skipped":1,"duration":6100}}
+```
+
+- Niveles disponibles: `debug`, `info`, `warn` y `error`; se filtran con `LOG_LEVEL`.
+- La ruta se puede cambiar con `LOG_FILE`.
+- Las claves `key`, `token`, `apiKey`, `accessToken`, `authorization`, `password` y `secret` se escriben como `[REDACTED]`.
+- El módulo `shared/logger.js` no usa `console`.
+- `logs/` está en `.gitignore`: el archivo es un artefacto local de la corrida.
+
+### Reporter y comandos por feature
+
+`vitest.config.js` registra `shared/reporters/file-reporter.js`, que escribe en el log el inicio de la corrida, el resultado de cada caso y el resumen final. El reporter tambien registra el detalle de cada fallo.
+
+| Comando | Qué ejecuta |
+|---|---|
+| `npm test` | Toda la suite y el log |
+| `npm run test:report` | Toda la suite, el log y `reports/results.json` |
+| `npm run test:logger` | Solo el test del logger |
+| `npm run test:cards` | Solo Cards |
+| `npm run test:checklists` | Solo Checklists |
+| `npm run test:customfields` | Solo Custom Fields |
+| `npm run test:lists` | Solo Lists |
+| `npm run test:members` | Solo Members |
+
+La suite corre con `fileParallelism: false` para no agotar el cupo de tableros ni el limite de peticiones de Trello.
+
 ## Reglas de revisión de merge requests
 
 Toda MR nueva usa la plantilla de `.gitlab/merge_request_templates/Default.md`.
