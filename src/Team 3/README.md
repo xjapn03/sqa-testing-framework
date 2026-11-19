@@ -44,9 +44,12 @@ El reporte queda en `reports/results.json`.
 
 | Variable | Descripción |
 |---|---|
+| `TRELLO_BASE_URL` | URL base de la API (opcional, por defecto `https://api.trello.com/1`) |
 | `TRELLO_KEY` | API key de Trello |
 | `TRELLO_TOKEN` | Token asociado a esa API key |
 | `TRELLO_ID_LIST` | ID de la lista del tablero de pruebas donde se crean las tarjetas |
+| `LOG_LEVEL` | Nivel mínimo del log: `debug`, `info`, `warn` o `error` (opcional, por defecto `info`) |
+| `LOG_FILE` | Ruta del archivo de log (opcional, por defecto `logs/test-run.log`) |
 
 > **Importante:** el archivo `.env` no se sube nunca al repositorio (está en `.gitignore`). Si una credencial se expone, hay que revocarla y generar una nueva.
 
@@ -57,6 +60,7 @@ src/Team 3/
 ├─ shared/                       Código común a todos los integrantes
 │  ├─ config.js                  Lee y valida las variables de entorno
 │  ├─ client.js                  Cliente Ky con key y token incluidos
+│  ├─ logger.js                  Logger a archivo con redacción de secretos
 │  ├─ schemas.js                 Schemas Zod por entidad
 │  └─ helpers.js                 Crear/borrar datos para hooks (cards, labels)
 ├─ Card - Maximo Testa/
@@ -64,6 +68,7 @@ src/Team 3/
 ├─ Custom Fields - Andreina Olivares/
 ├─ List - Alejandra Valenzuela/
 ├─ Members - Juan Peraza/
+├─ logs/                         Generado por las corridas (no se versiona)
 ├─ .env.example
 ├─ package.json
 └─ README.md
@@ -184,14 +189,23 @@ La configuracion esta en `eslint.config.js`.
 
 Se revisaron los valores hardcoded del proyecto. Las credenciales, la URL base de Trello y el ID de la lista se obtienen mediante variables de entorno desde `shared/config.js`.
 
-Las variables necesarias son:
-
-- `TRELLO_BASE_URL`
-- `TRELLO_KEY`
-- `TRELLO_TOKEN`
-- `TRELLO_ID_LIST`
+Las variables obligatorias son `TRELLO_KEY`, `TRELLO_TOKEN` y `TRELLO_ID_LIST`. `TRELLO_BASE_URL` es opcional y usa `https://api.trello.com/1` si no se define.
 
 El archivo `.env.example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
+
+### Logger de archivo
+
+Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
+
+```json
+{"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"request","meta":{"method":"get","status":200}}
+```
+
+- Niveles disponibles: `debug`, `info`, `warn` y `error`; se filtran con `LOG_LEVEL`.
+- La ruta se puede cambiar con `LOG_FILE`.
+- Las claves `key`, `token` y `authorization` se escriben como `[REDACTED]`.
+- El módulo `shared/logger.js` no usa `console`.
+- `logs/` está en `.gitignore`: el archivo es un artefacto local de la corrida.
 
 ## Reglas de revisión de merge requests
 
