@@ -1,12 +1,14 @@
 import { describe, it, expect, afterAll } from "vitest";
 import { config } from "../shared/config.js";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { boardBackgroundSchema } from "../shared/schemas.js";
 import {
   deleteBoardBackground,
   listBoardBackgrounds,
 } from "../shared/helpers.js";
 import { membersTestData } from "../shared/test-data.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de tablero @priority:high @type:acceptance", () => {
   let backgroundId;
@@ -27,7 +29,7 @@ describe("[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de
     );
 
     // Acción
-    const createRes = await trello.post(
+    const createRes = await requestManager.post(
       `members/${config.idMember}/boardBackgrounds`,
       {},
       { formData: form }

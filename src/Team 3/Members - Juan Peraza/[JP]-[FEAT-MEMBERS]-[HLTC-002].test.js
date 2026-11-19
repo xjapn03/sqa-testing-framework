@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { config } from "../shared/config.js";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { boardStarSchema } from "../shared/schemas.js";
 import { createBoard, deleteBoard, deleteBoardStar } from "../shared/helpers.js";
 import { membersTestData } from "../shared/test-data.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board star @priority:medium @type:acceptance", () => {
   let board;
@@ -23,7 +25,7 @@ describe("[JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board 
 
   it("crea el star y queda disponible al consultarlo", async () => {
     // Acción
-    const createRes = await trello.post(
+    const createRes = await requestManager.post(
       `members/${config.idMember}/boardStars`,
       { idBoard: board.id, pos: "top" }
     );
@@ -31,7 +33,7 @@ describe("[JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board 
     starId = created.id;
 
     // Validación independiente: GET del star creado
-    const getRes = await trello.get(
+    const getRes = await requestManager.get(
       `members/${config.idMember}/boardStars/${starId}`
     );
     const fetched = await getRes.json();

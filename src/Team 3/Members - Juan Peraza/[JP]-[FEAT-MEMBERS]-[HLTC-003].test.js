@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { config } from "../shared/config.js";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { getMember } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[JP]-[FEAT-MEMBERS]-[HLTC-003] Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative", () => {
   it("rechaza la actualización sin token y no cambia el perfil", async () => {
@@ -9,7 +11,7 @@ describe("[JP]-[FEAT-MEMBERS]-[HLTC-003] Verificar que actualizar el miembro sin
     const before = await getMember();
 
     // Acción: PUT sin key ni token
-    const res = await trello.put(
+    const res = await requestManager.put(
       `members/${config.idMember}`,
       { bio: `QA3-T3-unauthorized-${Date.now()}` },
       { auth: false }

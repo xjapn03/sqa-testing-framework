@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { config } from "../shared/config.js";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { boardSchema } from "../shared/schemas.js";
 import { createBoard, deleteBoard } from "../shared/helpers.js";
 import { membersTestData } from "../shared/test-data.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[JP]-[FEAT-MEMBERS]-[HLTC-005] Verificar los tableros abiertos del miembro @priority:medium @type:functional", () => {
   let board;
@@ -21,7 +23,7 @@ describe("[JP]-[FEAT-MEMBERS]-[HLTC-005] Verificar los tableros abiertos del mie
 
   it("devuelve los tableros abiertos del miembro", async () => {
     // Acción
-    const res = await trello.get(`members/${config.idMember}/boards`, {
+    const res = await requestManager.get(`members/${config.idMember}/boards`, {
       fields: "id,name,closed,url",
       filter: "open",
     });

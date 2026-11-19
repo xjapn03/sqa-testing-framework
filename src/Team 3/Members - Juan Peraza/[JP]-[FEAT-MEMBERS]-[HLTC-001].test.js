@@ -1,15 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { config } from "../shared/config.js";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { memberSchema } from "../shared/schemas.js";
 
+const requestManager = RequestManager.getInstance();
 const fields = "id,username,fullName,bio,url,avatarUrl";
 
 describe("[JP]-[FEAT-MEMBERS]-[HLTC-001] Verificar la consulta del perfil del miembro @priority:high @type:smoke", () => {
   it("devuelve el perfil con los campos solicitados", async () => {
-    const res = await trello.get(`members/${config.idMember}`, { fields });
+    const res = await requestManager.get(`members/${config.idMember}`, { fields });
     const body = await res.json();
-    const byIdRes = await trello.get(`members/${body.id}`, { fields });
+    const byIdRes = await requestManager.get(`members/${body.id}`, { fields });
     const byId = await byIdRes.json();
 
     // 1. Status code
