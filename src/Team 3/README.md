@@ -60,7 +60,8 @@ El reporte queda en `reports/results.json`.
 src/Team 3/
 ├─ shared/                       Código común a todos los integrantes
 │  ├─ config.js                  Lee y valida las variables de entorno
-│  ├─ client.js                  Cliente Ky con key y token incluidos
+│  ├─ RequestManager.js          Singleton de peticiones HTTP con Ky
+│  ├─ RequestManager.test.js     Test de identidad del singleton
 │  ├─ logger.js                  Logger a archivo con redacción de secretos
 │  ├─ reporters/
 │  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
@@ -126,13 +127,33 @@ Cada test valida, como mínimo:
 3. **Schema**: estructura completa validada con Zod.
 4. **Integridad de datos**: los datos enviados coinciden con los devueltos (o con un GET posterior).
 
+### Cliente HTTP: RequestManager
+
+Todas las peticiones pasan por `shared/RequestManager.js`, que es un singleton:
+
+```javascript
+import { RequestManager } from "../shared/RequestManager.js";
+
+const requestManager = RequestManager.getInstance();
+```
+
+- `get/post/put/delete(path, params, options)`: `params` son los query params.
+- `options.auth = false` omite `key` y `token` para los casos negativos.
+- `options.formData` envía un cuerpo multipart (por ejemplo, un background).
+- `options.headers` agrega headers adicionales.
+- Tiene timeout de 15 s y reintenta solo `GET`.
+- Cada petición se registra en el log con método, ruta, estado y duración.
+- La instancia es única: `new RequestManager()` lanza un error.
+
 ### Plantilla
 
 ```javascript
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional", () => {
   let card;
@@ -146,7 +167,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional
   });
 
   it("acción y validación", async () => {
-    const res = await trello.get(`cards/${card.id}`);
+    const res = await requestManager.get(`cards/${card.id}`);
     const body = await res.json();
 
     expect(res.status).toBe(200);                          // 1. status code
@@ -157,7 +178,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional
 });
 ```
 
-Para los casos negativos, el cliente devuelve los 4xx/5xx como respuesta (`throwHttpErrors: false`). Trello responde los errores en **texto plano**, por lo que se valida con `res.text()` y no con `res.json()`.
+Para los casos negativos, el request manager devuelve los 4xx/5xx como respuesta (`throwHttpErrors: false`). Trello responde los errores en **texto plano**, por lo que se valida con `res.text()` y no con `res.json()`.
 
 ### Flujo de un test
 
@@ -217,6 +238,7 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 ```json
 {"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"suite:start","meta":{"files":26}}
 {"timestamp":"2026-11-19T18:55:01.000Z","level":"info","message":"test:result","meta":{"file":"shared/logger.test.js","name":"logger > ...","state":"passed","duration":4}}
+{"timestamp":"2026-11-19T18:55:01.500Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":120,"auth":true}}
 {"timestamp":"2026-11-19T18:55:02.000Z","level":"info","message":"suite:end","meta":{"files":26,"total":23,"passed":19,"failed":3,"skipped":1,"duration":6100}}
 ```
 
