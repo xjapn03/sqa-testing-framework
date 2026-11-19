@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
 import { checklistSchema, checkItemSchema } from "../shared/schemas.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marcado como completado @priority:high @type:acceptance", () => {
   let card;
@@ -22,26 +24,26 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marc
 
   it("marca un check item como completado y comprueba el cambio", async () => {
     // 1.2 Precondition - Crear checklist y check item
-    const createRes = await trello.post("checklists", {
+    const createRes = await requestManager.post("checklists", {
       idCard: card.id,
       name: "Checklist QA",
     });
     expect(createRes.status).toBe(200);
     checklist = await createRes.json();
-    const addRes = await trello.post(`checklists/${checklist.id}/checkItems`, {
+    const addRes = await requestManager.post(`checklists/${checklist.id}/checkItems`, {
       name: "prueba",
     });
     expect(addRes.status).toBe(200);
     const createdItem = await addRes.json();
 
     // 2.1 Action - PUT completar el elemento
-    const updateRes = await trello.put(`cards/${card.id}/checkItem/${createdItem.id}`, {
+    const updateRes = await requestManager.put(`cards/${card.id}/checkItem/${createdItem.id}`, {
       state: "complete",
     });
     const updatedItem = await updateRes.json();
 
     // 3.1 Read-back - GET verificar el estado guardado
-    const getRes = await trello.get(`checklists/${checklist.id}`);
+    const getRes = await requestManager.get(`checklists/${checklist.id}`);
     const getBody = await getRes.json();
     const savedItem = getBody.checkItems.find((i) => i.id === createdItem.id);
 
@@ -63,7 +65,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marc
     expect(savedItem.id).toBe(createdItem.id);
 
     // 4.1 Clean up - DELETE de la checklist
-    const deleteRes = await trello.delete(`checklists/${checklist.id}`);
+    const deleteRes = await requestManager.delete(`checklists/${checklist.id}`);
     expect(deleteRes.status).toBe(200);
   });
 });

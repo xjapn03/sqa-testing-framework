@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
 import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[AV]-[FEAT-LISTS]-[HLTC-002] Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression", () => {
   const newName = "Renamed QA List";
@@ -24,11 +26,11 @@ describe("[AV]-[FEAT-LISTS]-[HLTC-002] Verificar que una petición PUT renombre 
 
   it("renombra la lista y el nuevo nombre se refleja en el tablero", async () => {
     // Acción
-    const putRes = await trello.put(`lists/${listId}`, { name: newName });
+    const putRes = await requestManager.put(`lists/${listId}`, { name: newName });
     const updated = await putRes.json();
 
     // Validación independiente: listas del tablero
-    const listsRes = await trello.get(`boards/${boardId}/lists`);
+    const listsRes = await requestManager.get(`boards/${boardId}/lists`);
     const lists = await listsRes.json();
     const found = lists.find((l) => l.id === listId);
 

@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
 import { createBoard, deleteBoard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke", () => {
   let board;
@@ -21,11 +23,11 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de 
 
   it("debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field", async () => {
     // 0.2 Precondición - Verificar tablero activo
-    const boardCheckRes = await trello.get(`boards/${board.id}`);
+    const boardCheckRes = await requestManager.get(`boards/${board.id}`);
     expect(boardCheckRes.status).toBe(200);
 
     // 2.1 Acción - POST crear custom field
-    const createRes = await trello.post("customFields", {
+    const createRes = await requestManager.post("customFields", {
       name: "Urgency Level",
       idModel: board.id,
       modelType: "board",
@@ -37,7 +39,7 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de 
     customField = await createRes.json();
 
     // 3.1 Read-back - GET para verificar el campo creado
-    const getRes = await trello.get(`customFields/${customField.id}`);
+    const getRes = await requestManager.get(`customFields/${customField.id}`);
     expect(getRes.status).toBe(200);
     const getBody = await getRes.json();
 
@@ -50,7 +52,7 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de 
     expect(getBody.type).toBe("text");
 
     // 3.2 Acción - PUT actualizar nombre
-    const updateRes = await trello.put(`customFields/${customField.id}`, {
+    const updateRes = await requestManager.put(`customFields/${customField.id}`, {
       name: "Priority Updated",
     });
     expect(updateRes.status).toBe(200);
@@ -58,7 +60,7 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de 
     expect(updateBody.name).toBe("Priority Updated");
 
     // 4.1 Clean up - DELETE del custom field
-    const deleteRes = await trello.delete(`customFields/${customField.id}`);
+    const deleteRes = await requestManager.delete(`customFields/${customField.id}`);
     expect(deleteRes.status).toBe(200);
   });
 });

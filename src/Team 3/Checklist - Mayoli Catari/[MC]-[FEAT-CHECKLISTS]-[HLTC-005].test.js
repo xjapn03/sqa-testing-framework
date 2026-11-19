@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
 import { cardChecklistsSchema } from "../shared/schemas.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checklist @priority:high @type:acceptance", () => {
   let card;
@@ -22,7 +24,7 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checkli
 
   it("elimina la checklist y verifica que ya no se puede consultar", async () => {
     // 1.2 Precondition - Crear checklist base
-    const createRes = await trello.post("checklists", {
+    const createRes = await requestManager.post("checklists", {
       idCard: card.id,
       name: "Checklist QA",
     });
@@ -31,14 +33,12 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checkli
     const checklistId = checklist.id;
 
     // 2.1 Action - DELETE eliminar checklist
-    const deleteRes = await trello.delete(`checklists/${checklistId}`);
+    const deleteRes = await requestManager.delete(`checklists/${checklistId}`);
     const deleteBody = await deleteRes.text();
 
     // 3.1 Read-back - GET verificar que ya no existe
-    const getRes = await trello.get(`checklists/${checklistId}`, {
-        throwHttpErrors: false,
-    });
-    const getCardRes = await trello.get(`cards/${card.id}`);
+    const getRes = await requestManager.get(`checklists/${checklistId}`);
+    const getCardRes = await requestManager.get(`cards/${card.id}`);
     const getCardBody = await getCardRes.json();
 
     // 1. Status code

@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
 import { createBoard, deleteBoard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[AV]-[FEAT-LISTS]-[HLTC-001] Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance", () => {
   const listName = "QA List Alejandra";
@@ -21,11 +23,11 @@ describe("[AV]-[FEAT-LISTS]-[HLTC-001] Verificar que una petición POST cree una
 
   it("crea la lista y queda disponible al consultarla", async () => {
     // Acción
-    const createRes = await trello.post("lists", { name: listName, idBoard: boardId });
+    const createRes = await requestManager.post("lists", { name: listName, idBoard: boardId });
     const created = await createRes.json();
 
     // Validación independiente: GET de la lista creada
-    const getRes = await trello.get(`lists/${created.id}`);
+    const getRes = await requestManager.get(`lists/${created.id}`);
     const fetched = await getRes.json();
 
     // 1. Status code

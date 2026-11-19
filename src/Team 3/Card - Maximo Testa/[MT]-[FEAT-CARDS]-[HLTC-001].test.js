@@ -1,17 +1,19 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { config } from "../shared/config.js";
 import { cardSchema } from "../shared/schemas.js";
 import { deleteCard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance", () => {
   const cardName = `QA Test Card ${Date.now()}`;
   const cardDesc = "Created from Vitest";
   let createdId;
 
-  // Precondición: la lista existe 
+  // Precondición: la lista existe
   beforeAll(async () => {
-    const res = await trello.get(`lists/${config.idList}/cards`);
+    const res = await requestManager.get(`lists/${config.idList}/cards`);
     expect(res.status).toBe(200);
   });
 
@@ -22,7 +24,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una
 
   it("crea la tarjeta y queda disponible al consultarla", async () => {
     // Acción
-    const createRes = await trello.post("cards", {
+    const createRes = await requestManager.post("cards", {
       idList: config.idList,
       name: cardName,
       desc: cardDesc,
@@ -31,9 +33,9 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una
     createdId = created.id;
 
     // Validacion independiente: GET de la tarjeta creada
-    const getRes = await trello.get(`cards/${createdId}`);
+    const getRes = await requestManager.get(`cards/${createdId}`);
     const fetched = await getRes.json();
-    const listAfter = await (await trello.get(`lists/${config.idList}/cards`)).json();
+    const listAfter = await (await requestManager.get(`lists/${config.idList}/cards`)).json();
 
     // 1. Status code
     expect(createRes.status).toBe(200);

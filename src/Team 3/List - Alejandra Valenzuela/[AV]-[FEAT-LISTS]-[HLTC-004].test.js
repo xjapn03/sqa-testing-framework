@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
 import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[AV]-[FEAT-LISTS]-[HLTC-004] Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression", () => {
   const listName = "ListsTest";
@@ -26,12 +28,12 @@ describe("[AV]-[FEAT-LISTS]-[HLTC-004] Verificar que una petición PUT mueva una
 
   it("mueve la lista al tablero destino y ya no está en el origen", async () => {
     // Acción
-    const putRes = await trello.put(`lists/${listId}`, { idBoard: destId });
+    const putRes = await requestManager.put(`lists/${listId}`, { idBoard: destId });
     const moved = await putRes.json();
 
     // Validación independiente: listas de ambos tableros
-    const destRes = await trello.get(`boards/${destId}/lists`);
-    const sourceRes = await trello.get(`boards/${sourceId}/lists`);
+    const destRes = await requestManager.get(`boards/${destId}/lists`);
+    const sourceRes = await requestManager.get(`boards/${sourceId}/lists`);
     const destLists = await destRes.json();
     const sourceLists = await sourceRes.json();
 
