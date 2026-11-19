@@ -30,3 +30,27 @@ export const createCustomField = async (idModel, name = `QA CustomField ${Date.n
   // ====== LISTS ======
 export const createList = async (idBoard, name = `QA List ${Date.now()}`) =>
   (await trello.post("lists", { name, idBoard })).json();
+
+// ====== MEMBERS ======
+export const getMember = async (
+  id = config.idMember,
+  fields = "id,username,fullName,bio,url,avatarUrl"
+) => (await trello.get(`members/${id}`, { fields })).json();
+
+export const listMemberBoards = async (fields = "id,name,closed,url") =>
+  (await trello.get(`members/${config.idMember}/boards`, { fields, filter: "open" })).json();
+
+export const createBoardStar = async (idBoard, pos = "top") =>
+  (await trello.post(`members/${config.idMember}/boardStars`, { idBoard, pos })).json();
+
+export const deleteBoardStar = (id) =>
+  trello.delete(`members/${config.idMember}/boardStars/${id}`);
+
+export const listBoardBackgrounds = async () =>
+  (await trello.get(`members/${config.idMember}/boardBackgrounds`)).json();
+
+export const createBoardBackground = async (formData) =>
+  (await trello.post(`members/${config.idMember}/boardBackgrounds`, null, { formData })).json();
+
+export const deleteBoardBackground = (id) =>
+  trello.delete(`members/${config.idMember}/boardBackgrounds/${id}`);
