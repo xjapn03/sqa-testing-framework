@@ -5,8 +5,13 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
-    "test:report": "vitest run --reporter=default --reporter=json --outputFile=reports/results.json",
+    "test:report": "vitest run --reporter=default --reporter=json --reporter=./shared/reporters/file-reporter.js --outputFile=reports/results.json",
     "test:logger": "vitest run shared/logger.test.js",
+    "test:cards": "vitest run \"Card - Maximo Testa\"",
+    "test:checklists": "vitest run \"Checklist - Mayoli Catari\"",
+    "test:customfields": "vitest run \"Custom Fields - Andreina Olivares\"",
+    "test:lists": "vitest run \"List - Alejandra Valenzuela\"",
+    "test:members": "vitest run \"Members - Juan Peraza\"",
     "lint": "eslint ."
   },
   "keywords": [],
