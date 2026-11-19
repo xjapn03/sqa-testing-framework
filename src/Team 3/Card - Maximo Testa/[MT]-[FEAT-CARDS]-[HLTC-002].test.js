@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance", () => {
   const newName = `QA Updated Card ${Date.now()}`;
@@ -20,11 +22,11 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice
 
   it("actualiza los datos y el cambio persiste", async () => {
     // Accion
-    const putRes = await trello.put(`cards/${card.id}`, { name: newName, desc: newDesc });
+    const putRes = await requestManager.put(`cards/${card.id}`, { name: newName, desc: newDesc });
     const updated = await putRes.json();
 
     // Validacion: GET de la tarjeta actualizada
-    const getRes = await trello.get(`cards/${card.id}`);
+    const getRes = await requestManager.get(`cards/${card.id}`);
     const fetched = await getRes.json();
 
     // 1. Status code

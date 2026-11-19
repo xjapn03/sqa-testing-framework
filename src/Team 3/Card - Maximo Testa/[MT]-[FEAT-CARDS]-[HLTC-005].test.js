@@ -1,8 +1,10 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { z } from "zod";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { config } from "../shared/config.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
+
+const requestManager = RequestManager.getInstance();
 
 // Respuesta de Trello al borrar una tarjeta: {"limits":{}}
 const deleteResponseSchema = z.object({ limits: z.object({}) }).strict();
@@ -22,13 +24,13 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimin
 
   it("elimina la tarjeta y ya no se puede recuperar", async () => {
     // Acción
-    const delRes = await trello.delete(`cards/${card.id}`);
+    const delRes = await requestManager.delete(`cards/${card.id}`);
     const delBody = await delRes.json();
 
     // Validacion: GET de la tarjeta borrada y estado de la lista
-    const getRes = await trello.get(`cards/${card.id}`);
+    const getRes = await requestManager.get(`cards/${card.id}`);
     const getText = await getRes.text();
-    const listAfter = await (await trello.get(`lists/${config.idList}/cards`)).json();
+    const listAfter = await (await requestManager.get(`lists/${config.idList}/cards`)).json();
 
     // 1. Status code
     expect(delRes.status).toBe(200);

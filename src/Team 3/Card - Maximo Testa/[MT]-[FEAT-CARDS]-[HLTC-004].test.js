@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeAll } from "vitest";
-import { trello } from "../shared/client.js";
+import { RequestManager } from "../shared/RequestManager.js";
 import { config } from "../shared/config.js";
 import { cardSchema } from "../shared/schemas.js";
+
+const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:security,negative", () => {
   const cardName = `QA Negative Card ${Date.now()}`;
@@ -9,7 +11,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree 
 
   // Precondicion: la lista de pruebas es accesible
   beforeAll(async () => {
-    const res = await trello.get(`lists/${config.idList}/cards`);
+    const res = await requestManager.get(`lists/${config.idList}/cards`);
     expect(res.status).toBe(200);
   });
 
@@ -17,11 +19,11 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree 
 
   it("rechaza la petición sin idList y no crea ninguna tarjeta", async () => {
     // Acción: POST sin el campo obligatorio idList
-    const res = await trello.post("cards", { name: cardName, desc: cardDesc });
+    const res = await requestManager.post("cards", { name: cardName, desc: cardDesc });
     const text = await res.text();
 
     // Validacion: estado real de la lista
-    const listAfter = await (await trello.get(`lists/${config.idList}/cards`)).json();
+    const listAfter = await (await requestManager.get(`lists/${config.idList}/cards`)).json();
 
     // 1. Status code
     expect(res.status).toBe(400);
