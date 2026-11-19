@@ -167,3 +167,13 @@ Un test se considera terminado cuando cumple **todos** estos puntos:
 - Cada cambio se hace en una rama propia: `feat/<modulo>-<descripcion>` (ejemplo: `feat/cards-hltc-001`).
 - Se abre un Pull Request con el reporte de tests adjunto y se requieren 2 aprobaciones antes del merge.
 - Commits con formato [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
+
+## Reglas de revisión de merge requests
+
+Toda MR nueva usa la plantilla de `.gitlab/merge_request_templates/Default.md`.
+
+- Dos aprobaciones como mínimo; quien abre el MR no puede aprobarlo.
+- Al menos un revisor distinto de Maximo, para distribuir la carga.
+- La evidencia se adjunta siempre, incluso en cambios de infraestructura: salida de la corrida, `logs/test-run.log` y `reports/results.json`.
+- Un MR no mezcla infraestructura con casos de prueba nuevos.
+- Todo cambio mecánico sobre archivos de otro integrante se anuncia en el MR y se pide revisión al dueño.
