@@ -9,13 +9,10 @@ const deleteResponseSchema = z.object({ limits: z.object({}) }).strict();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance", () => {
   let card;
-  let cardsBefore;
 
   // Precondicion: tarjeta existente
   beforeAll(async () => {
     card = await createCard();
-    const list = await (await trello.get(`lists/${config.idList}/cards`)).json();
-    cardsBefore = list.length;
   });
 
   // Limpieza de seguridad: si el test falla antes del DELETE, la tarjeta no queda molestando
