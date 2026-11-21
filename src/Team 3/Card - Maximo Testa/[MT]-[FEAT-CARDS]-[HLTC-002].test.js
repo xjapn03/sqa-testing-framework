@@ -1,23 +1,31 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
-import { createCard, deleteCard } from "../shared/helpers.js";
+import {
+  createTempListContext,
+  cleanupBoard,
+  createCardInList,
+} from "../shared/helpers.js";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance", () => {
   const newName = `QA Updated Card ${Date.now()}`;
   const newDesc = "Updated from Vitest";
+  let ctx;
   let card;
 
   // Precondición: tarjeta existente
   beforeAll(async () => {
-    card = await createCard();
+    ctx = await createTempListContext();
+    card = await createCardInList(ctx.list.id);
   });
 
   // Limpieza
   afterAll(async () => {
-    await deleteCard(card.id);
+    if (ctx?.board?.id) {
+      await cleanupBoard(ctx.board.id);
+    }
   });
 
   it("actualiza los datos y el cambio persiste", async () => {
@@ -38,7 +46,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice
     expect(updated.name).toBe(newName);
     expect(updated.desc).toBe(newDesc);
     expect(updated.closed).toBe(false);
-    expect(updated.idList).toBe(card.idList);
+    expect(updated.idList).toBe(ctx.list.id);
 
     // 3. Schema
     expect(cardSchema.safeParse(updated).success).toBe(true);
@@ -48,6 +56,6 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice
     expect(fetched.name).toBe(newName);
     expect(fetched.desc).toBe(newDesc);
     expect(fetched.name).not.toBe(card.name);
-    expect(fetched.idBoard).toBe(card.idBoard);
+    expect(fetched.idBoard).toBe(ctx.board.id);
   });
 });

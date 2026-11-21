@@ -1,21 +1,28 @@
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
-import { config } from "../shared/config.js";
 import { cardSchema } from "../shared/schemas.js";
+import { createTempListContext, cleanupBoard } from "../shared/helpers.js";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:security,negative", () => {
   const cardName = `QA Negative Card ${Date.now()}`;
   const cardDesc = `Created without idList ${Date.now()}`;
+  let ctx;
 
   // Precondicion: la lista de pruebas es accesible
   beforeAll(async () => {
-    const res = await requestManager.get(`lists/${config.idList}/cards`);
+    ctx = await createTempListContext();
+    const res = await requestManager.get(`lists/${ctx.list.id}/cards`);
     expect(res.status).toBe(200);
   });
 
-  // No hay limpieza: el test espera que no se cree ninguna tarjeta
+  // Limpieza del tablero temporal
+  afterAll(async () => {
+    if (ctx?.board?.id) {
+      await cleanupBoard(ctx.board.id);
+    }
+  });
 
   it("rechaza la petición sin idList y no crea ninguna tarjeta", async () => {
     // Acción: POST sin el campo obligatorio idList
@@ -23,7 +30,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree 
     const text = await res.text();
 
     // Validacion: estado real de la lista
-    const listAfter = await (await requestManager.get(`lists/${config.idList}/cards`)).json();
+    const listAfter = await (await requestManager.get(`lists/${ctx.list.id}/cards`)).json();
 
     // 1. Status code
     expect(res.status).toBe(400);

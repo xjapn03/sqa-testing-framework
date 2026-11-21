@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
-import { createCard, deleteCard } from "../shared/helpers.js";
+import { createCard, deleteCard, cleanupBoard } from "../shared/helpers.js";
 import { checklistSchema, checkItemSchema } from "../shared/schemas.js";
 
 const requestManager = RequestManager.getInstance();
@@ -19,6 +19,9 @@ describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marc
     // 9.1 Clean up - Eliminar la tarjeta creada
     if (card?.id) {
       await deleteCard(card.id);
+    }
+    if (card?._tempBoardId) {
+      await cleanupBoard(card._tempBoardId);
     }
   });
 
