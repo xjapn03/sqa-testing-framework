@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
-import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+import { createList } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
 import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
@@ -11,23 +12,16 @@ const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-003";
 const LIST_NAME = "ArchiveTestList";
 
 describe(`${TEST_ID} Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression`, () => {
-  let boardId;
+  // Precondición y limpieza: tablero aislado (hook común)
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let listId;
 
-  // Precondición: tablero aislado + lista activa
+  // Precondición propia: lista activa
   beforeAll(async () => {
-    const board = await createBoard(`${BOARD_NAME_PREFIX}-${Date.now()}`);
-    boardId = board.id;
-    const list = await createList(boardId, LIST_NAME);
+    const list = await createList(board.boardId, LIST_NAME);
     expect(list.closed).toBe(false);
     listId = list.id;
-    logger.info("test:precondition", { test: TEST_ID, boardId, listId });
-  });
-
-  // Limpieza
-  afterAll(async () => {
-    if (boardId) await deleteBoard(boardId);
-    logger.info("test:cleanup", { test: TEST_ID, boardId });
+    logger.info("test:precondition", { test: TEST_ID, listId });
   });
 
   it("archiva la lista y deja de aparecer entre las listas activas", async () => {
@@ -39,7 +33,7 @@ describe(`${TEST_ID} Verificar que una petición PUT archive una lista (closed=t
     // Validación independiente: GET de la lista + listas activas del tablero
     const getRes = await requestManager.get(`lists/${listId}`);
     const fetched = await getRes.json();
-    const activeLists = await (await requestManager.get(`boards/${boardId}/lists`)).json();
+    const activeLists = await (await requestManager.get(`boards/${board.boardId}/lists`)).json();
 
     // 1. Status code
     expect(putRes.status).toBe(200);
@@ -55,7 +49,7 @@ describe(`${TEST_ID} Verificar que una petición PUT archive una lista (closed=t
 
     // 4. Integridad de datos
     expect(fetched.id).toBe(listId);
-    expect(fetched.idBoard).toBe(boardId);
+    expect(fetched.idBoard).toBe(board.boardId);
     expect(fetched.closed).toBe(true);
     expect(activeLists.map((l) => l.id)).not.toContain(listId);
   });

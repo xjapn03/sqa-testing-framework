@@ -66,6 +66,8 @@ equipo3-sqa3/
 │  ├─ RequestManager.test.js     Test de identidad del singleton
 │  ├─ logger.js                  Logger a archivo con redacción de secretos
 │  ├─ logger.test.js             Test del logger
+│  ├── hooks.js
+│  ├── setup.js
 │  ├─ reporters/
 │  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
 │  ├─ schemas.js                 Schemas Zod por entidad
@@ -132,6 +134,10 @@ Todos los tests siguen el mismo patrón **precondición → acción → validaci
 | Precondición | `beforeAll` (usando `shared/helpers.js`) |
 | Acción y validación | `it(...)` |
 | Limpieza | `afterAll` |
+
+### Hooks comunes
+- `shared/setup.js` (registrado en `vitest.config.js` como `setupFiles`): `beforeAll` y `afterAll` globales que registran `file:start` y `file:end` en el log para todos los tests.
+- `shared/hooks.js`: `useTempBoard(testId, prefix)` crea un tablero aislado como precondición y lo elimina como postcondición. Cada test agrega su propio `beforeAll` solo para datos específicos (por ejemplo, una lista).
 
 ### Las 4 verificaciones por test
 

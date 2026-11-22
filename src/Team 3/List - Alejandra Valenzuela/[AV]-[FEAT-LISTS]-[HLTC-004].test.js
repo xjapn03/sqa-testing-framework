@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
-import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+import { createList } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
 import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
@@ -12,36 +13,28 @@ const DEST_BOARD_PREFIX = "QA3-T3-Lists-HLTC-004-dest";
 const LIST_NAME = "ListsTest";
 
 describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression`, () => {
-  let sourceId;
-  let destId;
+  // Precondición y limpieza: tablero origen y destino (hook común)
+  const source = useTempBoard(TEST_ID, SOURCE_BOARD_PREFIX);
+  const dest = useTempBoard(TEST_ID, DEST_BOARD_PREFIX);
   let listId;
 
-  // Precondición: tablero origen, tablero destino y lista en el origen
+  // Precondición propia: lista en el origen
   beforeAll(async () => {
-    sourceId = (await createBoard(`${SOURCE_BOARD_PREFIX}-${Date.now()}`)).id;
-    destId = (await createBoard(`${DEST_BOARD_PREFIX}-${Date.now()}`)).id;
-    const list = await createList(sourceId, LIST_NAME);
-    expect(list.idBoard).toBe(sourceId);
+    const list = await createList(source.boardId, LIST_NAME);
+    expect(list.idBoard).toBe(source.boardId);
     listId = list.id;
-    logger.info("test:precondition", { test: TEST_ID, sourceId, destId, listId });
-  });
-
-  // Limpieza
-  afterAll(async () => {
-    if (sourceId) await deleteBoard(sourceId);
-    if (destId) await deleteBoard(destId);
-    logger.info("test:cleanup", { test: TEST_ID, sourceId, destId });
+    logger.info("test:precondition", { test: TEST_ID, listId });
   });
 
   it("mueve la lista al tablero destino y ya no está en el origen", async () => {
     // Acción
-    const putRes = await requestManager.put(`lists/${listId}`, { idBoard: destId });
+    const putRes = await requestManager.put(`lists/${listId}`, { idBoard: dest.boardId });
     const moved = await putRes.json();
-    logger.info("test:action", { test: TEST_ID, listId, movedTo: destId });
+    logger.info("test:action", { test: TEST_ID, listId, movedTo: dest.boardId });
 
     // Validación independiente: listas de ambos tableros
-    const destRes = await requestManager.get(`boards/${destId}/lists`);
-    const sourceRes = await requestManager.get(`boards/${sourceId}/lists`);
+    const destRes = await requestManager.get(`boards/${dest.boardId}/lists`);
+    const sourceRes = await requestManager.get(`boards/${source.boardId}/lists`);
     const destLists = await destRes.json();
     const sourceLists = await sourceRes.json();
 
@@ -51,7 +44,7 @@ describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tabl
     expect(sourceRes.status).toBe(200);
 
     // 2. Body
-    expect(moved.idBoard).toBe(destId);
+    expect(moved.idBoard).toBe(dest.boardId);
     expect(moved.name).toBe(LIST_NAME);
     expect(moved.closed).toBe(false);
 

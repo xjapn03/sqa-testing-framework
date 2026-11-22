@@ -1,7 +1,7 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
-import { createBoard, deleteBoard } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
 import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
@@ -11,24 +11,11 @@ const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-005";
 const INVALID_LIST_NAME = "Invalid List";
 
 describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative`, () => {
-  let boardId;
-
-  // Precondición: tablero aislado y vacío
-  beforeAll(async () => {
-    const board = await createBoard(`${BOARD_NAME_PREFIX}-${Date.now()}`);
-    expect(board.id).toBeTruthy();
-    boardId = board.id;
-    logger.info("test:precondition", { test: TEST_ID, boardId });
-  });
-
-  // Limpieza
-  afterAll(async () => {
-    if (boardId) await deleteBoard(boardId);
-    logger.info("test:cleanup", { test: TEST_ID, boardId });
-  });
+  // Precondición y limpieza: tablero aislado y vacío (hook común)
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 
   const cases = [
-    { title: "sin name", params: () => ({ idBoard: boardId }) },
+    { title: "sin name", params: () => ({ idBoard: board.boardId }) },
     { title: "sin idBoard", params: () => ({ name: INVALID_LIST_NAME }) },
     { title: "sin name ni idBoard", params: () => ({}) },
   ];
@@ -42,7 +29,7 @@ describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea
     logger.info("test:action", { test: TEST_ID, case: title, status: res.status });
 
     // Validación independiente: el tablero sigue sin listas
-    const listsRes = await requestManager.get(`boards/${boardId}/lists`);
+    const listsRes = await requestManager.get(`boards/${board.boardId}/lists`);
     const lists = await listsRes.json();
 
     // 1. Status code

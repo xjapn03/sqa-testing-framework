@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { listSchema } from "../shared/schemas.js";
-import { createBoard, createList, deleteBoard } from "../shared/helpers.js";
+import { createList } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
 import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
@@ -12,23 +13,16 @@ const ORIGINAL_LIST_NAME = "QA Original List";
 const NEW_LIST_NAME = "Renamed QA List";
 
 describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression`, () => {
-  let boardId;
+  // Precondición y limpieza: tablero aislado (hook común)
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let listId;
 
-  // Precondición: tablero aislado + lista base
+  // Precondición propia: lista base
   beforeAll(async () => {
-    const board = await createBoard(`${BOARD_NAME_PREFIX}-${Date.now()}`);
-    boardId = board.id;
-    const list = await createList(boardId, ORIGINAL_LIST_NAME);
+    const list = await createList(board.boardId, ORIGINAL_LIST_NAME);
     expect(list.id).toBeTruthy();
     listId = list.id;
-    logger.info("test:precondition", { test: TEST_ID, boardId, listId });
-  });
-
-  // Limpieza
-  afterAll(async () => {
-    if (boardId) await deleteBoard(boardId);
-    logger.info("test:cleanup", { test: TEST_ID, boardId });
+    logger.info("test:precondition", { test: TEST_ID, listId });
   });
 
   it("renombra la lista y el nuevo nombre se refleja en el tablero", async () => {
@@ -38,7 +32,7 @@ describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existent
     logger.info("test:action", { test: TEST_ID, listId, newName: NEW_LIST_NAME });
 
     // Validación independiente: listas del tablero
-    const listsRes = await requestManager.get(`boards/${boardId}/lists`);
+    const listsRes = await requestManager.get(`boards/${board.boardId}/lists`);
     const lists = await listsRes.json();
     const found = lists.find((l) => l.id === listId);
 
