@@ -3,14 +3,29 @@ import { config } from "./config.js";
 
 const requestManager = RequestManager.getInstance();
 
-export const createCard = async (name = `QA Card ${Date.now()}`) =>
-  (
+export const createCard = async (
+  name = `QA Card ${Date.now()}`,
+  idList = config.idList
+) => {
+  let targetListId = idList;
+  let tempBoardId = null;
+
+  if (!targetListId) {
+    const { board, list } = await createTempListContext();
+    targetListId = list.id;
+    tempBoardId = board.id;
+  }
+
+  const card = await (
     await requestManager.post("cards", {
-      idList: config.idList,
+      idList: targetListId,
       name,
       desc: "Created from Vitest",
     })
   ).json();
+
+  return tempBoardId ? { ...card, _tempBoardId: tempBoardId } : card;
+};
 
 export const deleteCard = (id) => requestManager.delete(`cards/${id}`);
 
@@ -80,3 +95,27 @@ export const createBoardBackground = async (formData) =>
 
 export const deleteBoardBackground = (id) =>
   requestManager.delete(`members/${config.idMember}/boardBackgrounds/${id}`);
+
+export const createTempListContext = async (
+  boardName = `QA Board ${Date.now}`,
+  listName = `QA List ${Date.now}`
+) => {
+  const board = await createBoard(boardName);
+  const list = await createList(board.id, listName);
+  return {board, list};
+};
+
+export const cleanupBoard = (boardId) => deleteBoard(boardId);
+
+export const createCardInList = async(
+  idList,
+  name = `QA Card ${Date.now}`,
+  desc = `Created from vitest`
+) => 
+(
+  await requestManager.post("cards", {
+    idList,
+    name,
+    desc
+  })
+).json();

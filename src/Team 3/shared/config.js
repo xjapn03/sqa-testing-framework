@@ -8,13 +8,12 @@ export const config = {
   baseUrl: process.env.TRELLO_BASE_URL || DEFAULT_BASE_URL,
   key: process.env.TRELLO_KEY,
   token: process.env.TRELLO_TOKEN,
-  idList: process.env.TRELLO_ID_LIST,
   idMember: process.env.TRELLO_ID_MEMBER || "me",
   logLevel: process.env.LOG_LEVEL || DEFAULT_LOG_LEVEL,
   logFile: process.env.LOG_FILE || DEFAULT_LOG_FILE,
 };
 
-const required = ["key", "token", "idList"];
+const required = ["key", "token"];
 
 for (const name of required) {
   if (!config[name]) {

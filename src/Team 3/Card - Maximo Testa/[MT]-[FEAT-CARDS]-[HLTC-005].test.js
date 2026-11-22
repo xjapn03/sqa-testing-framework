@@ -1,8 +1,12 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { z } from "zod";
 import { RequestManager } from "../shared/RequestManager.js";
-import { config } from "../shared/config.js";
-import { createCard, deleteCard } from "../shared/helpers.js";
+import {
+  createTempListContext,
+  cleanupBoard,
+  createCardInList,
+  deleteCard,
+} from "../shared/helpers.js";
 
 const requestManager = RequestManager.getInstance();
 
@@ -10,16 +14,23 @@ const requestManager = RequestManager.getInstance();
 const deleteResponseSchema = z.object({ limits: z.object({}) }).strict();
 
 describe("[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance", () => {
+  let ctx;
   let card;
 
   // Precondicion: tarjeta existente
   beforeAll(async () => {
-    card = await createCard();
+    ctx = await createTempListContext();
+    card = await createCardInList(ctx.list.id);
   });
 
   // Limpieza de seguridad: si el test falla antes del DELETE, la tarjeta no queda molestando
   afterAll(async () => {
-    await deleteCard(card.id);
+    if (card?.id) {
+      await deleteCard(card.id);
+    }
+    if (ctx?.board?.id) {
+      await cleanupBoard(ctx.board.id);
+    }
   });
 
   it("elimina la tarjeta y ya no se puede recuperar", async () => {
@@ -30,7 +41,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimin
     // Validacion: GET de la tarjeta borrada y estado de la lista
     const getRes = await requestManager.get(`cards/${card.id}`);
     const getText = await getRes.text();
-    const listAfter = await (await requestManager.get(`lists/${config.idList}/cards`)).json();
+    const listAfter = await (await requestManager.get(`lists/${ctx.list.id}/cards`)).json();
 
     // 1. Status code
     expect(delRes.status).toBe(200);
