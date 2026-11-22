@@ -1,56 +1,58 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
-import { createTempListContext, cleanupBoard } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
+import { createList } from "../shared/helpers.js";
+import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance", () => {
-  const cardName = `QA Test Card ${Date.now()}`;
-  const cardDesc = "Created from Vitest";
-  let ctx;
-  let createdId;
+const TEST_ID = "[MT]-[FEAT-CARDS]-[HLTC-001]";
+const BOARD_NAME_PREFIX = "QA3-T3-Cards-HLTC-001";
+const LIST_NAME = "QA List Maximo";
+const CARD_NAME = `QA Test Card ${Date.now()}`;
+const CARD_DESC = "Created from Vitest";
+const CARD_URL_FRAGMENT = "trello.com/c/";
+const HTTP_OK = 200;
 
- // Precondición: la lista existe 
+describe(`${TEST_ID} Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance`, () => {
+  // Precondición y limpieza: tablero aislado 
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
+  let list;
+
+  // Precondición: la lista existe
   beforeAll(async () => {
-    ctx = await createTempListContext();
-  });
-
-  // Limpieza 
-  afterAll(async () => {
-    if (ctx?.board?.id) {
-      await cleanupBoard(ctx.board.id);
-    }
+    list = await createList(board.boardId, LIST_NAME);
   });
 
   it("crea la tarjeta y queda disponible al consultarla", async () => {
     // Acción
     const createRes = await requestManager.post("cards", {
-      idList: ctx.list.id,
-      name: cardName,
-      desc: cardDesc,
+      idList: list.id,
+      name: CARD_NAME,
+      desc: CARD_DESC,
     });
     const created = await createRes.json();
-    createdId = created.id;
+    logger.info("test:action", { test: TEST_ID, cardId: created.id });
 
-    // Validación independiente: GET de la tarjeta creada
-    const getRes = await requestManager.get(`cards/${createdId}`);
+    // Validación: GET de la tarjeta creada
+    const getRes = await requestManager.get(`cards/${created.id}`);
     const fetched = await getRes.json();
     const listAfter = await (
-      await requestManager.get(`lists/${ctx.list.id}/cards`)
+      await requestManager.get(`lists/${list.id}/cards`)
     ).json();
 
     // 1. Status code
-    expect(createRes.status).toBe(200);
-    expect(getRes.status).toBe(200);
+    expect(createRes.status).toBe(HTTP_OK);
+    expect(getRes.status).toBe(HTTP_OK);
 
     // 2. Body
-    expect(created.name).toBe(cardName);
-    expect(created.desc).toBe(cardDesc);
-    expect(created.idList).toBe(ctx.list.id);
+    expect(created.name).toBe(CARD_NAME);
+    expect(created.desc).toBe(CARD_DESC);
+    expect(created.idList).toBe(list.id);
     expect(created.closed).toBe(false);
     expect(created.idLabels).toEqual([]);
-    expect(created.url).toContain("trello.com/c/");
+    expect(created.url).toContain(CARD_URL_FRAGMENT);
 
     // 3. Schema
     expect(cardSchema.safeParse(created).success).toBe(true);
@@ -58,7 +60,7 @@ describe("[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una
 
     // 4. Integridad de datos
     expect(fetched.id).toBe(created.id);
-    expect(fetched.name).toBe(cardName);
-    expect(listAfter.map((c) => c.id)).toContain(createdId);
+    expect(fetched.name).toBe(CARD_NAME);
+    expect(listAfter.map((c) => c.id)).toContain(created.id);
   });
 });

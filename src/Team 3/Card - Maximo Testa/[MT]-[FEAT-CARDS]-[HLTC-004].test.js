@@ -1,50 +1,56 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
-import { createTempListContext, cleanupBoard } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
+import { createList } from "../shared/helpers.js";
+import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:security,negative", () => {
-  const cardName = `QA Negative Card ${Date.now()}`;
-  const cardDesc = `Created without idList ${Date.now()}`;
-  let ctx;
+const TEST_ID = "[MT]-[FEAT-CARDS]-[HLTC-004]";
+const BOARD_NAME_PREFIX = "QA3-T3-Cards-HLTC-004";
+const LIST_NAME = "QA List Maximo";
+const CARD_NAME = `QA Negative Card ${Date.now()}`;
+const CARD_DESC = `Created without idList ${Date.now()}`;
+const EXPECTED_ERROR_TEXT = "invalid value for idList";
+const CONTENT_TYPE_TEXT = "text/plain";
+const HTTP_OK = 200;
+const HTTP_BAD_REQUEST = 400;
 
-  // Precondicion: la lista de pruebas es accesible
+describe(`${TEST_ID} Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:negative,validation`, () => {
+  // Precondición y limpieza: tablero aislado 
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
+  let list;
+
+  // Precondición: la lista de pruebas es accesible
   beforeAll(async () => {
-    ctx = await createTempListContext();
-    const res = await requestManager.get(`lists/${ctx.list.id}/cards`);
-    expect(res.status).toBe(200);
-  });
-
-  // Limpieza del tablero temporal
-  afterAll(async () => {
-    if (ctx?.board?.id) {
-      await cleanupBoard(ctx.board.id);
-    }
+    list = await createList(board.boardId, LIST_NAME);
+    const res = await requestManager.get(`lists/${list.id}/cards`);
+    expect(res.status).toBe(HTTP_OK);
   });
 
   it("rechaza la petición sin idList y no crea ninguna tarjeta", async () => {
     // Acción: POST sin el campo obligatorio idList
-    const res = await requestManager.post("cards", { name: cardName, desc: cardDesc });
+    const res = await requestManager.post("cards", { name: CARD_NAME, desc: CARD_DESC });
     const text = await res.text();
+    logger.info("test:action", { test: TEST_ID, status: res.status });
 
-    // Validacion: estado real de la lista
-    const listAfter = await (await requestManager.get(`lists/${ctx.list.id}/cards`)).json();
+    // Validación: estado real de la lista
+    const listAfter = await (await requestManager.get(`lists/${list.id}/cards`)).json();
 
     // 1. Status code
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(HTTP_BAD_REQUEST);
 
     // 2. Body: Trello responde el error en texto plano
-    expect(text).toBe("invalid value for idList");
-    expect(text).not.toContain(cardName);
+    expect(text).toBe(EXPECTED_ERROR_TEXT);
+    expect(text).not.toContain(CARD_NAME);
 
-    // 3. Schema / formato: la respuesta no es una tarjeta sino que es texto plano
-    expect(res.headers.get("content-type")).toContain("text/plain");
+    // 3. Schema / formato: la respuesta no es una tarjeta sino texto plano
+    expect(res.headers.get("content-type")).toContain(CONTENT_TYPE_TEXT);
     expect(cardSchema.safeParse(text).success).toBe(false);
 
-    // 4. Integridad de datos: ninguna tarjeta tiene el nombre ni la descripcion enviados
-    expect(listAfter.map((c) => c.name)).not.toContain(cardName);
-    expect(listAfter.map((c) => c.desc)).not.toContain(cardDesc);
+    // 4. Integridad de datos: ninguna tarjeta tiene el nombre ni la descripción enviados
+    expect(listAfter.map((c) => c.name)).not.toContain(CARD_NAME);
+    expect(listAfter.map((c) => c.desc)).not.toContain(CARD_DESC);
   });
 });
