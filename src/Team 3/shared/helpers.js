@@ -5,7 +5,7 @@ const requestManager = RequestManager.getInstance();
 
 export const createCard = async (
   name = `QA Card ${Date.now()}`,
-  idList = config.idList
+  idList
 ) => {
   let targetListId = idList;
   let tempBoardId = null;
@@ -97,21 +97,21 @@ export const deleteBoardBackground = (id) =>
   requestManager.delete(`members/${config.idMember}/boardBackgrounds/${id}`);
 
 export const createTempListContext = async (
-  boardName = `QA Board ${Date.now}`,
-  listName = `QA List ${Date.now}`
+  boardName = `QA Board ${Date.now()}`,
+  listName = `QA List ${Date.now()}`
 ) => {
   const board = await createBoard(boardName);
   const list = await createList(board.id, listName);
-  return {board, list};
+  return { board, list };
 };
 
 export const cleanupBoard = (boardId) => deleteBoard(boardId);
 
 export const createCardInList = async(
   idList,
-  name = `QA Card ${Date.now}`,
+  name = `QA Card ${Date.now()}`,
   desc = `Created from vitest`
-) => 
+) =>
 (
   await requestManager.post("cards", {
     idList,

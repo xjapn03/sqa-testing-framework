@@ -6,13 +6,14 @@ Framework de pruebas automatizadas para la API REST de Trello, desarrollado por 
 - **Cliente HTTP:** [Ky](https://github.com/sindresorhus/ky)
 - **Test runner:** [Vitest](https://vitest.dev)
 - **Validación de schemas:** [Zod](https://zod.dev)
+- **Linter:** [ESLint](https://eslint.org)
 
 ## Integrantes y módulos
 
 | Integrante | Módulo | Carpeta |
 |---|---|---|
 | Maximo Testa | Cards | `Card - Maximo Testa` |
-| Mayoli Catari | Checklist | `Checklist -Mayoli Catari` |
+| Mayoli Catari | Checklist | `Checklist - Mayoli Catari` |
 | Andreina Olivares | Custom Fields | `Custom Fields - Andreina Olivares` |
 | Alejandra Valenzuela | List | `List - Alejandra Valenzuela` |
 | Juan Peraza | Members | `Members - Juan Peraza` |
@@ -21,7 +22,6 @@ Framework de pruebas automatizadas para la API REST de Trello, desarrollado por 
 
 - Node.js 22 o superior
 - Una API key y un token de Trello (https://trello.com/power-ups/admin)
-- El ID de una lista de un tablero de pruebas
 
 ## Cómo ejecutar
 
@@ -47,7 +47,6 @@ El reporte queda en `reports/results.json`.
 | `TRELLO_BASE_URL` | URL base de la API (opcional, por defecto `https://api.trello.com/1`) |
 | `TRELLO_KEY` | API key de Trello |
 | `TRELLO_TOKEN` | Token asociado a esa API key |
-| `TRELLO_ID_LIST` | ID de la lista del tablero de pruebas donde se crean las tarjetas |
 | `TRELLO_ID_MEMBER` | ID o alias del miembro para los tests de Members (opcional, por defecto `me`) |
 | `LOG_LEVEL` | Nivel mínimo del log: `debug`, `info`, `warn` o `error` (opcional, por defecto `info`) |
 | `LOG_FILE` | Ruta del archivo de log (opcional, por defecto `logs/test-run.log`) |
@@ -57,30 +56,48 @@ El reporte queda en `reports/results.json`.
 ## Estructura del proyecto
 
 ```
-src/Team 3/
+equipo3-sqa3/
+├─ .gitlab/                      Plantillas de merge request
+├─ reports/                      Generado por test:report (results.json)
+├─ logs/                         Generado por las corridas (no se versiona)
 ├─ shared/                       Código común a todos los integrantes
 │  ├─ config.js                  Lee y valida las variables de entorno
 │  ├─ RequestManager.js          Singleton de peticiones HTTP con Ky
 │  ├─ RequestManager.test.js     Test de identidad del singleton
 │  ├─ logger.js                  Logger a archivo con redacción de secretos
+│  ├─ logger.test.js             Test del logger
+│  ├── hooks.js
+│  ├── setup.js
 │  ├─ reporters/
 │  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
 │  ├─ schemas.js                 Schemas Zod por entidad
 │  ├─ test-data.js               Fixtures compartidos (Members)
-│  └─ helpers.js                 Crear/borrar datos para hooks (cards, labels)
-├─ Card - Maximo Testa/
-├─ Checklist - Mayoli Catari/
-├─ Custom Fields - Andreina Olivares/
-├─ List - Alejandra Valenzuela/
-├─ Members - Juan Peraza/
-├─ logs/                         Generado por las corridas (no se versiona)
+│  └─ helpers.js                 Crear/borrar datos para hooks (cards, boards, lists, etc.)
+├─ src/
+│  └─ Team 3/
+│     ├─ Card - Maximo Testa/
+│     ├─ Checklist - Mayoli Catari/
+│     ├─ Custom Fields - Andreina Olivares/
+│     ├─ List - Alejandra Valenzuela/
+│     └─ Members - Juan Peraza/
 ├─ .env.example
+├─ eslint.config.js
 ├─ package.json
 ├─ vitest.config.js
 └─ README.md
 ```
 
-Cada carpeta de integrante contiene un archivo por caso de prueba: `HLTC-00X.test.js`.
+Cada carpeta de integrante contiene un archivo por caso de prueba: `[XX]-[FEAT-<MÓDULO>]-[HLTC-00X].test.js`.
+
+### Casos de Lists
+
+| Caso | Endpoint | Qué valida |
+|---|---|---|
+| HLTC-001 | `POST /lists`, `GET /lists/{id}` | Creación de una lista en un tablero |
+| HLTC-002 | `PUT /lists/{id}` | Renombrado de una lista |
+| HLTC-003 | `PUT /lists/{id}` (`closed=true`) | Archivado de una lista |
+| HLTC-004 | `PUT /lists/{id}` (`idBoard`) | Movimiento de una lista a otro tablero |
+| HLTC-005 | `POST /lists` sin datos obligatorios | Rechazo 400 (3 casos: sin `name`, sin `idBoard`, sin ambos) |
 
 ### Casos de Members
 
@@ -118,6 +135,10 @@ Todos los tests siguen el mismo patrón **precondición → acción → validaci
 | Acción y validación | `it(...)` |
 | Limpieza | `afterAll` |
 
+### Hooks comunes
+- `shared/setup.js` (registrado en `vitest.config.js` como `setupFiles`): `beforeAll` y `afterAll` globales que registran `file:start` y `file:end` en el log para todos los tests.
+- `shared/hooks.js`: `useTempBoard(testId, prefix)` crea un tablero aislado como precondición y lo elimina como postcondición. Cada test agrega su propio `beforeAll` solo para datos específicos (por ejemplo, una lista).
+
 ### Las 4 verificaciones por test
 
 Cada test valida, como mínimo:
@@ -126,6 +147,20 @@ Cada test valida, como mínimo:
 2. **Body**: campos y valores esperados.
 3. **Schema**: estructura completa validada con Zod.
 4. **Integridad de datos**: los datos enviados coinciden con los devueltos (o con un GET posterior).
+
+### Constantes en los tests
+
+No hay valores fijos dentro del cuerpo de los tests. Los textos (ID del caso, prefijo del tablero, nombres de listas, etc.) se definen como constantes en MAYÚSCULAS al inicio del archivo, o en `shared/test-data.js` cuando se comparten:
+
+```javascript
+const TEST_ID = "[AV]-[FEAT-LISTS]-[HLTC-001]";
+const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-001";
+const LIST_NAME = "QA List Alejandra";
+
+describe(`${TEST_ID} <título> @priority:high @type:acceptance`, () => { /* ... */ });
+```
+
+Las credenciales, la URL base y los IDs configurables nunca van en el código: se leen desde `shared/config.js`.
 
 ### Cliente HTTP: RequestManager
 
@@ -152,23 +187,29 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
 import { createCard, deleteCard } from "../shared/helpers.js";
+import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[MT]-[FEAT-CARDS]-[HLTC-00X] <título> @priority:high @type:functional", () => {
+const TEST_ID = "[MT]-[FEAT-CARDS]-[HLTC-00X]";
+
+describe(`${TEST_ID} <título> @priority:high @type:functional`, () => {
   let card;
 
   beforeAll(async () => {
     card = await createCard(); // precondición
+    logger.info("test:precondition", { test: TEST_ID, cardId: card.id });
   });
 
   afterAll(async () => {
     await deleteCard(card.id); // limpieza
+    logger.info("test:cleanup", { test: TEST_ID, cardId: card.id });
   });
 
   it("acción y validación", async () => {
     const res = await requestManager.get(`cards/${card.id}`);
     const body = await res.json();
+    logger.info("test:action", { test: TEST_ID, status: res.status });
 
     expect(res.status).toBe(200);                          // 1. status code
     expect(body).toHaveProperty("id", card.id);            // 2. body
@@ -198,7 +239,7 @@ Un test se considera terminado cuando cumple **todos** estos puntos:
 3. Tiene un resultado esperado definido: status code, body, schema e integridad de datos.
 4. Es fácil de entender y mantener.
 5. Incluye los datos necesarios para su ejecución.
-6. Es autocontenido: crea sus propias precondiciones (tarjeta, label, etc.) y limpia los datos al finalizar.
+6. Es autocontenido: crea sus propias precondiciones (tarjeta, label, tablero, etc.) y limpia los datos al finalizar.
 7. Tiene tags de prioridad y tipo en el nombre, y el reporte de ejecución está adjunto al Pull Request.
 8. El nuevo test pasa, o falla con un issue reportado, y los tests anteriores siguen pasando sin romperse.
 9. Si la implementación es nueva, está documentada en este README, con diagrama mermaid cuando corresponda.
@@ -211,23 +252,23 @@ Un test se considera terminado cuando cumple **todos** estos puntos:
 - Se abre un Pull Request con el reporte de tests adjunto y se requieren 2 aprobaciones antes del merge.
 - Commits con formato [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
 
-### Analisis de codigo con ESLint
+### Análisis de código con ESLint
 
-Se implemento ESLint para revisar la calidad del codigo JavaScript y detectar posibles errores, como variables no utilizadas.
+Se implementó ESLint para revisar la calidad del código JavaScript y detectar posibles errores, como variables no utilizadas.
 
-Para ejecutar el analisis:
+Para ejecutar el análisis:
 
 ```bash
 npm run lint
 ```
 
-La configuracion esta en `eslint.config.js`.
+La configuración está en `eslint.config.js`.
 
-### Variables de configuracion
+### Variables de configuración
 
-Se revisaron los valores hardcoded del proyecto. Las credenciales, la URL base de Trello y el ID de la lista se obtienen mediante variables de entorno desde `shared/config.js`.
+Se revisaron los valores hardcoded del proyecto. Las credenciales y la URL base de Trello se obtienen mediante variables de entorno desde `shared/config.js`. Los textos propios de cada test (nombres, prefijos, IDs de caso) están definidos como constantes al inicio de cada archivo.
 
-Las variables obligatorias son `TRELLO_KEY`, `TRELLO_TOKEN` y `TRELLO_ID_LIST`. `TRELLO_BASE_URL` es opcional y usa `https://api.trello.com/1` si no se define.
+Las variables obligatorias son `TRELLO_KEY` y `TRELLO_TOKEN`. `TRELLO_BASE_URL` es opcional y usa `https://api.trello.com/1` si no se define. Los tests crean sus propios tableros y listas temporales, por lo que no se necesita un ID de lista fijo.
 
 El archivo `.env.example` sirve como referencia para configurar el entorno. Las credenciales reales deben mantenerse en `.env`, sin subirlas al repositorio.
 
@@ -237,6 +278,7 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 
 ```json
 {"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"suite:start","meta":{"files":26}}
+{"timestamp":"2026-11-19T18:55:00.500Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-001]","boardId":"..."}}
 {"timestamp":"2026-11-19T18:55:01.000Z","level":"info","message":"test:result","meta":{"file":"shared/logger.test.js","name":"logger > ...","state":"passed","duration":4}}
 {"timestamp":"2026-11-19T18:55:01.500Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":120,"auth":true}}
 {"timestamp":"2026-11-19T18:55:02.000Z","level":"info","message":"suite:end","meta":{"files":26,"total":23,"passed":19,"failed":3,"skipped":1,"duration":6100}}
@@ -245,12 +287,13 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 - Niveles disponibles: `debug`, `info`, `warn` y `error`; se filtran con `LOG_LEVEL`.
 - La ruta se puede cambiar con `LOG_FILE`.
 - Las claves `key`, `token`, `apiKey`, `accessToken`, `authorization`, `password` y `secret` se escriben como `[REDACTED]`.
-- El módulo `shared/logger.js` no usa `console`.
+- El código del proyecto no usa `console`: todo se registra con `shared/logger.js`.
+- Los tests registran con el logger su precondición (`test:precondition`), acción (`test:action`) y limpieza (`test:cleanup`).
 - `logs/` está en `.gitignore`: el archivo es un artefacto local de la corrida.
 
 ### Reporter y comandos por feature
 
-`vitest.config.js` registra `shared/reporters/file-reporter.js`, que escribe en el log el inicio de la corrida, el resultado de cada caso y el resumen final. El reporter tambien registra el detalle de cada fallo.
+`vitest.config.js` registra `shared/reporters/file-reporter.js`, que escribe en el log el inicio de la corrida, el resultado de cada caso y el resumen final. El reporter también registra el detalle de cada fallo.
 
 | Comando | Qué ejecuta |
 |---|---|
@@ -262,8 +305,9 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 | `npm run test:customfields` | Solo Custom Fields |
 | `npm run test:lists` | Solo Lists |
 | `npm run test:members` | Solo Members |
+| `npm run lint` | Análisis estático con ESLint |
 
-La suite corre con `fileParallelism: false` para no agotar el cupo de tableros ni el limite de peticiones de Trello.
+La suite corre con `fileParallelism: false` para no agotar el cupo de tableros ni el límite de peticiones de Trello.
 
 ## Reglas de revisión de merge requests
 
