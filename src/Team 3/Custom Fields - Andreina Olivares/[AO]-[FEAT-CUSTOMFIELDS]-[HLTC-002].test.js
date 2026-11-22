@@ -1,38 +1,24 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
+import { useTempBoard } from "../shared/hooks.js";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance", () => {
-  let board;
+  // 0.1 Precondición - Crear tablero
+  let board = useTempBoard("AO-FEAT-CUSTOMFIELDS-HLTC-002", "QA-Board-HLTC-002");
   let customField;
-
-  beforeAll(async () => {
-    // 0.1 Precondición - Crear tablero
-    const boardRes = await requestManager.post("boards", {
-      name: `QA Board HLTC-002 - ${Date.now()}`,
-      defaultLists: false,
-    });
-    board = await boardRes.json();
-  });
-
-  afterAll(async () => {
-    // 9.1 Clean up - Eliminar el tablero al finalizar
-    if (board?.id) {
-      await requestManager.delete(`boards/${board.id}`);
-    }
-  });
 
   it("debería crear un custom field de tipo lista, validarlo mediante GET y eliminarlo exitosamente", async () => {
     // 0.2 Precondición - Verificar tablero activo
-    const boardCheckRes = await requestManager.get(`boards/${board.id}`);
+    const boardCheckRes = await requestManager.get(`boards/${board.boardId}`);
     expect(boardCheckRes.status).toBe(200);
 
     // 2.1 Acción - POST para crear un custom field de tipo lista
     const createRes = await requestManager.post("customFields", {
       name: "Task Priority List",
-      idModel: board.id,
+      idModel: board.boardId,
       modelType: "board",
       type: "list",
       pos: "top",
