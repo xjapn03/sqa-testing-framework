@@ -111,6 +111,8 @@ Cada carpeta de integrante contiene un archivo por caso de prueba: `[XX]-[FEAT-<
 
 La creación de saved searches responde `401 unauthorized feature requested` con la API key actual; por eso HLTC-001 valida la lectura del perfil y HLTC-003 la actualización rechazada sin token.
 
+HLTC-002 y HLTC-005 usan `useTempBoard` para el tablero aislado; HLTC-001, HLTC-003 y HLTC-004 no necesitan tablero.
+
 ## Convenciones
 
 ### Nombre de los tests
