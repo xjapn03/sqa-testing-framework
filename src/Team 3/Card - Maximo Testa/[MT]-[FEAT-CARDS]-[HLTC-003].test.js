@@ -1,62 +1,61 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { cardSchema } from "../shared/schemas.js";
-import {
-  createTempListContext,
-  cleanupBoard,
-  createCardInList,
-  createLabel,
-} from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
+import { createList, createCardInList, createLabel } from "../shared/helpers.js";
+import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional", () => {
-  let ctx;
+const TEST_ID = "[MT]-[FEAT-CARDS]-[HLTC-003]";
+const BOARD_NAME_PREFIX = "QA3-T3-Cards-HLTC-003";
+const LIST_NAME = "QA List Maximo";
+const CARD_NAME = "QA Card With Label";
+const LABEL_NAME = `QA Label ${Date.now()}`;
+const HTTP_OK = 200;
+
+describe(`${TEST_ID} Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional`, () => {
+  // Precondición y limpieza: tablero aislado 
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
   let label;
 
-  // Precondicion: tarjeta y label creadas en el mismo tablero
+  // Precondición: tarjeta y label creadas en el mismo tablero
   beforeAll(async () => {
-    ctx = await createTempListContext();
-    card = await createCardInList(ctx.list.id);
-    label = await createLabel(ctx.board.id);
+    const list = await createList(board.boardId, LIST_NAME);
+    card = await createCardInList(list.id, CARD_NAME);
+    label = await createLabel(board.boardId, LABEL_NAME);
   });
 
-  // Limpieza
-  afterAll(async () => {
-    if (ctx?.board?.id) {
-      await cleanupBoard(ctx.board.id);
-    }
-  });
-
-  it("vincula la label a la tarjeta y el vinculo persiste", async () => {
-    // Accion
+  it("vincula la label a la tarjeta y el vínculo persiste", async () => {
+    // Acción
     const putRes = await requestManager.put(`cards/${card.id}`, { idLabels: label.id });
     const updated = await putRes.json();
+    logger.info("test:action", { test: TEST_ID, cardId: card.id, labelId: label.id });
 
-    // Validacion: GET de la tarjeta
+    // Validación: GET de la tarjeta
     const getRes = await requestManager.get(`cards/${card.id}`);
     const fetched = await getRes.json();
 
     // 1. Status code
-    expect(putRes.status).toBe(200);
-    expect(getRes.status).toBe(200);
+    expect(putRes.status).toBe(HTTP_OK);
+    expect(getRes.status).toBe(HTTP_OK);
 
     // 2. Body
     expect(updated.id).toBe(card.id);
     expect(updated.idLabels).toEqual([label.id]);
     expect(updated.labels).toHaveLength(1);
     expect(updated.labels[0].id).toBe(label.id);
-    expect(updated.labels[0].name).toBe(label.name);
-    expect(updated.labels[0].color).toBe("green");
+    expect(updated.labels[0].name).toBe(LABEL_NAME);
+    expect(updated.labels[0].color).toBe(label.color);
 
     // 3. Schema
     expect(cardSchema.safeParse(updated).success).toBe(true);
     expect(cardSchema.safeParse(fetched).success).toBe(true);
 
-    // 4. Integridad de datos: la label sigue vinculada y pertenece al mismo tablero
+    // 4. Integridad de datos
     expect(fetched.idLabels).toContain(label.id);
-    expect(fetched.labels[0].idBoard).toBe(ctx.board.id);
+    expect(fetched.labels[0].idBoard).toBe(board.boardId);
     expect(fetched.name).toBe(card.name);
     expect(fetched.closed).toBe(false);
   });
