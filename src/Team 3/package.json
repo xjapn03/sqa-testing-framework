@@ -6,6 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "test:report": "vitest run --reporter=default --reporter=json --reporter=./shared/reporters/file-reporter.js --outputFile=reports/results.json",
+    "test:unit": "vitest run shared/logger.test.js shared/RequestManager.test.js",
+    "test:ci": "vitest run --reporter=default --reporter=./shared/reporters/file-reporter.js --reporter=junit --reporter=json --outputFile.junit=reports/junit-integration.xml --outputFile.json=reports/results.json",
     "test:logger": "vitest run shared/logger.test.js",
     "test:cards": "vitest run \"Card - Maximo Testa\"",
     "test:checklists": "vitest run \"Checklist - Mayoli Catari\"",
