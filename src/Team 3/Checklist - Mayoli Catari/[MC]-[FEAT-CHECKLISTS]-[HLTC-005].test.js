@@ -1,66 +1,67 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
-import { createCard, deleteCard, cleanupBoard } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
+import { createList, createCardInList } from "../shared/helpers.js";
+import { logger } from "../shared/logger.js";
 import { cardChecklistsSchema } from "../shared/schemas.js";
 
 const requestManager = RequestManager.getInstance();
+const TEST_ID = "[MC]-[FEAT-CHECKLISTS]-[HLTC-005]";
+const BOARD_NAME_PREFIX = "QA3-T3-Checklists-HLTC-005";
+const LIST_NAME = "QA Checklists List";
+const CARD_NAME = "QA Checklists Card";
+const CHECKLIST_NAME = "Checklist QA";
 
-describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checklist @priority:high @type:acceptance", () => {
+describe(`${TEST_ID} Verificar que se elimine una checklist @priority:high @type:acceptance`, () => {
+  // Precondicion y limpieza: tablero aislado (hook comun)
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
   let checklist;
 
   beforeAll(async () => {
-    // 0.1 Precondition - Crear una tarjeta temporal
-    card = await createCard(`QA3 Test Card ${Date.now()}`);
-    expect(card.id).toBeDefined();
-  });
+    // Precondicion: lista y tarjeta asociadas al tablero temporal
+    const list = await createList(board.boardId, LIST_NAME);
+    expect(list.id).toBeTruthy();
+    card = await createCardInList(list.id, CARD_NAME);
+    expect(card.id).toBeTruthy();
+    expect(card.idBoard).toBe(board.boardId);
+    logger.info("test:precondition", { test: TEST_ID, boardId: board.boardId, listId: list.id, cardId: card.id });
 
-  afterAll(async () => {
-    // 9.1 Clean up - Eliminar la tarjeta creada
-    if (card?.id) {
-      await deleteCard(card.id);
-    }
-    if (card?._tempBoardId) {
-      await cleanupBoard(card._tempBoardId);
-    }
+    // Precondicion: checklist existente
+    const response = await requestManager.post("checklists", { idCard: card.id, name: CHECKLIST_NAME });
+    expect(response.status).toBe(200);
+    checklist = await response.json();
+    expect(checklist.id).toBeTruthy();
+    logger.info("test:precondition", { test: TEST_ID, checklistId: checklist.id });
   });
 
   it("elimina la checklist y verifica que ya no se puede consultar", async () => {
-    // 1.2 Precondition - Crear checklist base
-    const createRes = await requestManager.post("checklists", {
-      idCard: card.id,
-      name: "Checklist QA",
-    });
-    expect(createRes.status).toBe(200);
-    checklist = await createRes.json();
-    const checklistId = checklist.id;
-
-    // 2.1 Action - DELETE eliminar checklist
-    const deleteRes = await requestManager.delete(`checklists/${checklistId}`);
+    // Accion: eliminar la checklist
+    const deleteRes = await requestManager.delete(`checklists/${checklist.id}`);
     const deleteBody = await deleteRes.text();
+    logger.info("test:action", { test: TEST_ID, action: "delete-checklist", checklistId: checklist.id, status: deleteRes.status });
 
-    // 3.1 Read-back - GET verificar que ya no existe
-    const getRes = await requestManager.get(`checklists/${checklistId}`);
-    const getCardRes = await requestManager.get(`cards/${card.id}`);
-    const getCardBody = await getCardRes.json();
+    // Validacion independiente: comprobar que la checklist ya no existe
+    const getRes = await requestManager.get(`checklists/${checklist.id}`);
+    const cardRes = await requestManager.get(`cards/${card.id}`);
+    expect(cardRes.status).toBe(200);
+    const fetchedCard = await cardRes.json();
 
     // 1. Status code
     expect(deleteRes.status).toBe(200);
     expect(getRes.status).toBe(404);
-    expect(getCardRes.status).toBe(200);
+    expect(cardRes.status).toBe(200);
 
     // 2. Body
-    //Verificar que la respuesta de eliminacion sea valida
     expect(typeof deleteBody).toBe("string");
-    expect(getCardBody.idChecklists).not.toContain(checklistId);
+    expect(fetchedCard.idChecklists).toBeInstanceOf(Array);
+    expect(fetchedCard.idChecklists).not.toContain(checklist.id);
 
     // 3. Schema
-    // Verificar que la tarjeta tenga la estructura esperada
-    expect(cardChecklistsSchema.safeParse(getCardBody).success).toBe(true);
+    expect(cardChecklistsSchema.safeParse(fetchedCard).success).toBe(true);
 
-    // 4. Data Integrity
-    expect(checklistId).toBe(checklist.id);
-    expect(getCardBody.id).toBe(card.id);
-    expect(getCardBody.idChecklists).not.toContain(checklistId);
+    // 4. Integridad de datos
+    expect(fetchedCard.id).toBe(card.id);
+    expect(fetchedCard.idChecklists).not.toContain(checklist.id);
   });
 });
