@@ -1,68 +1,73 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
-import { createCard, deleteCard, cleanupBoard } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
+import { createList, createCardInList } from "../shared/helpers.js";
+import { logger } from "../shared/logger.js";
 import { checklistSchema, checkItemSchema } from "../shared/schemas.js";
 
 const requestManager = RequestManager.getInstance();
+const TEST_ID = "[MC]-[FEAT-CHECKLISTS]-[HLTC-002]";
+const BOARD_NAME_PREFIX = "QA3-T3-Checklists-HLTC-002";
+const LIST_NAME = "QA Checklists List";
+const CARD_NAME = "QA Checklists Card";
+const CHECKLIST_NAME = "Checklist QA";
+const CHECK_ITEM_NAME = "QA Check Item";
+const INITIAL_STATE = "incomplete";
 
-describe("[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance", () => {
+describe(`${TEST_ID} Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance`, () => {
+  // Precondicion y limpieza: tablero aislado (hook comun)
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
   let checklist;
 
   beforeAll(async () => {
-    // 0.1 Precondition - Crear una tarjeta temporal
-    card = await createCard(`QA3 Test Card ${Date.now()}`);
-    expect(card.id).toBeDefined();
-  });
-
-  afterAll(async () => {
-    // 9.1 Clean up - Eliminar la tarjeta creada
-    if (card?.id) {
-      await deleteCard(card.id);
-    }
-    if (card?._tempBoardId) {
-      await cleanupBoard(card._tempBoardId);
-    }
+    // Precondicion: lista y tarjeta asociadas al tablero temporal
+    const list = await createList(board.boardId, LIST_NAME);
+    expect(list.id).toBeTruthy();
+    card = await createCardInList(list.id, CARD_NAME);
+    expect(card.id).toBeTruthy();
+    expect(card.idBoard).toBe(board.boardId);
+    logger.info("test:precondition", { test: TEST_ID, boardId: board.boardId, listId: list.id, cardId: card.id });
+    // Precondicion: checklist existente
+    const response = await requestManager.post("checklists", { idCard: card.id, name: CHECKLIST_NAME });
+    expect(response.status).toBe(200);
+    checklist = await response.json();
+    expect(checklist.id).toBeTruthy();
+    logger.info("test:precondition", { test: TEST_ID, checklistId: checklist.id });
   });
 
   it("agrega un check item y verifica que aparece en la checklist", async () => {
-    // 1.2 Precondition - Crear checklist base
-    const createRes = await requestManager.post("checklists", {
-      idCard: card.id,
-      name: "Checklist QA",
-    });
-    expect(createRes.status).toBe(200);
-    checklist = await createRes.json();
-
-    // 2.1 Action - POST agregar check item
-    const addRes = await requestManager.post(`checklists/${checklist.id}/checkItems`, {name: "prueba"});
+    // Accion
+    const addRes = await requestManager.post(`checklists/${checklist.id}/checkItems`, { name: CHECK_ITEM_NAME });
+    expect(addRes.status).toBe(200);
     const item = await addRes.json();
+    logger.info("test:action", { test: TEST_ID, action: "add-check-item", checkItemId: item.id });
 
-    // 3.1 Read-back - GET consultar la checklist con el elemento
+    // Validacion independiente: consultar la checklist despues de la accion
     const getRes = await requestManager.get(`checklists/${checklist.id}`);
-    const getBody = await getRes.json();
-    const savedItem = getBody.checkItems.find((i) => i.id === item.id);
+    expect(getRes.status).toBe(200);
+    const fetched = await getRes.json();
+    const savedItem = fetched.checkItems.find((value) => value.id === item.id);
 
     // 1. Status code
     expect(addRes.status).toBe(200);
     expect(getRes.status).toBe(200);
 
     // 2. Body
-    expect(item.name).toBe("prueba");
-    expect(item.state).toBe("incomplete");
+    expect(item.id).toBeTruthy();
+    expect(item.name).toBe(CHECK_ITEM_NAME);
+    expect(item.state).toBe(INITIAL_STATE);
     expect(savedItem).toBeDefined();
+    expect(savedItem.state).toBe(INITIAL_STATE);
 
     // 3. Schema
     expect(checkItemSchema.safeParse(item).success).toBe(true);
-    expect(checklistSchema.safeParse(getBody).success).toBe(true);
+    expect(checklistSchema.safeParse(fetched).success).toBe(true);
 
-    // 4. Data Integrity
+    // 4. Integridad de datos
     expect(item.idChecklist).toBe(checklist.id);
     expect(savedItem.id).toBe(item.id);
-    expect(savedItem.name).toBe("prueba");
-
-    // 4.1 Clean up - DELETE de la checklist
-    const deleteRes = await requestManager.delete(`checklists/${checklist.id}`);
-    expect(deleteRes.status).toBe(200);
+    expect(savedItem.name).toBe(CHECK_ITEM_NAME);
+    expect(fetched.idCard).toBe(card.id);
   });
 });
