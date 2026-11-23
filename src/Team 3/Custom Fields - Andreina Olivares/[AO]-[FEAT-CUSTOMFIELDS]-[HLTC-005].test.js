@@ -3,32 +3,41 @@ import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
 import { useTempBoard } from "../shared/hooks.js";
 
+const TEST_ID = "AO-FEAT-CUSTOMFIELDS-HLTC-005";
+const BOARD_NAME_PREFIX = "QA-Board-HLTC-005";
+const FIELD_TO_DELETE_NAME = "Field To Delete";
+const FIELD_TO_KEEP_NAME = "Field To Keep";
+const MODEL_TYPE_BOARD = "board";
+const CUSTOM_FIELD_TYPE = "text";
+const TOP_POS = "top";
+const BOTTOM_POS = "bottom";
+
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional", () => {
   // 0.1 Precondición - Crear tablero
-  const board = useTempBoard("AO-FEAT-CUSTOMFIELDS-HLTC-005", "QA-Board-HLTC-005");
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customFieldToDelete;
   let customFieldToPersist;
 
   beforeAll(async () => {
     // 1.1 Precondición - Crear el primer custom field (el que será eliminado)
     const cf1Res = await requestManager.post("customFields", {
-      name: "Field To Delete",
+      name: FIELD_TO_DELETE_NAME,
       idModel: board.boardId,
-      modelType: "board",
-      type: "text",
-      pos: "top",
+      modelType: MODEL_TYPE_BOARD,
+      type: CUSTOM_FIELD_TYPE,
+      pos: TOP_POS,
     });
     customFieldToDelete = await cf1Res.json();
 
     // 1.1 Precondición - Crear un segundo custom field
     const cf2Res = await requestManager.post("customFields", {
-      name: "Field To Keep",
+      name: FIELD_TO_KEEP_NAME,
       idModel: board.boardId,
-      modelType: "board",
-      type: "text",
-      pos: "bottom",
+      modelType: MODEL_TYPE_BOARD,
+      type: CUSTOM_FIELD_TYPE,
+      pos: BOTTOM_POS,
     });
     customFieldToPersist = await cf2Res.json();
   });
@@ -60,7 +69,7 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un cu
     // 1. Status, 2. Body, 3. Schema y 4. Integridad de datos del campo persistente
     expect(customFieldSchema.safeParse(persistedBody).success).toBe(true);
     expect(persistedBody.id).toBe(customFieldToPersist.id);
-    expect(persistedBody.name).toBe("Field To Keep");
+    expect(persistedBody.name).toBe(FIELD_TO_KEEP_NAME);
 
     // Limpieza final del campo persistente sobrante
     await requestManager.delete(`customFields/${customFieldToPersist.id}`);

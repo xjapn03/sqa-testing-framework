@@ -1,13 +1,23 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
 import { useTempBoard } from "../shared/hooks.js";
+
+const TEST_ID = "AO-FEAT-CUSTOMFIELDS-HLTC-004";
+const BOARD_NAME_PREFIX = "QA-Board-HLTC-004";
+const BOUNDARY_FIELD_NAME =
+  "This is an exceptionally long custom field name, created for software quality assurance QA testing to verify server behavior and limits when exceeding the string lengths permitted by the Trello API, using extreme values and boundary testing within the environment";
+const MODEL_TYPE_BOARD = "board";
+const CUSTOM_FIELD_TYPE = "text";
+const CUSTOM_FIELD_POS = "top";
+const ALLOWED_BOUNDARY_STATUSES = [200, 400];
+const MIN_PERSISTED_NAME_LENGTH = 10;
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional", () => {
   // 0.1 Precondición - Crear tablero
-  const board = useTempBoard("AO-FEAT-CUSTOMFIELDS-HLTC-004", "QA-Board-HLTC-004");
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customField;
 
   it("debería manejar valores límite en la longitud del nombre del custom field, validarlo en read-back y eliminarlo", async () => {
@@ -15,21 +25,17 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST 
     const boardCheckRes = await requestManager.get(`boards/${board.boardId}`);
     expect(boardCheckRes.status).toBe(200);
 
-    // Cadena extensa para Boundary Value Analysis (> 250 caracteres)
-    const boundaryName =
-      "This is an exceptionally long custom field name, created for software quality assurance QA testing to verify server behavior and limits when exceeding the string lengths permitted by the Trello API, using extreme values and boundary testing within the environment";
-
     // 2.1 Acción - POST creando custom field con longitud límite en el nombre
     const createRes = await requestManager.post("customFields", {
-      name: boundaryName,
+      name: BOUNDARY_FIELD_NAME,
       idModel: board.boardId,
-      modelType: "board",
-      type: "text",
-      pos: "top",
+      modelType: MODEL_TYPE_BOARD,
+      type: CUSTOM_FIELD_TYPE,
+      pos: CUSTOM_FIELD_POS,
     });
 
     // Trello acepta la petición (200) truncando el exceso o rechaza si supera el límite duro (400)
-    expect([200, 400]).toContain(createRes.status);
+    expect(ALLOWED_BOUNDARY_STATUSES).toContain(createRes.status);
 
     if (createRes.status === 200) {
       customField = await createRes.json();
@@ -43,11 +49,11 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST 
       expect(getBody).toHaveProperty("id", customField.id);
       expect(customFieldSchema.safeParse(getBody).success).toBe(true);
 
-      // 4. Integridad de datos 
+      // 4. Integridad de datos
       const persistedName = (getBody.display && getBody.display.name) || getBody.name;
       expect(typeof persistedName).toBe("string");
-      expect(persistedName.length).toBeGreaterThanOrEqual(10);
-      expect(boundaryName.startsWith(persistedName)).toBe(true);
+      expect(persistedName.length).toBeGreaterThanOrEqual(MIN_PERSISTED_NAME_LENGTH);
+      expect(BOUNDARY_FIELD_NAME.startsWith(persistedName)).toBe(true);
 
       // 4.1 Clean up - DELETE del custom field
       const deleteRes = await requestManager.delete(`customFields/${customField.id}`);
