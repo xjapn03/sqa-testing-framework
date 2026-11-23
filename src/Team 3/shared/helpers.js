@@ -81,8 +81,13 @@ export const createBoardStar = async (idBoard, pos = "top") =>
 export const deleteBoardStar = (id) =>
   requestManager.delete(`members/${config.idMember}/boardStars/${id}`);
 
-export const listBoardBackgrounds = async () =>
-  (await requestManager.get(`members/${config.idMember}/boardBackgrounds`)).json();
+export const listBoardBackgrounds = async (filter) =>
+  (
+    await requestManager.get(
+      `members/${config.idMember}/boardBackgrounds`,
+      filter ? { filter } : {}
+    )
+  ).json();
 
 export const createBoardBackground = async (formData) =>
   (

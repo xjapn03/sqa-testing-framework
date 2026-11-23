@@ -2,29 +2,41 @@ import { describe, it, expect } from "vitest";
 import { config } from "../shared/config.js";
 import { RequestManager } from "../shared/RequestManager.js";
 import { memberSchema } from "../shared/schemas.js";
+import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
-const fields = "id,username,fullName,bio,url,avatarUrl";
 
-describe("[JP]-[FEAT-MEMBERS]-[HLTC-001] Verificar la consulta del perfil del miembro @priority:high @type:smoke", () => {
+const TEST_ID = "[JP]-[FEAT-MEMBERS]-[HLTC-001]";
+const MEMBER_FIELDS = "id,username,fullName,bio,url,avatarUrl";
+const MEMBER_ID_PATTERN = /^[0-9a-f]{24}$/i;
+const HTTP_OK = 200;
+
+describe(`${TEST_ID} Verificar la consulta del perfil del miembro @priority:high @type:smoke`, () => {
   it("devuelve el perfil con los campos solicitados", async () => {
-    const res = await requestManager.get(`members/${config.idMember}`, { fields });
+    const res = await requestManager.get(`members/${config.idMember}`, {
+      fields: MEMBER_FIELDS,
+    });
     const body = await res.json();
-    const byIdRes = await requestManager.get(`members/${body.id}`, { fields });
+    logger.info("test:action", { test: TEST_ID, memberId: body.id });
+
+    const byIdRes = await requestManager.get(`members/${body.id}`, {
+      fields: MEMBER_FIELDS,
+    });
     const byId = await byIdRes.json();
 
     // 1. Status code
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(HTTP_OK);
 
     // 2. Body
     expect(body.username).toBeTruthy();
     expect(body.fullName).toBeTruthy();
+    expect(body.id).toMatch(MEMBER_ID_PATTERN);
 
     // 3. Schema
     expect(memberSchema.safeParse(body).success).toBe(true);
 
     // 4. Integridad de datos
-    expect(byIdRes.status).toBe(200);
+    expect(byIdRes.status).toBe(HTTP_OK);
     expect(byId.id).toBe(body.id);
     expect(byId.username).toBe(body.username);
   });
