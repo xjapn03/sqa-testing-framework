@@ -1,0 +1,93 @@
+stages:
+  - validate
+  - test
+  - integration
+  - publish
+
+variables:
+  WORKDIR: "src/Team 3"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  TRELLO_BASE_URL: "https://api.trello.com/1"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+default:
+  image: node:24-alpine
+  interruptible: true
+  cache:
+    key:
+      files:
+        - "src/Team 3/package-lock.json"
+    paths:
+      - .npm
+  before_script:
+    - cd "$WORKDIR"
+    - npm ci --prefer-offline --no-audit --no-fund
+
+lint:
+  stage: validate
+  script:
+    - npm run lint -- --max-warnings=0
+
+unit:
+  stage: test
+  variables:
+    TRELLO_KEY: ci-dummy-key
+    TRELLO_TOKEN: ci-dummy-token
+  script:
+    - mkdir -p reports logs
+    - npx vitest run shared/logger.test.js shared/RequestManager.test.js --reporter=default --reporter=junit --outputFile.junit=reports/junit-unit.xml
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - "src/Team 3/reports/"
+      - "src/Team 3/logs/"
+    reports:
+      junit: "src/Team 3/reports/junit-unit.xml"
+
+integration:
+  stage: integration
+  timeout: 30m
+  script:
+    - mkdir -p reports logs
+    - |
+      if [ -z "$TRELLO_KEY" ] || [ -z "$TRELLO_TOKEN" ]; then
+        echo "ERROR: faltan TRELLO_KEY/TRELLO_TOKEN. Deben ser variables protegidas y la rama debe ser main."
+        exit 1
+      fi
+    - npm run test:ci
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - "src/Team 3/reports/"
+      - "src/Team 3/logs/"
+    reports:
+      junit: "src/Team 3/reports/junit-integration.xml"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+publish:
+  stage: publish
+  when: always
+  before_script: []
+  script:
+    - mkdir -p ci-artifacts
+    - cp -R "src/Team 3/reports/." ci-artifacts/ 2>/dev/null || true
+    - cp -R "src/Team 3/logs/." ci-artifacts/ 2>/dev/null || true
+    - |
+      printf '# QA3 Team 3 - artefactos de CI\n\n- Commit: `%s`\n- Pipeline: %s\n\n' \
+        "$CI_COMMIT_SHORT_SHA" "$CI_PIPELINE_URL" > ci-artifacts/README.md
+    - ls -R ci-artifacts
+  artifacts:
+    name: "qa3-team3-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - ci-artifacts/
+    expose_as: "Reporte de pruebas"
+    expire_in: 2 weeks
