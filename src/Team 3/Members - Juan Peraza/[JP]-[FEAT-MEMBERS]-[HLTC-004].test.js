@@ -7,15 +7,24 @@ import {
   listBoardBackgrounds,
 } from "../shared/helpers.js";
 import { membersTestData } from "../shared/test-data.js";
+import { logger } from "../shared/logger.js";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de tablero @priority:high @type:acceptance", () => {
+const TEST_ID = "[JP]-[FEAT-MEMBERS]-[HLTC-004]";
+const BACKGROUND_FILTER = "custom";
+const HTTP_OK = 200;
+
+describe(`${TEST_ID} Verificar la subida de un background de tablero @priority:high @type:acceptance`, () => {
   let backgroundId;
 
   // Limpieza
   afterAll(async () => {
-    if (backgroundId) await deleteBoardBackground(backgroundId);
+    if (backgroundId) {
+      await deleteBoardBackground(backgroundId);
+      logger.info("test:cleanup", { test: TEST_ID, backgroundId });
+      backgroundId = null;
+    }
   });
 
   it("sube el background y aparece en el listado", async () => {
@@ -36,12 +45,13 @@ describe("[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de
     );
     const created = await createRes.json();
     backgroundId = created.id;
+    logger.info("test:action", { test: TEST_ID, backgroundId });
 
-    // Validación independiente: aparece en el listado
-    const backgrounds = await listBoardBackgrounds();
+    // Validación independiente: aparece en el listado de custom
+    const backgrounds = await listBoardBackgrounds(BACKGROUND_FILTER);
 
     // 1. Status code
-    expect(createRes.status).toBe(200);
+    expect(createRes.status).toBe(HTTP_OK);
 
     // 2. Body
     expect(created.id).toBeTruthy();
