@@ -1,13 +1,21 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
 import { useTempBoard } from "../shared/hooks.js";
+
+const TEST_ID = "AO-FEAT-CUSTOMFIELDS-HLTC-001";
+const BOARD_NAME_PREFIX = "QA-Board-HLTC-001";
+const CUSTOM_FIELD_NAME = "Urgency Level";
+const UPDATED_CUSTOM_FIELD_NAME = "Priority Updated";
+const CUSTOM_FIELD_TYPE = "text";
+const CUSTOM_FIELD_POS = "top";
+const MODEL_TYPE_BOARD = "board";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke", () => {
   // 0.1 Precondición - Crear tablero
-  let board = useTempBoard ("AO-FEAT-CUSTOMFIELDS-HLTC-001", "QA-Board-HLTC-001");
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customField;
 
   it("debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field", async () => {
@@ -17,11 +25,11 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de 
 
     // 2.1 Acción - POST crear custom field
     const createRes = await requestManager.post("customFields", {
-      name: "Urgency Level",
+      name: CUSTOM_FIELD_NAME,
       idModel: board.boardId,
-      modelType: "board",
-      type: "text",
-      pos: "top",
+      modelType: MODEL_TYPE_BOARD,
+      type: CUSTOM_FIELD_TYPE,
+      pos: CUSTOM_FIELD_POS,
     });
 
     expect(createRes.status).toBe(200);
@@ -37,16 +45,16 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de 
 
     // 4. Integridad de datos
     expect(getBody.id).toBe(customField.id);
-    expect(getBody.name).toBe("Urgency Level");
-    expect(getBody.type).toBe("text");
+    expect(getBody.name).toBe(CUSTOM_FIELD_NAME);
+    expect(getBody.type).toBe(CUSTOM_FIELD_TYPE);
 
     // 3.2 Acción - PUT actualizar nombre
     const updateRes = await requestManager.put(`customFields/${customField.id}`, {
-      name: "Priority Updated",
+      name: UPDATED_CUSTOM_FIELD_NAME,
     });
     expect(updateRes.status).toBe(200);
     const updateBody = await updateRes.json();
-    expect(updateBody.name).toBe("Priority Updated");
+    expect(updateBody.name).toBe(UPDATED_CUSTOM_FIELD_NAME);
 
     // 4.1 Clean up - DELETE del custom field
     const deleteRes = await requestManager.delete(`customFields/${customField.id}`);

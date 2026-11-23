@@ -1,12 +1,17 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { useTempBoard } from "../shared/hooks.js";
+
+const TEST_ID = "AO-FEAT-CUSTOMFIELDS-HLTC-003";
+const BOARD_NAME_PREFIX = "QA-Board-HLTC-003";
+const MODEL_TYPE_BOARD = "board";
+const EXPECTED_ERROR_STATUSES = [400];
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al enviar un POST con parámetros obligatorios faltantes @priority:medium @type:functional", () => {
   // 0.1 Precondición - Crear tablero
-  const board = useTempBoard("AO-FEAT-CUSTOMFIELDS-HLTC-003", "QA-Board-HLTC-003");
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 
   it("debería retornar un código de error (400 o 422) al omitir parámetros obligatorios en el POST", async () => {
     // 0.2 Precondición - Verificar tablero activo
@@ -16,11 +21,11 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al en
     // 2.1 Acción - POST omitiendo parámetros obligatorios
     const createRes = await requestManager.post("customFields", {
       idModel: board.boardId,
-      modelType: "board",
+      modelType: MODEL_TYPE_BOARD,
     });
 
     // 1. Status code de error esperado
-    expect([400]).toContain(createRes.status);
+    expect(EXPECTED_ERROR_STATUSES).toContain(createRes.status);
 
     // 2. Body / Respuesta en texto plano que envía Trello ante el error
     const errorText = await createRes.text();

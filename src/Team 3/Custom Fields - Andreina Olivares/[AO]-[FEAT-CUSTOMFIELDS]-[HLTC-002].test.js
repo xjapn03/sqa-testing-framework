@@ -1,13 +1,20 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
 import { useTempBoard } from "../shared/hooks.js";
+
+const TEST_ID = "AO-FEAT-CUSTOMFIELDS-HLTC-002";
+const BOARD_NAME_PREFIX = "QA-Board-HLTC-002";
+const CUSTOM_FIELD_NAME = "Task Priority List";
+const CUSTOM_FIELD_TYPE = "list";
+const CUSTOM_FIELD_POS = "top";
+const MODEL_TYPE_BOARD = "board";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance", () => {
   // 0.1 Precondición - Crear tablero
-  let board = useTempBoard("AO-FEAT-CUSTOMFIELDS-HLTC-002", "QA-Board-HLTC-002");
+  const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customField;
 
   it("debería crear un custom field de tipo lista, validarlo mediante GET y eliminarlo exitosamente", async () => {
@@ -17,11 +24,11 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom F
 
     // 2.1 Acción - POST para crear un custom field de tipo lista
     const createRes = await requestManager.post("customFields", {
-      name: "Task Priority List",
+      name: CUSTOM_FIELD_NAME,
       idModel: board.boardId,
-      modelType: "board",
-      type: "list",
-      pos: "top",
+      modelType: MODEL_TYPE_BOARD,
+      type: CUSTOM_FIELD_TYPE,
+      pos: CUSTOM_FIELD_POS,
     });
 
     expect(createRes.status).toBe(200);
@@ -37,8 +44,8 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom F
     expect(customFieldSchema.safeParse(getBody).success).toBe(true);
 
     // 4. Integridad de datos
-    expect(getBody.name).toBe("Task Priority List");
-    expect(getBody.type).toBe("list");
+    expect(getBody.name).toBe(CUSTOM_FIELD_NAME);
+    expect(getBody.type).toBe(CUSTOM_FIELD_TYPE);
 
     // 4.1 Clean up - DELETE del custom field
     const deleteRes = await requestManager.delete(`customFields/${customField.id}`);
