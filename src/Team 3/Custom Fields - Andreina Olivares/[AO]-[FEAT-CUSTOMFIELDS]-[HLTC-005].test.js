@@ -1,26 +1,21 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
+import { useTempBoard } from "../shared/hooks.js";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional", () => {
-  let board;
+  // 0.1 Precondición - Crear tablero
+  const board = useTempBoard("AO-FEAT-CUSTOMFIELDS-HLTC-005", "QA-Board-HLTC-005");
   let customFieldToDelete;
   let customFieldToPersist;
 
   beforeAll(async () => {
-    // 0.1 Precondición - Crear tablero
-    const boardRes = await requestManager.post("boards", {
-      name: `QA Board HLTC-005 - ${Date.now()}`,
-      defaultLists: false,
-    });
-    board = await boardRes.json();
-
     // 1.1 Precondición - Crear el primer custom field (el que será eliminado)
     const cf1Res = await requestManager.post("customFields", {
       name: "Field To Delete",
-      idModel: board.id,
+      idModel: board.boardId,
       modelType: "board",
       type: "text",
       pos: "top",
@@ -30,7 +25,7 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un cu
     // 1.1 Precondición - Crear un segundo custom field
     const cf2Res = await requestManager.post("customFields", {
       name: "Field To Keep",
-      idModel: board.id,
+      idModel: board.boardId,
       modelType: "board",
       type: "text",
       pos: "bottom",
@@ -38,16 +33,9 @@ describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un cu
     customFieldToPersist = await cf2Res.json();
   });
 
-  afterAll(async () => {
-    // 9.1 Clean up - Eliminar el tablero al finalizar
-    if (board?.id) {
-      await requestManager.delete(`boards/${board.id}`);
-    }
-  });
-
   it("debería eliminar un custom field mediante DELETE sin afectar al resto de campos del tablero", async () => {
     // 0.2 Precondición - Verificar disponibilidad del tablero
-    const boardCheckRes = await requestManager.get(`boards/${board.id}`);
+    const boardCheckRes = await requestManager.get(`boards/${board.boardId}`);
     expect(boardCheckRes.status).toBe(200);
 
     // 3.1 Read-back - Validar el campo antes de borrarlo

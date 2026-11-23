@@ -1,35 +1,24 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RequestManager } from "../shared/RequestManager.js";
 import { customFieldSchema } from "../shared/schemas.js";
-import { createBoard, deleteBoard } from "../shared/helpers.js";
+import { useTempBoard } from "../shared/hooks.js";
 
 const requestManager = RequestManager.getInstance();
 
 describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke", () => {
-  let board;
+  // 0.1 Precondición - Crear tablero
+  let board = useTempBoard ("AO-FEAT-CUSTOMFIELDS-HLTC-001", "QA-Board-HLTC-001");
   let customField;
-
-  beforeAll(async () => {
-    // 0.1 Precondición - Crear tablero
-    board = await createBoard(`QA Board HLTC-001 - ${Date.now()}`);
-  });
-
-  afterAll(async () => {
-    // 9.1 Clean up - Eliminar el tablero al finalizar
-    if (board?.id) {
-      await deleteBoard(board.id);
-    }
-  });
 
   it("debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field", async () => {
     // 0.2 Precondición - Verificar tablero activo
-    const boardCheckRes = await requestManager.get(`boards/${board.id}`);
+    const boardCheckRes = await requestManager.get(`boards/${board.boardId}`);
     expect(boardCheckRes.status).toBe(200);
 
     // 2.1 Acción - POST crear custom field
     const createRes = await requestManager.post("customFields", {
       name: "Urgency Level",
-      idModel: board.id,
+      idModel: board.boardId,
       modelType: "board",
       type: "text",
       pos: "top",
