@@ -73,6 +73,7 @@ integration:
       junit: "src/Team 3/reports/junit-integration.xml"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "feat/ct-pipeline-html-reports"
 
 publish:
   stage: publish
