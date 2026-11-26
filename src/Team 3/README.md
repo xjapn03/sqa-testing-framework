@@ -12,11 +12,11 @@ Framework de pruebas automatizadas para la API REST de Trello, desarrollado por 
 
 | Integrante | Módulo | Carpeta |
 |---|---|---|
-| Maximo Testa | Cards | `Card - Maximo Testa` |
-| Mayoli Catari | Checklist | `Checklist - Mayoli Catari` |
-| Andreina Olivares | Custom Fields | `Custom Fields - Andreina Olivares` |
-| Alejandra Valenzuela | List | `List - Alejandra Valenzuela` |
-| Juan Peraza | Members | `Members - Juan Peraza` |
+| Maximo Testa | Cards | `tests/cards` |
+| Mayoli Catari | Checklist | `tests/checklists` |
+| Andreina Olivares | Custom Fields | `tests/custom-fields` |
+| Alejandra Valenzuela | List | `tests/lists` |
+| Juan Peraza | Members | `tests/members` |
 
 ## Requisitos
 
@@ -56,30 +56,35 @@ El reporte queda en `reports/results.json`.
 ## Estructura del proyecto
 
 ```
-equipo3-sqa3/
-├─ .gitlab/                      Plantillas de merge request
-├─ reports/                      Generado por test:report (results.json)
-├─ logs/                         Generado por las corridas (no se versiona)
-├─ shared/                       Código común a todos los integrantes
-│  ├─ config.js                  Lee y valida las variables de entorno
-│  ├─ RequestManager.js          Singleton de peticiones HTTP con Ky
-│  ├─ RequestManager.test.js     Test de identidad del singleton
-│  ├─ logger.js                  Logger a archivo con redacción de secretos
-│  ├─ logger.test.js             Test del logger
-│  ├── hooks.js
-│  ├── setup.js
+src/Team 3/
+├─ shared/                       Código y utilidades compartidas
+│  ├─ api/
+│  │  ├─ endpoints.js            Rutas de la API de Trello (sin endpoints hardcodeados)
+│  │  └─ request-manager.js      Singleton de peticiones HTTP con Ky
+│  ├─ core/
+│  │  ├─ config.js               Lee y valida las variables de entorno
+│  │  ├─ constants.js            URL base, timeouts, estados HTTP y valores por defecto
+│  │  ├─ logger.js               Logger a archivo con redacción de secretos
+│  │  └─ schemas.js              Schemas Zod por entidad
+│  ├─ fixtures/
+│  │  └─ test-data.js            Fixtures compartidos (Members)
 │  ├─ reporters/
 │  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
-│  ├─ schemas.js                 Schemas Zod por entidad
-│  ├─ test-data.js               Fixtures compartidos (Members)
-│  └─ helpers.js                 Crear/borrar datos para hooks (cards, boards, lists, etc.)
-├─ src/
-│  └─ Team 3/
-│     ├─ Card - Maximo Testa/
-│     ├─ Checklist - Mayoli Catari/
-│     ├─ Custom Fields - Andreina Olivares/
-│     ├─ List - Alejandra Valenzuela/
-│     └─ Members - Juan Peraza/
+│  └─ support/
+│     ├─ helpers.js              Crear/borrar datos para hooks
+│     ├─ hooks.js                Hooks comunes (useTempBoard)
+│     └─ setup.js                Hooks globales de archivo
+├─ tests/
+│  ├─ unit/
+│  │  ├─ logger.test.js
+│  │  └─ request-manager.test.js
+│  ├─ cards/
+│  ├─ checklists/
+│  ├─ custom-fields/
+│  ├─ lists/
+│  └─ members/
+├─ reports/                      Generado por las corridas (no se versiona)
+├─ logs/                         Generado por las corridas (no se versiona)
 ├─ .env.example
 ├─ eslint.config.js
 ├─ package.json
@@ -87,7 +92,7 @@ equipo3-sqa3/
 └─ README.md
 ```
 
-Cada carpeta de integrante contiene un archivo por caso de prueba: `[XX]-[FEAT-<MÓDULO>]-[HLTC-00X].test.js`.
+Cada carpeta de `tests/<feature>` contiene un archivo por caso de prueba: `[XX]-[FEAT-<MÓDULO>]-[HLTC-00X].test.js`.
 
 ### Casos de Lists
 
@@ -133,13 +138,13 @@ Todos los tests siguen el mismo patrón **precondición → acción → validaci
 
 | Etapa | Dónde se implementa |
 |---|---|
-| Precondición | `beforeAll` (usando `shared/helpers.js`) |
+| Precondición | `beforeAll` (usando `shared/support/helpers.js`) |
 | Acción y validación | `it(...)` |
 | Limpieza | `afterAll` |
 
 ### Hooks comunes
-- `shared/setup.js` (registrado en `vitest.config.js` como `setupFiles`): `beforeAll` y `afterAll` globales que registran `file:start` y `file:end` en el log para todos los tests.
-- `shared/hooks.js`: `useTempBoard(testId, prefix)` crea un tablero aislado como precondición y lo elimina como postcondición. Cada test agrega su propio `beforeAll` solo para datos específicos (por ejemplo, una lista).
+- `shared/support/setup.js` (registrado en `vitest.config.js` como `setupFiles`): `beforeAll` y `afterAll` globales que registran `file:start` y `file:end` en el log para todos los tests.
+- `shared/support/hooks.js`: `useTempBoard(testId, prefix)` crea un tablero aislado como precondición y lo elimina como postcondición. Cada test agrega su propio `beforeAll` solo para datos específicos (por ejemplo, una lista).
 
 ### Las 4 verificaciones por test
 
@@ -152,7 +157,7 @@ Cada test valida, como mínimo:
 
 ### Constantes en los tests
 
-No hay valores fijos dentro del cuerpo de los tests. Los textos (ID del caso, prefijo del tablero, nombres de listas, etc.) se definen como constantes en MAYÚSCULAS al inicio del archivo, o en `shared/test-data.js` cuando se comparten:
+No hay valores fijos dentro del cuerpo de los tests. Los textos (ID del caso, prefijo del tablero, nombres de listas, etc.) se definen como constantes en MAYÚSCULAS al inicio del archivo, o en `shared/fixtures/test-data.js` cuando se comparten:
 
 ```javascript
 const TEST_ID = "[AV]-[FEAT-LISTS]-[HLTC-001]";
@@ -162,14 +167,28 @@ const LIST_NAME = "QA List Alejandra";
 describe(`${TEST_ID} <título> @priority:high @type:acceptance`, () => { /* ... */ });
 ```
 
-Las credenciales, la URL base y los IDs configurables nunca van en el código: se leen desde `shared/config.js`.
+Las credenciales, la URL base y los IDs configurables nunca van en el código: se leen desde `shared/core/config.js`.
+
+### Endpoints centralizados
+
+Las rutas de la API viven en `shared/api/endpoints.js`. Ningún test ni helper arma rutas con strings sueltos:
+
+```javascript
+import { endpoints } from "../../shared/api/endpoints.js";
+
+await requestManager.get(endpoints.cards.byId(cardId));
+await requestManager.get(endpoints.boards.lists(boardId));
+await requestManager.get(endpoints.members.boards(config.idMember));
+```
+
+La URL base, los timeouts y los estados HTTP están en `shared/core/constants.js`; `config.js` solo resuelve las variables de entorno.
 
 ### Cliente HTTP: RequestManager
 
-Todas las peticiones pasan por `shared/RequestManager.js`, que es un singleton:
+Todas las peticiones pasan por `shared/api/request-manager.js`, que es un singleton:
 
 ```javascript
-import { RequestManager } from "../shared/RequestManager.js";
+import { RequestManager } from "../../shared/api/request-manager.js";
 
 const requestManager = RequestManager.getInstance();
 ```
@@ -186,10 +205,11 @@ const requestManager = RequestManager.getInstance();
 
 ```javascript
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { RequestManager } from "../shared/RequestManager.js";
-import { cardSchema } from "../shared/schemas.js";
-import { createCard, deleteCard } from "../shared/helpers.js";
-import { logger } from "../shared/logger.js";
+import { RequestManager } from "../../shared/api/request-manager.js";
+import { cardSchema } from "../../shared/core/schemas.js";
+import { createCard, deleteCard } from "../../shared/support/helpers.js";
+import { logger } from "../../shared/core/logger.js";
+import { endpoints } from "../../shared/api/endpoints.js";
 
 const requestManager = RequestManager.getInstance();
 
@@ -209,7 +229,7 @@ describe(`${TEST_ID} <título> @priority:high @type:functional`, () => {
   });
 
   it("acción y validación", async () => {
-    const res = await requestManager.get(`cards/${card.id}`);
+    const res = await requestManager.get(endpoints.cards.byId(card.id));
     const body = await res.json();
     logger.info("test:action", { test: TEST_ID, status: res.status });
 
@@ -268,7 +288,7 @@ La configuración está en `eslint.config.js`.
 
 ### Variables de configuración
 
-Se revisaron los valores hardcoded del proyecto. Las credenciales y la URL base de Trello se obtienen mediante variables de entorno desde `shared/config.js`. Los textos propios de cada test (nombres, prefijos, IDs de caso) están definidos como constantes al inicio de cada archivo.
+Se revisaron los valores hardcoded del proyecto. Las credenciales y la URL base de Trello se obtienen mediante variables de entorno desde `shared/core/config.js`. Los textos propios de cada test (nombres, prefijos, IDs de caso) están definidos como constantes al inicio de cada archivo.
 
 Las variables obligatorias son `TRELLO_KEY` y `TRELLO_TOKEN`. `TRELLO_BASE_URL` es opcional y usa `https://api.trello.com/1` si no se define. Los tests crean sus propios tableros y listas temporales, por lo que no se necesita un ID de lista fijo.
 
@@ -281,7 +301,7 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 ```json
 {"timestamp":"2026-11-19T18:55:00.000Z","level":"info","message":"suite:start","meta":{"files":26}}
 {"timestamp":"2026-11-19T18:55:00.500Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-001]","boardId":"..."}}
-{"timestamp":"2026-11-19T18:55:01.000Z","level":"info","message":"test:result","meta":{"file":"shared/logger.test.js","name":"logger > ...","state":"passed","duration":4}}
+{"timestamp":"2026-11-19T18:55:01.000Z","level":"info","message":"test:result","meta":{"file":"tests/unit/logger.test.js","name":"logger > ...","state":"passed","duration":4}}
 {"timestamp":"2026-11-19T18:55:01.500Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":120,"auth":true}}
 {"timestamp":"2026-11-19T18:55:02.000Z","level":"info","message":"suite:end","meta":{"files":26,"total":23,"passed":19,"failed":3,"skipped":1,"duration":6100}}
 ```
@@ -289,7 +309,7 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 - Niveles disponibles: `debug`, `info`, `warn` y `error`; se filtran con `LOG_LEVEL`.
 - La ruta se puede cambiar con `LOG_FILE`.
 - Las claves `key`, `token`, `apiKey`, `accessToken`, `authorization`, `password` y `secret` se escriben como `[REDACTED]`.
-- El código del proyecto no usa `console`: todo se registra con `shared/logger.js`.
+- El código del proyecto no usa `console`: todo se registra con `shared/core/logger.js`.
 - Los tests registran con el logger su precondición (`test:precondition`), acción (`test:action`) y limpieza (`test:cleanup`).
 - `logs/` está en `.gitignore`: el archivo es un artefacto local de la corrida.
 
@@ -334,7 +354,7 @@ Las credenciales se configuran en *Settings → CI/CD → Variables* con los fla
 | `TRELLO_TOKEN` | Sí | Token asociado a la API key |
 | `TRELLO_ID_MEMBER` | No | Miembro usado por los tests de Members (`me` por defecto) |
 
-`TRELLO_BASE_URL` se define directamente en `.gitlab-ci.yml` porque no es un secreto. El job `unit` define valores dummy a nivel de job para que `shared/config.js` no falle al importarse.
+La URL base por defecto vive en `shared/core/constants.js` (`TRELLO_API_BASE_URL`). Si se necesita apuntar a otro entorno, se define `TRELLO_BASE_URL` como variable de CI/CD. El job `unit` define valores dummy a nivel de job para que `shared/core/config.js` no falle al importarse.
 
 Como las variables son **protegidas**, solo se inyectan en ramas o tags protegidos. Por eso la suite de integración corre en `main` y no en los MRs: así las credenciales nunca quedan expuestas a pipelines de ramas de feature ni a MRs de forks en un repositorio público.
 
