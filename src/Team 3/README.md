@@ -113,10 +113,15 @@ Cada carpeta de `tests/<feature>` contiene un archivo por caso de prueba: `[XX]-
 | HLTC-003 | `PUT /members/{id}` sin token | Rechazo 400 y perfil sin cambios |
 | HLTC-004 | `POST/GET/DELETE /members/{id}/boardBackgrounds` | Subida multipart de un PNG 64x64 |
 | HLTC-005 | `GET /members/{id}/boards` | Tableros abiertos, schema y tablero aislado incluido |
+| HLTC-006 | `GET /members/{id}/boards?filter=closed` | Solo tableros cerrados e inclusión de un tablero cerrado temporal |
+| HLTC-007 | `PUT /members/{id}` con token inválido | Rechazo 401 y perfil sin cambios |
+| HLTC-008 | `DELETE /members/{id}/boardStars/{id}` | Borrado idempotente de un star inexistente y rechazo 400 de un id malformado |
+| HLTC-009 | `GET /members/{id}/boardBackgrounds?filter=...` | Filtros `custom` y `default`, y rechazo 400 de un filtro inválido |
+| HLTC-010 | `GET /members/{id}/boards?filter=starred` | Tableros favoritos e inclusión/exclusión del star creado |
 
 La creación de saved searches responde `401 unauthorized feature requested` con la API key actual; por eso HLTC-001 valida la lectura del perfil y HLTC-003 la actualización rechazada sin token.
 
-HLTC-002 y HLTC-005 usan `useTempBoard` para el tablero aislado; HLTC-001, HLTC-003 y HLTC-004 no necesitan tablero.
+HLTC-002, HLTC-005, HLTC-006, HLTC-008 y HLTC-010 usan `useTempBoard` para el tablero aislado; HLTC-001, HLTC-003, HLTC-004, HLTC-007 y HLTC-009 no necesitan tablero.
 
 ## Convenciones
 
