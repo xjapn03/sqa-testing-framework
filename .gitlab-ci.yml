@@ -11,6 +11,7 @@ variables:
 
 workflow:
   rules:
+    - if: $CI_PIPELINE_SOURCE == "api"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "schedule"
@@ -64,9 +65,10 @@ integration:
     - npm run test:ci
   artifacts:
     when: always
-    expire_in: 1 week
+    expire_in: 4 weeks
     paths:
       - "src/Team 3/reports/"
+      - "src/Team 3/reports/html/"
       - "src/Team 3/logs/"
     reports:
       junit: "src/Team 3/reports/junit-integration.xml"
@@ -78,8 +80,9 @@ publish:
   when: always
   before_script: []
   script:
-    - mkdir -p ci-artifacts
+    - mkdir -p ci-artifacts ci-artifacts/html
     - cp -R "src/Team 3/reports/." ci-artifacts/ 2>/dev/null || true
+    - cp -R "src/Team 3/reports/html/." ci-artifacts/html/ 2>/dev/null || true
     - cp -R "src/Team 3/logs/." ci-artifacts/ 2>/dev/null || true
     - |
       printf '# QA3 Team 3 - artefactos de CI\n\n- Commit: `%s`\n- Pipeline: %s\n\n' \
@@ -90,4 +93,4 @@ publish:
     paths:
       - ci-artifacts/
     expose_as: "Reporte de pruebas"
-    expire_in: 2 weeks
+    expire_in: 4 weeks
