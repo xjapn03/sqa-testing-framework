@@ -5,7 +5,7 @@ export default defineConfig({
     fileParallelism: false,
     testTimeout: 30000,
     hookTimeout: 30000,
-    setupFiles: ["./shared/setup.js"],
+    setupFiles: ["./shared/support/setup.js"],
     reporters: ["default", "./shared/reporters/file-reporter.js"],
   },
 });
