@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
-    "test:report": "vitest run --reporter=default --reporter=json --reporter=./shared/reporters/file-reporter.js --outputFile=reports/results.json",
+    "test:report": "vitest run --reporter=default --reporter=json --reporter=./shared/reporters/file-reporter.js --reporter=./shared/reporters/html-reporter.js --outputFile=reports/results.json",
     "test:unit": "vitest run tests/unit/logger.test.js tests/unit/request-manager.test.js",
-    "test:ci": "vitest run --reporter=default --reporter=./shared/reporters/file-reporter.js --reporter=junit --reporter=json --outputFile.junit=reports/junit-integration.xml --outputFile.json=reports/results.json",
+    "test:ci": "vitest run --reporter=default --reporter=./shared/reporters/file-reporter.js --reporter=./shared/reporters/html-reporter.js --reporter=junit --reporter=json --outputFile.junit=reports/junit-integration.xml --outputFile.json=reports/results.json",
     "test:logger": "vitest run tests/unit/logger.test.js",
     "test:cards": "vitest run \"tests/cards\"",
     "test:checklists": "vitest run \"tests/checklists\"",
