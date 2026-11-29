@@ -136,13 +136,13 @@ El pipeline CI se ejecuta en cada MR y en cada cambio de `main`:
 | `ci:unit` | Unitarios sin red |
 | `ci:coverage` | Cobertura del core y reporte Cobertura |
 
-Pipeline de referencia del MR: [`#3129051111`](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129051111) (success).
+Pipeline de referencia del MR (commit `6562393`): [`#3129068862`](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129068862) (success).
 
 | Job | ID | Artifacts |
 |---|---|---|
-| `ci:lint` | 18465777694 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465777694/artifacts/browse) |
-| `ci:unit` | 18465777695 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465777695/artifacts/browse) |
-| `ci:coverage` | 18465777696 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465777696/artifacts/browse) |
+| `ci:lint` | 18465884852 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465884852/artifacts/browse) |
+| `ci:unit` | 18465884853 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465884853/artifacts/browse) |
+| `ci:coverage` | 18465884854 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465884854/artifacts/browse) |
 
 ## 7. Cinco corridas CT
 
