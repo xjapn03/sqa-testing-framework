@@ -23,7 +23,7 @@ const getComments = async (cardId) => {
   return { status: res.status, body: await res.json() };
 };
 
-describe(`${TEST_ID} Verificar el ciclo de vida de un comentario en una tarjeta (crear, editar y eliminar) @priority:high @type:functional,acceptance`, () => {
+describe(`${TEST_ID} Verificar el ciclo de vida de un comentario en una tarjeta (crear, editar y eliminar) @priority:high @type:functional,acceptance`, { tags: ["functional", "acceptance", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;

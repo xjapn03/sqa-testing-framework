@@ -15,7 +15,7 @@ const CARD_NAME = "QA Card Label To Remove";
 const LABEL_NAME = `QA Label ${Date.now()}`;
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar que una petición DELETE quite una label vinculada a una tarjeta sin eliminar la tarjeta @priority:medium @type:functional`, () => {
+describe(`${TEST_ID} Verificar que una petición DELETE quite una label vinculada a una tarjeta sin eliminar la tarjeta @priority:medium @type:functional`, { tags: ["functional", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
