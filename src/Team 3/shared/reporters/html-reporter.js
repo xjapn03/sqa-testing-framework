@@ -152,10 +152,20 @@ export const createHtmlReporter = (options = {}) => {
       const nextCase = extractCaseRecord(testCase);
       state = { ...state, cases: [...state.cases, nextCase] };
     },
-    onTestRunEnd(_testModules, _unhandledErrors, reason) {
+    onTestRunEnd(testModules, _unhandledErrors, reason) {
       const totalDurationMs = Date.now() - state.startTime;
+      const seen = new Set(state.cases.map((c) => c.file));
+      const failedModules = testModules
+        .filter((m) => m.state() === "failed" && !seen.has(m.moduleId))
+        .map((m) => ({
+          file: m.moduleId,
+          fullName: "Fallo a nivel de archivo (suite)",
+          state: "failed",
+          durationMs: 0,
+          errors: m.errors().map((e) => e.message),
+        }));
       const htmlContent = buildHtmlReport({
-        cases: state.cases,
+        cases: [...state.cases, ...failedModules],
         reason,
         totalDurationMs,
       });
