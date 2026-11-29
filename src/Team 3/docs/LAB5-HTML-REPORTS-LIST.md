@@ -60,3 +60,35 @@
 ![alt text](image-2.png)
 ![alt text](image-3.png)
 ![alt text](image-4.png)
+
+# Corrida 3 - Feature Lists
+
+## Casos ejecutados
+
+| Caso | Descripción | Resultado | Comentario |
+|--------|--------|--------|--------|
+| HLTC-001 | Crear una lista nueva en un tablero | Pass | - |
+| HLTC-002 | Renombrar una lista existente | Pass | - |
+| HLTC-003 | Archivar una lista existente | Pass | - |
+| HLTC-004 | Mover una lista a otro tablero | Pass | - |
+| HLTC-005 | Validar rechazo al crear listas sin datos obligatorios | Pass | - |
+| HLTC-006 | Crear una lista en la primera posición del tablero | Pass | - |
+| HLTC-007 | Desarchivar una lista existente | Pass | - |
+| HLTC-008 | Reordenar listas utilizando pos=top | Pass | - |
+| HLTC-009 | - | Failed | No test suite found |
+| HLTC-010 | - | Failed | No test suite found |
+
+### Hallazgos
+- Se implementó y ejecutó correctamente el caso HLTC-008, validando que una lista pueda moverse a la primera posición del tablero mediante `pos=top`.
+- Los casos HLTC-009 y HLTC-010 continúan sin una suite de pruebas implementada, por lo que Vitest reporta el mensaje "No test suite found in file".
+
+## Métricas
+- Casos implementados ejecutados: 10.
+- Casos aprobados: 8.
+- Casos fallidos: 2.
+- Casos pendientes de implementación: 2.
+
+## Imagen
+![alt text](image-5.png)
+![alt text](image-6.png)
+![alt text](image-7.png)
