@@ -49,7 +49,7 @@ Comandos: `npm run test:smoke`, `test:regression`, `test:functional`, `test:nega
 | Metrica | Valor |
 |---|---:|
 | Statements | 53.28% |
-| Branches | 42.85% |
+| Branches | 44.64% |
 | Functions | 14.81% |
 | Lines | 55.63% |
 
