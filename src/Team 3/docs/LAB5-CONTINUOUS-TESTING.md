@@ -2,7 +2,7 @@
 
 Documento de cierre del laboratorio. Mapea cada actividad del enunciado con su implementación, sus comandos y su evidencia.
 
-> **Estado:** `main` en `d928e2a` (52 tests, 48 archivos) más los 5 tests de Custom Fields del [MR !28](https://gitlab.com/equipo38734546/equipo3-sqa3/-/merge_requests/28), que llevan la suite a **57 tests y 53 archivos**. Las cifras de tags y tests incluyen ese MR; la cobertura se mide sobre `shared/` y no cambia por agregar tests.
+> **Estado:** `main` en `d928e2a` (52 tests, 48 archivos) más los 5 tests de Custom Fields del [MR !28](https://gitlab.com/equipo38734546/equipo3-sqa3/-/merge_requests/28), que llevan la suite a **57 tests y 53 archivos**. Las cifras de tags y tests incluyen ese MR; la cobertura se mide solo sobre `shared/` y los archivos de test están excluidos del cálculo.
 
 ## Resumen
 
@@ -130,7 +130,7 @@ No queda ningún feature pendiente de tests nuevos. Cada feature tiene además s
 | Functions | 13.33% |
 | Lines | 53.69% |
 
-Medición de la última corrida en `main` (`#3129213701`, job `ci:coverage` `18466741558`). La cobertura se calcula sobre `shared/`, así que los tests nuevos no la modifican.
+Medición de la última corrida en `main` (`#3129213701`, job `ci:coverage` `18466741558`). La cobertura se calcula solo sobre `shared/` y excluye `**/*.test.js`, así que agregar archivos de prueba no cambia el conjunto medido; el porcentaje puede variar si una corrida posterior ejercita líneas que antes no se cubrían.
 
 Artefactos: `coverage/html/index.html`, `coverage/cobertura-coverage.xml` y `reports/junit-coverage.xml`.
 
