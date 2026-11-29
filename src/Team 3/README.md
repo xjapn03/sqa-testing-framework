@@ -123,6 +123,23 @@ La creación de saved searches responde `401 unauthorized feature requested` con
 
 HLTC-002, HLTC-005, HLTC-006, HLTC-008 y HLTC-010 usan `useTempBoard` para el tablero aislado; HLTC-001, HLTC-003, HLTC-004, HLTC-007 y HLTC-009 no necesitan tablero.
 
+### Casos de Cards
+
+| Caso | Endpoint | Qué valida |
+|---|---|---|
+| HLTC-001 | `POST /cards`, `GET /cards/{id}` | Creación de una tarjeta en una lista |
+| HLTC-002 | `PUT /cards/{id}` | Actualización de nombre y descripción |
+| HLTC-003 | `PUT /cards/{id}` (`idLabels`) | Vinculación de una label a una tarjeta |
+| HLTC-004 | `POST /cards` sin `idList` | Rechazo 400 y ninguna tarjeta creada |
+| HLTC-005 | `DELETE /cards/{id}` | Eliminación permanente de la tarjeta |
+| HLTC-006 | `DELETE /cards/{id}/idLabels/{idLabel}` | Desvinculación de una label; la tarjeta y la label siguen existiendo |
+| HLTC-007 | `POST /cards` (`idCardSource`) | Copia de una tarjeta; la copia es independiente y el origen no cambia |
+| HLTC-008 | `POST /cards/{id}/idMembers`, `GET /cards/{id}/members` | Asignación de un miembro a una tarjeta |
+| HLTC-009 | `PUT /cards/{id}` (`idList`) | Movimiento de una tarjeta entre listas del mismo tablero |
+| HLTC-010 | `POST/GET/PUT/DELETE /cards/{id}/actions/comments` | Ciclo de vida de un comentario: crear, editar y eliminar |
+
+Todos los casos usan `useTempBoard` para el tablero aislado.
+
 ## Convenciones
 
 ### Nombre de los tests
