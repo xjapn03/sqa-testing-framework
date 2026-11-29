@@ -16,7 +16,7 @@ const CHECK_ITEM_NAME = "QA Check Item";
 const COMPLETED_STATE = "complete";
 const INITIAL_STATE = "incomplete";
 
-describe(`${TEST_ID} Verificar que un elemento quede marcado como completado @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que un elemento quede marcado como completado @priority:high @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   // Precondicion y limpieza: tablero aislado (hook comun)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;

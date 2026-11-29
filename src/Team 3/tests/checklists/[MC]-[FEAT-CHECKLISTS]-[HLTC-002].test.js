@@ -15,7 +15,7 @@ const CHECKLIST_NAME = "Checklist QA";
 const CHECK_ITEM_NAME = "QA Check Item";
 const INITIAL_STATE = "incomplete";
 
-describe(`${TEST_ID} Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   // Precondicion y limpieza: tablero aislado (hook comun)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
@@ -29,6 +29,7 @@ describe(`${TEST_ID} Verificar que se agregue un elemento a una checklist @prior
     expect(card.id).toBeTruthy();
     expect(card.idBoard).toBe(board.boardId);
     logger.info("test:precondition", { test: TEST_ID, boardId: board.boardId, listId: list.id, cardId: card.id });
+
     // Precondicion: checklist existente
     const response = await requestManager.post(endpoints.checklists.root, { idCard: card.id, name: CHECKLIST_NAME });
     expect(response.status).toBe(200);
