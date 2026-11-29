@@ -1,0 +1,3775 @@
+{
+  "info": {
+    "_postman_id": "d3a39702-f082-443c-b072-82bf923b578d",
+    "name": "QA3 Team 3 - Trello - CT",
+    "description": "# Team 3 - Trello API Automation Test Suite\n###### Andreina Olivares, Alejandra Valenzuela, Mayoli Catari, Maximo Testa, Juan Peraza\n\n## Environment & Authentication Setup\n1. Import 'Lab2-QA3-Team3-Trello-Environment'.\n2. Set ONLY 'key' and 'token' in the environment CURRENT VALUE.\n3. The API key is inherited from Collection Authorization (query param 'key'). Token is sent via {{token}} query parameter in individual requests.\n4. 'protocol', 'host' and 'basePath' are fixed environment values; every other ID is a dynamic collection variable.\n5. Members HLTC-001 uses a saved search create/read/rename/delete because Trello consent tokens (key+token) cannot modify member profile fields such as bio.\n\n## Execution Standard\n- Each HLTC is self-contained: it creates its own board/list/card in 0.x preconditions, runs 2.x/3.x, cleans up in 4.x and deletes the isolated board in 9.1.\n- Naming Convention: 0.x/1.x Precondition -> 2.x Action (4 assertions: status, body, schema, data integrity) -> 3.x Read-back -> 4.x/9.x Clean up.\n- Language: All test names, assertions, and variable descriptions are standardized in English.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31216006",
+    "_collection_link": "https://www.postman.com/qa3-team-3/workspace/qa3-team-3-workspace/collection/31216006-d3a39702-f082-443c-b072-82bf923b578d?action=share&source=collection_link&creator=31216006"
+  },
+  "item": [
+    {
+      "name": "Checklists - Mayoli Catari",
+      "item": [
+        {
+          "name": "[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Checklists-HLTC-001-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.2 Precondition - Create test list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const l = pm.response.json();",
+                      "pm.test(\"Precondition - test list created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - list has id and name\", function () {",
+                      "    pm.expect(l.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(l.name).to.eql(\"QA3 Test List\");",
+                      "});",
+                      "pm.collectionVariables.set(\"idList\", l.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/lists?token={{token}}&name=QA3 Test List",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "QA3 Test List"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.3 Precondition - Create test card",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"cardName\", \"QA3 Test Card \" + Date.now());",
+                      "pm.collectionVariables.set(\"cardDesc\", \"Created from Postman suite\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const c = pm.response.json();",
+                      "pm.test(\"Precondition - test card created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - card has id, name and target list\", function () {",
+                      "    pm.expect(c.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(c.name).to.eql(pm.collectionVariables.get(\"cardName\"));",
+                      "    pm.expect(c.idList).to.eql(pm.collectionVariables.get(\"idList\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"cardId\", c.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards?token={{token}}&idList={{idList}}&name={{cardName}}&desc={{cardDesc}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "idList",
+                      "value": "{{idList}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{cardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "{{cardDesc}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST create checklist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const response = pm.response.json();",
+                      "pm.test(\"1. Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Response Body returns expected checklist name\", function () { pm.expect(response.name).to.eql(\"Checklist QA\"); });",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"idCard\", \"checkItems\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, idCard: { type: \"string\" }, checkItems: { type: \"array\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - card ID matches target card\", function () {",
+                      "    const cardId = pm.collectionVariables.get(\"cardId\");",
+                      "    if (cardId) { pm.expect(response.idCard).to.eql(cardId); }",
+                      "});",
+                      "pm.collectionVariables.set(\"checklistId\", response.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists?token={{token}}&idCard={{cardId}}&name=Checklist QA",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "idCard",
+                      "value": "{{cardId}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Checklist QA"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET created checklist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const checklist = pm.response.json();",
+                      "pm.test(\"Read-back - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - checklist name persisted correctly\", function () { pm.expect(checklist.name).to.eql(\"Checklist QA\"); });",
+                      "pm.test(\"Read-back - data integrity verified\", function () {",
+                      "    const expectedId = pm.collectionVariables.get(\"checklistId\");",
+                      "    if (expectedId) { pm.expect(checklist.id).to.eql(expectedId); }",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists/{{checklistId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists",
+                    "{{checklistId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE checklist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - status code is 200 OK\", function () { pm.response.to.have.status(200); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists/{{checklistId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists",
+                    "{{checklistId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.2 Clean up - Verify checklist deleted (404)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - status code is 404 Not Found\", function () { pm.response.to.have.status(404); });",
+                      "pm.collectionVariables.unset(\"checklistId\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists/{{checklistId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists",
+                    "{{checklistId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Checklists-HLTC-002-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.2 Precondition - Create test list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const l = pm.response.json();",
+                      "pm.test(\"Precondition - test list created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - list has id and name\", function () {",
+                      "    pm.expect(l.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(l.name).to.eql(\"QA3 Test List\");",
+                      "});",
+                      "pm.collectionVariables.set(\"idList\", l.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/lists?token={{token}}&name=QA3 Test List",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "QA3 Test List"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.3 Precondition - Create test card",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"cardName\", \"QA3 Test Card \" + Date.now());",
+                      "pm.collectionVariables.set(\"cardDesc\", \"Created from Postman suite\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const c = pm.response.json();",
+                      "pm.test(\"Precondition - test card created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - card has id, name and target list\", function () {",
+                      "    pm.expect(c.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(c.name).to.eql(pm.collectionVariables.get(\"cardName\"));",
+                      "    pm.expect(c.idList).to.eql(pm.collectionVariables.get(\"idList\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"cardId\", c.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards?token={{token}}&idList={{idList}}&name={{cardName}}&desc={{cardDesc}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "idList",
+                      "value": "{{idList}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{cardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "{{cardDesc}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "1.2 Precondition - Create base checklist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Precondition - checklist created\", function () { pm.response.to.have.status(200); });",
+                      "const res = pm.response.json();",
+                      "pm.collectionVariables.set(\"checklistId\", res.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists?token={{token}}&idCard={{cardId}}&name=Checklist QA",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "idCard",
+                      "value": "{{cardId}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Checklist QA"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST add check item",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const response = pm.response.json();",
+                      "pm.test(\"1. Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Response Body contains expected item name\", function () { pm.expect(response.name).to.eql(\"prueba\"); });",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"state\", \"idChecklist\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, state: { type: \"string\" }, idChecklist: { type: \"string\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - item linked to created checklist\", function () {",
+                      "    const expectedChecklistId = pm.collectionVariables.get(\"checklistId\");",
+                      "    if (expectedChecklistId) { pm.expect(response.idChecklist).to.eql(expectedChecklistId); }",
+                      "});",
+                      "pm.collectionVariables.set(\"checkItemId\", response.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists/{{checklistId}}/checkItems?token={{token}}&name=prueba",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists",
+                    "{{checklistId}}",
+                    "checkItems"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "prueba"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET updated checklist with item",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const checklist = pm.response.json();",
+                      "pm.test(\"Read-back - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"checkItems\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, checkItems: { type: \"array\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"Read-back - check item is listed\", function () {",
+                      "    pm.expect(checklist.checkItems).to.be.an(\"array\");",
+                      "    const item = checklist.checkItems.find(function (i) { return i.name === \"prueba\"; });",
+                      "    pm.expect(item).to.exist;",
+                      "});",
+                      "pm.test(\"Read-back - data integrity verified\", function () {",
+                      "    pm.expect(checklist.id).to.eql(pm.collectionVariables.get(\"checklistId\"));",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists/{{checklistId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists",
+                    "{{checklistId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE created checklist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - checklist deleted\", function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.unset(\"checklistId\");",
+                      "pm.collectionVariables.unset(\"checkItemId\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}checklists/{{checklistId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}checklists",
+                    "{{checklistId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Custom Fields - Andreina Olivares",
+      "item": [
+        {
+          "name": "[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-CustomFields-HLTC-001-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.2 Precondition - Verify Custom Fields Power-Up",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const plugins = pm.response.json();",
+                      "pm.test(\"Precondition - board plugins readable (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - Custom Fields Power-Up is enabled\", function () {",
+                      "    pm.expect(plugins).to.be.an(\"array\");",
+                      "    pm.expect(plugins.some(function (p) { return p.name === \"Custom Fields\"; })).to.eql(true);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/plugins?token={{token}}&filter=enabled",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "plugins"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "filter",
+                      "value": "enabled"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST create text custom field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const cf = pm.response.json();",
+                      "const d = { name: (cf.display && cf.display.name) || cf.name, pos: (cf.display && cf.display.pos) || cf.pos, options: (cf.display && cf.display.options) || cf.options || [] };",
+                      "pm.test(\"1. Status code is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Response body contains field id and name\", function () {",
+                      "    pm.expect(cf).to.have.property(\"id\");",
+                      "    pm.expect(d).to.have.property(\"name\");",
+                      "    pm.expect(d.name).to.eql(\"Priority\");",
+                      "});",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"type\"],",
+                      "        properties: {",
+                      "            id: { type: \"string\" },",
+                      "            type: { type: \"string\" },",
+                      "            name: { type: \"string\" },",
+                      "            pos: { type: [\"string\", \"number\"] },",
+                      "            options: { type: \"array\" },",
+                      "            display: { type: \"object\" }",
+                      "        }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - valid ID generated\", function () {",
+                      "    pm.expect(cf.id).to.be.a(\"string\").that.has.lengthOf(24);",
+                      "});",
+                      "pm.collectionVariables.set(\"customFieldId\", cf.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"idModel\": \"{{boardId}}\",\n  \"modelType\": \"board\",\n  \"name\": \"Priority\",\n  \"type\": \"text\",\n  \"pos\": \"top\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET created custom field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const cf = pm.response.json();",
+                      "const d = { name: (cf.display && cf.display.name) || cf.name, pos: (cf.display && cf.display.pos) || cf.pos, options: (cf.display && cf.display.options) || cf.options || [] };",
+                      "pm.test(\"Read-back - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"type\"],",
+                      "        properties: {",
+                      "            id: { type: \"string\" },",
+                      "            type: { type: \"string\" },",
+                      "            name: { type: \"string\" },",
+                      "            pos: { type: [\"string\", \"number\"] },",
+                      "            options: { type: \"array\" },",
+                      "            display: { type: \"object\" }",
+                      "        }",
+                      "    });",
+                      "});",
+                      "pm.test(\"Read-back - data integrity verified\", function () {",
+                      "    pm.expect(cf.id).to.eql(pm.collectionVariables.get(\"customFieldId\"));",
+                      "    pm.expect(d.name).to.eql(\"Priority\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields/{{customFieldId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields",
+                    "{{customFieldId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.2 Action - PUT update custom field name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const cf = pm.response.json();",
+                      "const d = { name: (cf.display && cf.display.name) || cf.name, pos: (cf.display && cf.display.pos) || cf.pos, options: (cf.display && cf.display.options) || cf.options || [] };",
+                      "pm.test(\"Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Name was updated correctly\", function () { pm.expect(d.name).to.eql(\"Priority Updated\"); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Priority Updated\",\n  \"pos\": \"top\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields/{{customFieldId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields",
+                    "{{customFieldId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE custom field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.unset(\"customFieldId\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields/{{customFieldId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields",
+                    "{{customFieldId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-CustomFields-HLTC-002-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.2 Precondition - Verify Custom Fields Power-Up",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const plugins = pm.response.json();",
+                      "pm.test(\"Precondition - board plugins readable (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - Custom Fields Power-Up is enabled\", function () {",
+                      "    pm.expect(plugins).to.be.an(\"array\");",
+                      "    pm.expect(plugins.some(function (p) { return p.name === \"Custom Fields\"; })).to.eql(true);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/plugins?token={{token}}&filter=enabled",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "plugins"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "filter",
+                      "value": "enabled"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST create list custom field",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const cf = pm.response.json();",
+                      "const d = { name: (cf.display && cf.display.name) || cf.name, pos: (cf.display && cf.display.pos) || cf.pos, options: (cf.display && cf.display.options) || cf.options || [] };",
+                      "const opts = (d.options || cf.options || []);",
+                      "pm.test(\"1. Status code is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Response contains list type and options\", function () {",
+                      "    pm.expect(cf.type).to.eql(\"list\");",
+                      "    pm.expect(opts).to.be.an(\"array\");",
+                      "    pm.expect(opts.length).to.be.at.least(2);",
+                      "});",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"type\"],",
+                      "        properties: {",
+                      "            id: { type: \"string\" },",
+                      "            type: { type: \"string\" },",
+                      "            name: { type: \"string\" },",
+                      "            pos: { type: [\"string\", \"number\"] },",
+                      "            options: { type: \"array\" },",
+                      "            display: { type: \"object\" }",
+                      "        }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - valid custom field ID\", function () {",
+                      "    pm.expect(cf.id).to.be.a(\"string\").that.has.lengthOf(24);",
+                      "});",
+                      "pm.collectionVariables.set(\"customFieldId2\", cf.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"idModel\": \"{{boardId}}\",\n  \"modelType\": \"board\",\n  \"name\": \"Urgency Level\",\n  \"type\": \"list\",\n  \"pos\": \"bottom\",\n  \"options\": [\n    { \"value\": { \"text\": \"High\" }, \"color\": \"red\", \"pos\": \"top\" },\n    { \"value\": { \"text\": \"Low\" }, \"color\": \"green\", \"pos\": \"bottom\" }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET custom field with options",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const cf = pm.response.json();",
+                      "const d = { name: (cf.display && cf.display.name) || cf.name, pos: (cf.display && cf.display.pos) || cf.pos, options: (cf.display && cf.display.options) || cf.options || [] };",
+                      "const opts = (d.options || cf.options || []);",
+                      "pm.test(\"Read-back - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - options field preserved\", function () {",
+                      "    pm.expect(opts).to.be.an(\"array\");",
+                      "    pm.expect(opts.length).to.be.at.least(2);",
+                      "    const texts = opts.map(function (o) { return o.value && o.value.text; });",
+                      "    pm.expect(texts).to.include(\"High\");",
+                      "    pm.expect(texts).to.include(\"Low\");",
+                      "});",
+                      "pm.test(\"Read-back - data integrity verified\", function () {",
+                      "    pm.expect(cf.id).to.eql(pm.collectionVariables.get(\"customFieldId2\"));",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields/{{customFieldId2}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields",
+                    "{{customFieldId2}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE custom field with options",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.unset(\"customFieldId2\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}customFields/{{customFieldId2}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}customFields",
+                    "{{customFieldId2}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Card - MaximoTesta",
+      "item": [
+        {
+          "name": "[MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Cards-HLTC-001-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.2 Precondition - Create test list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const l = pm.response.json();",
+                      "pm.test(\"Precondition - test list created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - list has id and name\", function () {",
+                      "    pm.expect(l.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(l.name).to.eql(\"QA3 Test List\");",
+                      "});",
+                      "pm.collectionVariables.set(\"idList\", l.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/lists?token={{token}}&name=QA3 Test List",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "QA3 Test List"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST create card",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"cardName\", \"QA Test Card \" + Date.now());",
+                      "pm.collectionVariables.set(\"cardDesc\", \"Created from Postman suite\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const card = pm.response.json();",
+                      "pm.test(\"1. Status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Body contains created card name\", () => { pm.expect(card.name).to.eql(pm.collectionVariables.get(\"cardName\")); });",
+                      "pm.test(\"3. Schema is valid\", () => {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"desc\", \"idList\", \"closed\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, desc: { type: \"string\" }, idList: { type: \"string\" }, closed: { type: \"boolean\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - valid ID generated\", () => { pm.expect(card.id).to.be.a(\"string\").and.not.empty; });",
+                      "pm.collectionVariables.set(\"cardId\", card.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards?idList={{idList}}&name={{cardName}}&desc={{cardDesc}}&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "{{idList}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{cardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "{{cardDesc}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET created card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const card = pm.response.json();",
+                      "pm.test(\"Read-back - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"desc\", \"idList\", \"closed\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, desc: { type: \"string\" }, idList: { type: \"string\" }, closed: { type: \"boolean\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"Read-back - card matches created ID\", function () { pm.expect(card.id).to.eql(pm.collectionVariables.get(\"cardId\")); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards/{{cardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards",
+                    "{{cardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE created card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.unset(\"cardId\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards/{{cardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards",
+                    "{{cardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Cards-HLTC-002-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "0.2 Precondition - Create test list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const l = pm.response.json();",
+                      "pm.test(\"Precondition - test list created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - list has id and name\", function () {",
+                      "    pm.expect(l.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(l.name).to.eql(\"QA3 Test List\");",
+                      "});",
+                      "pm.collectionVariables.set(\"idList\", l.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/lists?token={{token}}&name=QA3 Test List",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "QA3 Test List"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "1.2 Precondition - Create card for update test",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"cardName\", \"Original Card \" + Date.now());",
+                      "pm.collectionVariables.set(\"cardDesc\", \"Original Description\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const card = pm.response.json();",
+                      "pm.test(\"Precondition - base card created\", () => { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set(\"cardId\", card.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards?idList={{idList}}&name={{cardName}}&desc={{cardDesc}}&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards"
+                  ],
+                  "query": [
+                    {
+                      "key": "idList",
+                      "value": "{{idList}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{cardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "{{cardDesc}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - PUT update card name and description",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"updatedName\", \"Updated Card \" + Date.now());",
+                      "pm.collectionVariables.set(\"updatedDesc\", \"Updated Description\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const card = pm.response.json();",
+                      "pm.test(\"1. Status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Body contains updated values\", () => {",
+                      "    pm.expect(card.name).to.eql(pm.collectionVariables.get(\"updatedName\"));",
+                      "    pm.expect(card.desc).to.eql(pm.collectionVariables.get(\"updatedDesc\"));",
+                      "});",
+                      "pm.test(\"3. Schema is valid\", () => {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"desc\", \"idList\", \"closed\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, desc: { type: \"string\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - values changed from original\", () => {",
+                      "    pm.expect(card.name).to.not.eql(pm.collectionVariables.get(\"cardName\"));",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards/{{cardId}}?name={{updatedName}}&desc={{updatedDesc}}&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards",
+                    "{{cardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "{{updatedName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "{{updatedDesc}}"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET updated card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const card = pm.response.json();",
+                      "pm.test(\"Read-back - status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - updated name persisted\", () => {",
+                      "    pm.expect(card.name).to.eql(pm.collectionVariables.get(\"updatedName\"));",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards/{{cardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards",
+                    "{{cardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE card",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "[\"idList\", \"cardId\", \"cardName\", \"cardDesc\", \"updatedName\", \"updatedDesc\"].forEach(v => pm.collectionVariables.unset(v));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}cards/{{cardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}cards",
+                    "{{cardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lists - Alejandra Valenzuela",
+      "item": [
+        {
+          "name": "[AV]-[FEAT-LISTS]-[HLTC-001] Create list on board (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Lists-HLTC-001-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST create list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const json = pm.response.json();",
+                      "pm.test(\"1. Status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Response Body contains id and name\", () => {",
+                      "    pm.expect(json).to.have.property(\"id\").that.is.a(\"string\").and.not.empty;",
+                      "    pm.expect(json).to.have.property(\"name\").that.is.a(\"string\").and.not.empty;",
+                      "});",
+                      "pm.test(\"3. Schema is valid\", () => {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"closed\", \"idBoard\", \"pos\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, closed: { type: \"boolean\" }, idBoard: { type: \"string\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - list is active (closed=false)\", () => { pm.expect(json.closed).to.eql(false); });",
+                      "pm.collectionVariables.set(\"listId\", json.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}lists?token={{token}}&name=QA List Alejandra&idBoard={{boardId}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "QA List Alejandra"
+                    },
+                    {
+                      "key": "idBoard",
+                      "value": "{{boardId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET created list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const list = pm.response.json();",
+                      "pm.test(\"Read-back - status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"closed\", \"idBoard\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, closed: { type: \"boolean\" }, idBoard: { type: \"string\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"Read-back - list ID matches created list\", function () { pm.expect(list.id).to.eql(pm.collectionVariables.get(\"listId\")); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}lists/{{listId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}lists",
+                    "{{listId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - PUT archive list (closed=true)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const list = pm.response.json();",
+                      "pm.test(\"Clean Up - status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"Clean Up - list archived\", () => { pm.expect(list.closed).to.eql(true); });",
+                      "pm.collectionVariables.unset(\"listId\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}lists/{{listId}}?token={{token}}&closed=true",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}lists",
+                    "{{listId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "closed",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Lists-HLTC-002-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "1.1 Precondition - Create list for rename test",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const json = pm.response.json();",
+                      "pm.test(\"Precondition - base list created\", () => { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set(\"listId\", json.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}lists?token={{token}}&name=QA Original List&idBoard={{boardId}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "QA Original List"
+                    },
+                    {
+                      "key": "idBoard",
+                      "value": "{{boardId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - PUT rename list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const json = pm.response.json();",
+                      "pm.test(\"1. Status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Response Body contains new list name\", () => { pm.expect(json.name).to.eql(\"Renamed QA List\"); });",
+                      "pm.test(\"3. Schema is valid\", () => {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"name\", \"closed\", \"idBoard\"],",
+                      "        properties: { id: { type: \"string\" }, name: { type: \"string\" }, closed: { type: \"boolean\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data Integrity - ID remains consistent\", () => { pm.expect(json.id).to.eql(pm.collectionVariables.get(\"listId\")); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}lists/{{listId}}?token={{token}}&name=Renamed QA List",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}lists",
+                    "{{listId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Renamed QA List"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET renamed list on board",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const lists = pm.response.json();",
+                      "pm.test(\"Read-back - status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - renamed list found on board\", () => {",
+                      "    const found = lists.find(l => l.id === pm.collectionVariables.get(\"listId\"));",
+                      "    pm.expect(found).to.not.be.undefined;",
+                      "    pm.expect(found.name).to.eql(\"Renamed QA List\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}/lists?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}",
+                    "lists"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - PUT archive list (closed=true)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const list = pm.response.json();",
+                      "pm.test(\"Clean Up - status code is 200 OK\", () => { pm.response.to.have.status(200); });",
+                      "pm.test(\"Clean Up - list archived\", () => { pm.expect(list.closed).to.eql(true); });",
+                      "pm.collectionVariables.unset(\"listId\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}lists/{{listId}}?token={{token}}&closed=true",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}lists",
+                    "{{listId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "closed",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Members - Juan Peraza",
+      "item": [
+        {
+          "name": "[00] Setup - Credentials & token scope",
+          "item": [
+            {
+              "name": "0.1 Validate key, token and read access",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Environment: key is set (not a placeholder)\", function () {",
+                      "    const k = pm.environment.get(\"key\");",
+                      "    pm.expect(k, \"set 'key' in the Environment\").to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(k).to.not.match(/TU_API_KEY/i);",
+                      "});",
+                      "pm.test(\"Environment: token is set (not a placeholder)\", function () {",
+                      "    const t = pm.environment.get(\"token\");",
+                      "    pm.expect(t, \"set 'token' in the Environment\").to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(t).to.not.match(/TU_TOKEN/i);",
+                      "});",
+                      "pm.test(\"Trello accepts key + token (200)\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "if (pm.response.code === 200) {",
+                      "    pm.collectionVariables.set(\"memberId\", pm.response.json().id);",
+                      "}",
+                      "pm.test(\"Environment: protocol / host / basePath are set\", function () {",
+                      "    pm.expect(pm.environment.get(\"protocol\")).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(pm.environment.get(\"host\")).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(pm.environment.get(\"basePath\")).to.be.a(\"string\").and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}?fields=id,username,bio&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "fields",
+                      "value": "id,username,bio"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST)",
+          "item": [
+            {
+              "name": "0.1 Precondition - Create isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"boardName\", \"QA3-T3-Members-HLTC-002-\" + Date.now());"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const b = pm.response.json();",
+                      "pm.test(\"Precondition - isolated board created (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board has id and expected name\", function () {",
+                      "    pm.expect(b.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.expect(b.name).to.eql(pm.collectionVariables.get(\"boardName\"));",
+                      "});",
+                      "pm.collectionVariables.set(\"boardId\", b.id);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards?token={{token}}&name={{boardName}}&desc=QA3_isolated_test_board&defaultLists=false",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    },
+                    {
+                      "key": "name",
+                      "value": "{{boardName}}"
+                    },
+                    {
+                      "key": "desc",
+                      "value": "QA3_isolated_test_board"
+                    },
+                    {
+                      "key": "defaultLists",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "1.2 Precondition - Board must not be starred yet",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const stars = pm.response.json();",
+                      "pm.test(\"Precondition - boardStars list is readable\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - board is not starred yet\", function () {",
+                      "    pm.expect(Array.isArray(stars)).to.eql(true);",
+                      "    pm.expect(stars.some(function (s) { return s.idBoard === pm.collectionVariables.get(\"boardId\"); })).to.eql(false);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardStars?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardStars"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST create board star",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const body = pm.response.json();",
+                      "pm.test(\"1. Status code is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Body is linked to requested board\", function () { pm.expect(body.idBoard).to.eql(pm.collectionVariables.get(\"boardId\")); });",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"idBoard\", \"pos\"],",
+                      "        properties: { id: { type: \"string\" }, idBoard: { type: \"string\" }, pos: { type: \"number\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Star id is valid and saved\", function () {",
+                      "    pm.expect(body.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.collectionVariables.set(\"boardStarId\", body.id);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardStars?idBoard={{boardId}}&pos=top&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardStars"
+                  ],
+                  "query": [
+                    {
+                      "key": "idBoard",
+                      "value": "{{boardId}}"
+                    },
+                    {
+                      "key": "pos",
+                      "value": "top"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - GET the created star",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Read-back - status is 200\", function () { pm.response.to.have.status(200); });",
+                      "const s = pm.response.json();",
+                      "pm.test(\"Read-back - star persisted with same id and board\", function () {",
+                      "    pm.expect(s.id).to.eql(pm.collectionVariables.get(\"boardStarId\"));",
+                      "    pm.expect(s.idBoard).to.eql(pm.collectionVariables.get(\"boardId\"));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardStars/{{boardStarId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardStars",
+                    "{{boardStarId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE the created star",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardStarId\")) { pm.execution.skipRequest(); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Clean Up - board star deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.unset(\"boardStarId\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardStars/{{boardStarId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardStars",
+                    "{{boardStarId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9.1 Clean up - Delete isolated board",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"boardId\")) { pm.execution.skipRequest(); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Clean Up - isolated board deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "[\"boardId\", \"idList\", \"cardId\", \"checklistId\", \"checkItemId\", \"customFieldId\", \"customFieldId2\", \"listId\", \"boardStarId\"].forEach(function (v) { pm.collectionVariables.unset(v); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}boards/{{boardId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}boards",
+                    "{{boardId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[JP]-[FEAT-MEMBERS]-[HLTC-003] Update member without token (PUT, negative)",
+          "item": [
+            {
+              "name": "1.1 Precondition - Control: key + token are valid",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Precondition - key + token are valid (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set(\"bioOriginal\", pm.response.json().bio);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}?fields=id,bio&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "fields",
+                      "value": "id,bio"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - PUT update member WITHOUT token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const text = pm.response.text();",
+                      "pm.test(\"1. Status code is 400\", function () { pm.response.to.have.status(400); });",
+                      "pm.test(\"2. Body says unauthorized or invalid token\", function () {",
+                      "    pm.expect(text.toLowerCase()).to.match(/unauthorized|invalid token/);",
+                      "});",
+                      "pm.test(\"3. Error is a non-empty text\", function () { pm.expect(text).to.be.a(\"string\").and.not.empty; });",
+                      "pm.test(\"4. Data integrity - no member data leaked\", function () {",
+                      "    pm.expect(text).to.not.include(\"username\");",
+                      "    pm.expect(text).to.not.include(\"bio\");",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}?bio=SIN-TOKEN-QA3",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "bio",
+                      "value": "SIN-TOKEN-QA3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - bio was NOT modified",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Read-back - status is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - bio unchanged after rejected PUT\", function () {",
+                      "    const bio = pm.response.json().bio;",
+                      "    pm.expect(bio).to.eql(pm.collectionVariables.get(\"bioOriginal\"));",
+                      "    pm.expect(bio).to.not.eql(\"SIN-TOKEN-QA3\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}?fields=bio&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "fields",
+                      "value": "bio"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[JP]-[FEAT-MEMBERS]-[HLTC-004] Upload custom board background (POST)",
+          "item": [
+            {
+              "name": "1.1 Precondition - Member backgrounds are readable",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Precondition - status is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Precondition - response is an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardBackgrounds?filter=custom&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardBackgrounds"
+                  ],
+                  "query": [
+                    {
+                      "key": "filter",
+                      "value": "custom"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 Action - POST upload background file",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const bg = pm.response.json();",
+                      "pm.test(\"1. Status code is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Body contains background id\", function () { pm.expect(bg).to.have.property(\"id\"); });",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\"],",
+                      "        properties: { id: { type: \"string\" } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Background id valid and saved\", function () {",
+                      "    pm.expect(bg.id).to.be.a(\"string\").and.not.empty;",
+                      "    pm.collectionVariables.set(\"backgroundId\", bg.id);",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "/home/juan/Pictures/trello-bg.png"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardBackgrounds?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardBackgrounds"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 Read-back - Background is listed",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Read-back - status is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"Read-back - uploaded background listed\", function () {",
+                      "    const ids = pm.response.json().map(function (b) { return b.id; });",
+                      "    pm.expect(ids).to.include(pm.collectionVariables.get(\"backgroundId\"));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardBackgrounds?filter=custom&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardBackgrounds"
+                  ],
+                  "query": [
+                    {
+                      "key": "filter",
+                      "value": "custom"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4.1 Clean up - DELETE the uploaded background",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"backgroundId\")) { pm.execution.skipRequest(); }"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Clean Up - background deleted (200)\", function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.unset(\"backgroundId\");"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boardBackgrounds/{{backgroundId}}?token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boardBackgrounds",
+                    "{{backgroundId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[JP]-[FEAT-MEMBERS]-[HLTC-005] Get member open boards (GET)",
+          "item": [
+            {
+              "name": "1.1 Action - GET open boards with field filter",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const boards = pm.response.json();",
+                      "pm.test(\"1. Status code is 200\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Body is non-empty array\", function () { pm.expect(boards).to.be.an(\"array\").that.is.not.empty; });",
+                      "pm.test(\"3. Schema is valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"array\",",
+                      "        items: {",
+                      "            type: \"object\",",
+                      "            required: [\"id\", \"name\", \"url\", \"closed\"],",
+                      "            properties: { id: { type: \"string\" }, name: { type: \"string\" }, url: { type: \"string\" }, closed: { type: \"boolean\" } }",
+                      "        }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. All boards are open\", function () { boards.forEach(function (b) { pm.expect(b.closed).to.eql(false); }); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}/boards?filter=open&fields=name,url,closed&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}",
+                    "boards"
+                  ],
+                  "query": [
+                    {
+                      "key": "filter",
+                      "value": "open"
+                    },
+                    {
+                      "key": "fields",
+                      "value": "name,url,closed"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "[JP]-[FEAT-MEMBERS]-[AC-001] GET member - acceptance criteria",
+          "item": [
+            {
+              "name": "1.1 GET valid member -> 200 (id, username, avatarUrl)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "let m = {}; try { m = pm.response.json(); } catch (e) {}",
+                      "pm.test(\"1. Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+                      "pm.test(\"2. Body contains id, username and avatarUrl\", function () {",
+                      "    pm.expect(m).to.have.property(\"id\");",
+                      "    pm.expect(m).to.have.property(\"username\");",
+                      "    pm.expect(m).to.have.property(\"avatarUrl\");",
+                      "});",
+                      "pm.test(\"3. Schema - Member details are valid\", function () {",
+                      "    pm.response.to.have.jsonSchema({",
+                      "        type: \"object\",",
+                      "        required: [\"id\", \"username\", \"avatarUrl\"],",
+                      "        properties: { id: { type: \"string\", pattern: \"^[0-9a-f]{24}$\" }, username: { type: \"string\", pattern: \"^[a-z0-9_]{3,}$\" }, avatarUrl: { type: [\"string\", \"null\"] } }",
+                      "    });",
+                      "});",
+                      "pm.test(\"4. Data integrity - id matches member from setup\", function () {",
+                      "    const expected = pm.collectionVariables.get(\"memberId\");",
+                      "    if (expected) { pm.expect(m.id).to.eql(expected); } else { pm.expect(m.id).to.match(/^[0-9a-f]{24}$/i); }",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}?fields=id,username,avatarUrl&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "fields",
+                      "value": "id,username,avatarUrl"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2.1 GET non-existent member -> 404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404 Not Found\", function () { pm.response.to.have.status(404); });",
+                      "pm.test(\"Body does not return member data\", function () { pm.expect(pm.response.text()).to.not.include('\"username\"'); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/usuario_inexistente_qa3_zz?fields=id,username&token={{token}}",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "usuario_inexistente_qa3_zz"
+                  ],
+                  "query": [
+                    {
+                      "key": "fields",
+                      "value": "id,username"
+                    },
+                    {
+                      "key": "token",
+                      "value": "{{token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3.1 GET member without token -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400 Bad Request\", function () { pm.response.to.have.status(400); });",
+                      "pm.test(\"Body states unauthorized / invalid token\", function () { pm.expect(pm.response.text().toLowerCase()).to.match(/unauthorized|invalid token/); });"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{protocol}}://{{host}}/{{basePath}}members/{{idMember}}?fields=id,username",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "{{basePath}}members",
+                    "{{idMember}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "fields",
+                      "value": "id,username"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "in",
+        "value": "query",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{key}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          "pm.request.headers.upsert({ key: \"Accept\", value: \"application/json\" });"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "boardId",
+      "value": ""
+    },
+    {
+      "key": "boardName",
+      "value": ""
+    },
+    {
+      "key": "idList",
+      "value": ""
+    },
+    {
+      "key": "cardId",
+      "value": ""
+    },
+    {
+      "key": "cardName",
+      "value": ""
+    },
+    {
+      "key": "cardDesc",
+      "value": ""
+    },
+    {
+      "key": "checklistId",
+      "value": ""
+    },
+    {
+      "key": "checkItemId",
+      "value": ""
+    },
+    {
+      "key": "listId",
+      "value": ""
+    },
+    {
+      "key": "customFieldId",
+      "value": ""
+    },
+    {
+      "key": "customFieldId2",
+      "value": ""
+    },
+    {
+      "key": "boardStarId",
+      "value": ""
+    },
+    {
+      "key": "backgroundId",
+      "value": ""
+    },
+    {
+      "key": "bioOriginal",
+      "value": ""
+    },
+    {
+      "key": "updatedName",
+      "value": ""
+    },
+    {
+      "key": "updatedDesc",
+      "value": ""
+    }
+  ]
+}

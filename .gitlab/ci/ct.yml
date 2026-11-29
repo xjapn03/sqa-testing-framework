@@ -1,0 +1,61 @@
+ct:run:
+  stage: ct-run
+  timeout: 45m
+  script:
+    - |
+      if [ -z "$TRELLO_KEY" ] || [ -z "$TRELLO_TOKEN" ]; then
+        echo "ERROR: faltan TRELLO_KEY/TRELLO_TOKEN. Deben ser variables protegidas y la rama debe ser main."
+        exit 1
+      fi
+    - mkdir -p reports logs
+    - |
+      set -o pipefail
+      status=0
+      {
+        echo "[CT] Vitest $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        npm run test:ci
+      } 2>&1 | tee "reports/ct-run-${CI_PIPELINE_ID}.log" || status=1
+      {
+        echo "[CT] Newman $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        npx newman run postman/QA3-Team3-Trello.postman_collection.json \
+          -e postman/qa3-team3.postman_environment.json \
+          --env-var "key=$TRELLO_KEY" \
+          --env-var "token=$TRELLO_TOKEN" \
+          --reporters junit,htmlextra \
+          --reporter-junit-export "reports/newman-${CI_PIPELINE_ID}.xml" \
+          --reporter-htmlextra-export "reports/newman-${CI_PIPELINE_ID}.html"
+      } 2>&1 | tee -a "reports/ct-run-${CI_PIPELINE_ID}.log" || status=1
+      node scripts/sanitize-newman-report.js \
+        "reports/newman-${CI_PIPELINE_ID}.html" \
+        "reports/newman-${CI_PIPELINE_ID}.xml" \
+        "reports/ct-run-${CI_PIPELINE_ID}.log" || true
+      exit $status
+  artifacts:
+    when: always
+    expire_in: 4 weeks
+    paths:
+      - "src/Team 3/reports/"
+      - "src/Team 3/logs/"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+ct:publish:
+  stage: ct-publish
+  when: always
+  before_script: []
+  script:
+    - mkdir -p ct-artifacts
+    - cp -R "src/Team 3/reports/." ct-artifacts/ 2>/dev/null || true
+    - cp -R "src/Team 3/logs/." ct-artifacts/ 2>/dev/null || true
+    - |
+      printf '# QA3 Team 3 - evidencia CT\n\n- Commit: `%s`\n- Pipeline: %s\n- Ejecucion: %s\n\n' \
+        "$CI_COMMIT_SHORT_SHA" "$CI_PIPELINE_URL" "$CI_PIPELINE_ID" > ct-artifacts/README.md
+    - ls -R ct-artifacts
+  artifacts:
+    name: "qa3-team3-ct-$CI_PIPELINE_ID"
+    paths:
+      - ct-artifacts/
+    expose_as: "Reporte CT"
+    expire_in: 4 weeks
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
