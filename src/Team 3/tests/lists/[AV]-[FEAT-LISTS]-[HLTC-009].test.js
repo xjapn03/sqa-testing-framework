@@ -1,9 +1,7 @@
 import { endpoints } from "../../shared/api/endpoints.js";
 import { HTTP_STATUS } from "../../shared/core/constants.js";
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { RequestManager } from "../../shared/api/request-manager.js";
-import { listSchema } from "../../shared/core/schemas.js";
-import { createList } from "../../shared/support/helpers.js";
 import { useTempBoard } from "../../shared/support/hooks.js";
 import { logger } from "../../shared/core/logger.js";
 
