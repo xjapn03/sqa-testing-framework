@@ -13,7 +13,9 @@ const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-001";
 const LIST_NAME = "QA List Alejandra";
 const EXPECTED_CLOSED = false;
 
-describe(`${TEST_ID} Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance`,
+  { tags: ["acceptance", "smoke"] },
+  () => {
   // Precondición y limpieza: tablero aislado (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 

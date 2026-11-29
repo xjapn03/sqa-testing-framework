@@ -13,7 +13,9 @@ const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-005";
 const INVALID_LIST_NAME = "Invalid List";
 const EXPECTED_LISTS_COUNT = 0;
 
-describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative`, () => {
+describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative`, 
+  { tags: ["negative", "regression"] },
+  () => {
   // Precondición y limpieza: tablero aislado y vacío (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 

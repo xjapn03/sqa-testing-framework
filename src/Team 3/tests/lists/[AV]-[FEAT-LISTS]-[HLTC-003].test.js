@@ -15,7 +15,9 @@ const LIST_NAME = "ArchiveTestList";
 const ACTIVE = false;
 const ARCHIVED = true;
 
-describe(`${TEST_ID} Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression`, 
+  { tags: ["functional", "regression"] },
+  () => {
   // Precondición y limpieza: tablero aislado (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let listId;

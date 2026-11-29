@@ -14,6 +14,12 @@
     "test:customfields": "vitest run \"tests/custom-fields\"",
     "test:lists": "vitest run \"tests/lists\"",
     "test:members": "vitest run \"tests/members\"",
+    "test:tag": "vitest run --tagsFilter",
+    "test:smoke": "vitest run --tagsFilter smoke --passWithNoTests",
+    "test:regression": "vitest run --tagsFilter regression --passWithNoTests",
+    "test:functional": "vitest run --tagsFilter functional --passWithNoTests",
+    "test:negative": "vitest run --tagsFilter negative --passWithNoTests",
+    "test:acceptance": "vitest run --tagsFilter acceptance --passWithNoTests",
     "lint": "eslint ."
   },
   "keywords": [],

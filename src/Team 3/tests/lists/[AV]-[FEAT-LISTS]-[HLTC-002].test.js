@@ -15,7 +15,9 @@ const ORIGINAL_LIST_NAME = "QA Original List";
 const NEW_LIST_NAME = "Renamed QA List";
 const EXPECTED_CLOSED = false;
 
-describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression`, 
+  { tags: ["functional", "regression"] },
+  () => {
   // Precondición y limpieza: tablero aislado (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let listId;

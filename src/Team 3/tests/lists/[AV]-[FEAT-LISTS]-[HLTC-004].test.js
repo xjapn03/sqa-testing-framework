@@ -15,7 +15,9 @@ const DEST_BOARD_PREFIX = "QA3-T3-Lists-HLTC-004-dest";
 const LIST_NAME = "ListsTest";
 const EXPECTED_CLOSED = false;
 
-describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression`, 
+  { tags: ["functional", "regression"] },
+  () => {
   // Precondición y limpieza: tablero origen y destino (hook común)
   const source = useTempBoard(TEST_ID, SOURCE_BOARD_PREFIX);
   const dest = useTempBoard(TEST_ID, DEST_BOARD_PREFIX);
