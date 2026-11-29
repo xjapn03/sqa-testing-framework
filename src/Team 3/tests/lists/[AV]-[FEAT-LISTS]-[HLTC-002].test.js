@@ -1,4 +1,5 @@
 import { endpoints } from "../../shared/api/endpoints.js";
+import { HTTP_STATUS } from "../../shared/core/constants.js";
 import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../../shared/api/request-manager.js";
 import { listSchema } from "../../shared/core/schemas.js";
@@ -12,8 +13,11 @@ const TEST_ID = "[AV]-[FEAT-LISTS]-[HLTC-002]";
 const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-002";
 const ORIGINAL_LIST_NAME = "QA Original List";
 const NEW_LIST_NAME = "Renamed QA List";
+const EXPECTED_CLOSED = false;
 
-describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression`, 
+  { tags: ["functional", "regression"] },
+  () => {
   // Precondición y limpieza: tablero aislado (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let listId;
@@ -38,12 +42,12 @@ describe(`${TEST_ID} Verificar que una petición PUT renombre una lista existent
     const found = lists.find((l) => l.id === listId);
 
     // 1. Status code
-    expect(putRes.status).toBe(200);
-    expect(listsRes.status).toBe(200);
+    expect(putRes.status).toBe(HTTP_STATUS.OK);
+    expect(listsRes.status).toBe(HTTP_STATUS.OK);
 
     // 2. Body
     expect(updated.name).toBe(NEW_LIST_NAME);
-    expect(updated.closed).toBe(false);
+    expect(updated.closed).toBe(EXPECTED_CLOSED);
 
     // 3. Schema
     expect(listSchema.safeParse(updated).success).toBe(true);

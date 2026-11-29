@@ -1,4 +1,5 @@
 import { endpoints } from "../../shared/api/endpoints.js";
+import { HTTP_STATUS } from "../../shared/core/constants.js";
 import { describe, it, expect } from "vitest";
 import { RequestManager } from "../../shared/api/request-manager.js";
 import { listSchema } from "../../shared/core/schemas.js";
@@ -10,8 +11,11 @@ const requestManager = RequestManager.getInstance();
 const TEST_ID = "[AV]-[FEAT-LISTS]-[HLTC-005]";
 const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-005";
 const INVALID_LIST_NAME = "Invalid List";
+const EXPECTED_LISTS_COUNT = 0;
 
-describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative`, () => {
+describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative`, 
+  { tags: ["negative", "regression"] },
+  () => {
   // Precondición y limpieza: tablero aislado y vacío (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 
@@ -34,7 +38,7 @@ describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea
     const lists = await listsRes.json();
 
     // 1. Status code
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(HTTP_STATUS.BAD_REQUEST);
 
     // 2. Body: trae información del error
     expect(text.length).toBeGreaterThan(0);
@@ -43,7 +47,7 @@ describe(`${TEST_ID} Verificar que una petición POST sin datos obligatorios sea
     expect(listSchema.safeParse(body).success).toBe(false);
 
     // 4. Integridad de datos
-    expect(listsRes.status).toBe(200);
-    expect(lists).toHaveLength(0);
+    expect(listsRes.status).toBe(HTTP_STATUS.OK);
+    expect(lists).toHaveLength(EXPECTED_LISTS_COUNT);
   });
 });

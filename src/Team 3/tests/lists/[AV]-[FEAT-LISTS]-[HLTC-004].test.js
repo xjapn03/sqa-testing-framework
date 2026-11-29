@@ -1,4 +1,5 @@
 import { endpoints } from "../../shared/api/endpoints.js";
+import { HTTP_STATUS } from "../../shared/core/constants.js";
 import { describe, it, expect, beforeAll } from "vitest";
 import { RequestManager } from "../../shared/api/request-manager.js";
 import { listSchema } from "../../shared/core/schemas.js";
@@ -12,8 +13,11 @@ const TEST_ID = "[AV]-[FEAT-LISTS]-[HLTC-004]";
 const SOURCE_BOARD_PREFIX = "QA3-T3-Lists-HLTC-004-src";
 const DEST_BOARD_PREFIX = "QA3-T3-Lists-HLTC-004-dest";
 const LIST_NAME = "ListsTest";
+const EXPECTED_CLOSED = false;
 
-describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression`, 
+  { tags: ["functional", "regression"] },
+  () => {
   // Precondición y limpieza: tablero origen y destino (hook común)
   const source = useTempBoard(TEST_ID, SOURCE_BOARD_PREFIX);
   const dest = useTempBoard(TEST_ID, DEST_BOARD_PREFIX);
@@ -40,14 +44,14 @@ describe(`${TEST_ID} Verificar que una petición PUT mueva una lista a otro tabl
     const sourceLists = await sourceRes.json();
 
     // 1. Status code
-    expect(putRes.status).toBe(200);
-    expect(destRes.status).toBe(200);
-    expect(sourceRes.status).toBe(200);
+    expect(putRes.status).toBe(HTTP_STATUS.OK);
+    expect(destRes.status).toBe(HTTP_STATUS.OK);
+    expect(sourceRes.status).toBe(HTTP_STATUS.OK);
 
     // 2. Body
     expect(moved.idBoard).toBe(dest.boardId);
     expect(moved.name).toBe(LIST_NAME);
-    expect(moved.closed).toBe(false);
+    expect(moved.closed).toBe(EXPECTED_CLOSED);
 
     // 3. Schema
     expect(listSchema.safeParse(moved).success).toBe(true);

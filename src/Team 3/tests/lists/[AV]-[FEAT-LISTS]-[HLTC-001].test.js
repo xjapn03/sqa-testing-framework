@@ -1,4 +1,5 @@
 import { endpoints } from "../../shared/api/endpoints.js";
+import { HTTP_STATUS } from "../../shared/core/constants.js";
 import { describe, it, expect } from "vitest";
 import { RequestManager } from "../../shared/api/request-manager.js";
 import { listSchema } from "../../shared/core/schemas.js";
@@ -10,8 +11,11 @@ const requestManager = RequestManager.getInstance();
 const TEST_ID = "[AV]-[FEAT-LISTS]-[HLTC-001]";
 const BOARD_NAME_PREFIX = "QA3-T3-Lists-HLTC-001";
 const LIST_NAME = "QA List Alejandra";
+const EXPECTED_CLOSED = false;
 
-describe(`${TEST_ID} Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance`,
+  { tags: ["acceptance", "smoke"] },
+  () => {
   // Precondición y limpieza: tablero aislado (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 
@@ -26,13 +30,13 @@ describe(`${TEST_ID} Verificar que una petición POST cree una lista nueva en el
     const fetched = await getRes.json();
 
     // 1. Status code
-    expect(createRes.status).toBe(200);
-    expect(getRes.status).toBe(200);
+    expect(createRes.status).toBe(HTTP_STATUS.OK);
+    expect(getRes.status).toBe(HTTP_STATUS.OK);
 
     // 2. Body
     expect(created.name).toBe(LIST_NAME);
     expect(created.idBoard).toBe(board.boardId);
-    expect(created.closed).toBe(false);
+    expect(created.closed).toBe(EXPECTED_CLOSED);
 
     // 3. Schema
     expect(listSchema.safeParse(created).success).toBe(true);
