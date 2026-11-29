@@ -1,0 +1,464 @@
+{"timestamp":"2026-11-29T14:41:18.201Z","level":"info","message":"suite:start","meta":{"files":39}}
+{"timestamp":"2026-11-29T14:41:18.525Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js"}}
+{"timestamp":"2026-11-29T14:41:18.986Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":460,"auth":true}}
+{"timestamp":"2026-11-29T14:41:18.990Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-007]","boardId":"6b0c398ed30e43a1f7a6d61a"}}
+{"timestamp":"2026-11-29T14:41:19.274Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":283,"auth":true}}
+{"timestamp":"2026-11-29T14:41:19.573Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":298,"auth":true}}
+{"timestamp":"2026-11-29T14:41:19.574Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-007]","boardId":"6b0c398ed30e43a1f7a6d61a","cardId":"6b0c398f0fccc77d5806c56f"}}
+{"timestamp":"2026-11-29T14:41:19.872Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":298,"auth":true}}
+{"timestamp":"2026-11-29T14:41:20.121Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists/6b0c398f58acb3d1b6c0c791/checkItems","status":200,"duration":246,"auth":true}}
+{"timestamp":"2026-11-29T14:41:20.398Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists/6b0c398f58acb3d1b6c0c791/checkItems","status":200,"duration":273,"auth":true}}
+{"timestamp":"2026-11-29T14:41:20.398Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-007]","checkItemId":"6b0c399076c1f51dd3cfb073"}}
+{"timestamp":"2026-11-29T14:41:20.529Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c398f58acb3d1b6c0c791","status":200,"duration":130,"auth":true}}
+{"timestamp":"2026-11-29T14:41:20.534Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-007] Verificar que una checklist mantenga varios elementos @priority:medium @type:functional > agrega un segundo elemento sin modificar el primero","state":"passed","duration":408.520497}}
+{"timestamp":"2026-11-29T14:41:21.120Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c398ed30e43a1f7a6d61a","status":200,"duration":586,"auth":true}}
+{"timestamp":"2026-11-29T14:41:21.120Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-007]","boardId":"6b0c398ed30e43a1f7a6d61a"}}
+{"timestamp":"2026-11-29T14:41:21.121Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js"}}
+{"timestamp":"2026-11-29T14:41:21.413Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js"}}
+{"timestamp":"2026-11-29T14:41:22.043Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":629,"auth":true}}
+{"timestamp":"2026-11-29T14:41:22.048Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-008]","boardId":"6b0c39914ce2b2edcd2e63ac"}}
+{"timestamp":"2026-11-29T14:41:22.296Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":246,"auth":true}}
+{"timestamp":"2026-11-29T14:41:22.666Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":370,"auth":true}}
+{"timestamp":"2026-11-29T14:41:22.667Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-008]","boardId":"6b0c39914ce2b2edcd2e63ac","cardId":"6b0c3992cc2a9040b97bad43"}}
+{"timestamp":"2026-11-29T14:41:23.014Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":347,"auth":true}}
+{"timestamp":"2026-11-29T14:41:23.363Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists/6b0c3992a20077f5adf6cc99/checkItems","status":200,"duration":345,"auth":true}}
+{"timestamp":"2026-11-29T14:41:23.708Z","level":"info","message":"request","meta":{"method":"PUT","path":"cards/6b0c3992cc2a9040b97bad43/checkItem/6b0c3993052327c351c8f5d1","status":200,"duration":342,"auth":true}}
+{"timestamp":"2026-11-29T14:41:23.952Z","level":"info","message":"request","meta":{"method":"PUT","path":"cards/6b0c3992cc2a9040b97bad43/checkItem/6b0c3993052327c351c8f5d1","status":200,"duration":241,"auth":true}}
+{"timestamp":"2026-11-29T14:41:23.953Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-008]","checkItemId":"6b0c3993052327c351c8f5d1"}}
+{"timestamp":"2026-11-29T14:41:24.061Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c3992a20077f5adf6cc99","status":200,"duration":108,"auth":true}}
+{"timestamp":"2026-11-29T14:41:24.063Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-008] Verificar que un elemento completado vuelva al estado incompleto @priority:medium @type:functional > marca un elemento completado como incompleto","state":"passed","duration":353.7045949999997}}
+{"timestamp":"2026-11-29T14:41:24.717Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39914ce2b2edcd2e63ac","status":200,"duration":653,"auth":true}}
+{"timestamp":"2026-11-29T14:41:24.717Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-008]","boardId":"6b0c39914ce2b2edcd2e63ac"}}
+{"timestamp":"2026-11-29T14:41:24.718Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js"}}
+{"timestamp":"2026-11-29T14:41:25.012Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:41:26.362Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":1349,"auth":true}}
+{"timestamp":"2026-11-29T14:41:26.366Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-003]","boardId":"6b0c39954f97654b49e45710"}}
+{"timestamp":"2026-11-29T14:41:29.096Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":2727,"auth":true}}
+{"timestamp":"2026-11-29T14:41:29.390Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":293,"auth":true}}
+{"timestamp":"2026-11-29T14:41:29.391Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-003]","boardId":"6b0c39954f97654b49e45710","listId":"6b0c3998595cfb632f9b4d4f","cardId":"6b0c3999be5a6b037bbe70ed"}}
+{"timestamp":"2026-11-29T14:41:29.910Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":519,"auth":true}}
+{"timestamp":"2026-11-29T14:41:30.153Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists/6b0c3999f21b09d6aab071eb/checkItems","status":200,"duration":243,"auth":true}}
+{"timestamp":"2026-11-29T14:41:30.154Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-003]","checklistId":"6b0c3999f21b09d6aab071eb","checkItemId":"6b0c399aaec591064a05a0e4"}}
+{"timestamp":"2026-11-29T14:41:30.441Z","level":"info","message":"request","meta":{"method":"PUT","path":"cards/6b0c3999be5a6b037bbe70ed/checkItem/6b0c399aaec591064a05a0e4","status":200,"duration":284,"auth":true}}
+{"timestamp":"2026-11-29T14:41:30.442Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-003]","action":"complete-check-item","checkItemId":"6b0c399aaec591064a05a0e4"}}
+{"timestamp":"2026-11-29T14:41:30.553Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c3999f21b09d6aab071eb","status":200,"duration":111,"auth":true}}
+{"timestamp":"2026-11-29T14:41:30.560Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marcado como completado @priority:high @type:acceptance > marca un check item como completado y comprueba el cambio","state":"passed","duration":403.86553900000035}}
+{"timestamp":"2026-11-29T14:41:31.263Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39954f97654b49e45710","status":200,"duration":703,"auth":true}}
+{"timestamp":"2026-11-29T14:41:31.263Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-003]","boardId":"6b0c39954f97654b49e45710"}}
+{"timestamp":"2026-11-29T14:41:31.264Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:41:31.562Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js"}}
+{"timestamp":"2026-11-29T14:41:32.187Z","level":"info","message":"request","meta":{"method":"POST","path":"members/me/boardBackgrounds","status":200,"duration":622,"auth":true}}
+{"timestamp":"2026-11-29T14:41:32.191Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-009]","backgroundId":"6b0c399c14ac31feae8c3fd5"}}
+{"timestamp":"2026-11-29T14:41:32.313Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardBackgrounds","status":200,"duration":122,"auth":true}}
+{"timestamp":"2026-11-29T14:41:32.447Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardBackgrounds","status":200,"duration":134,"auth":true}}
+{"timestamp":"2026-11-29T14:41:32.518Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardBackgrounds","status":400,"duration":71,"auth":true}}
+{"timestamp":"2026-11-29T14:41:32.787Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardBackgrounds/6b0c399c14ac31feae8c3fd5","status":200,"duration":265,"auth":true}}
+{"timestamp":"2026-11-29T14:41:32.787Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-009]","backgroundId":"6b0c399c14ac31feae8c3fd5"}}
+{"timestamp":"2026-11-29T14:41:32.788Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-009] Verificar el listado de backgrounds del miembro con filtros custom, default e inválido @priority:medium @type:functional > distingue los backgrounds custom de los default y rechaza un filtro inválido","state":"passed","duration":1224.0040909999998}}
+{"timestamp":"2026-11-29T14:41:32.788Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js"}}
+{"timestamp":"2026-11-29T14:41:33.080Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js"}}
+{"timestamp":"2026-11-29T14:41:33.625Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":544,"auth":true}}
+{"timestamp":"2026-11-29T14:41:33.629Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-009]","boardId":"6b0c399d24acf7c3b5014db9"}}
+{"timestamp":"2026-11-29T14:41:36.339Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":2709,"auth":true}}
+{"timestamp":"2026-11-29T14:41:36.656Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":316,"auth":true}}
+{"timestamp":"2026-11-29T14:41:36.657Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-009]","boardId":"6b0c399d24acf7c3b5014db9","cardId":"6b0c39a0a4454532b99f332f"}}
+{"timestamp":"2026-11-29T14:41:36.905Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":248,"auth":true}}
+{"timestamp":"2026-11-29T14:41:37.276Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists/6b0c39a0b1ebe16fdd91494b/checkItems","status":200,"duration":367,"auth":true}}
+{"timestamp":"2026-11-29T14:41:37.535Z","level":"info","message":"request","meta":{"method":"PUT","path":"cards/6b0c39a0a4454532b99f332f/checkItem/6b0c39a156b87729ec5a9349","status":200,"duration":254,"auth":true}}
+{"timestamp":"2026-11-29T14:41:37.536Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-009]","checkItemId":"6b0c39a156b87729ec5a9349"}}
+{"timestamp":"2026-11-29T14:41:37.643Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c39a0b1ebe16fdd91494b","status":200,"duration":107,"auth":true}}
+{"timestamp":"2026-11-29T14:41:37.646Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-009] Verificar que se pueda renombrar un elemento de una checklist @priority:medium @type:functional > renombra el check item y comprueba el nombre guardado","state":"passed","duration":366.3423360000006}}
+{"timestamp":"2026-11-29T14:41:38.249Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c399d24acf7c3b5014db9","status":200,"duration":603,"auth":true}}
+{"timestamp":"2026-11-29T14:41:38.249Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-009]","boardId":"6b0c399d24acf7c3b5014db9"}}
+{"timestamp":"2026-11-29T14:41:38.250Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js"}}
+{"timestamp":"2026-11-29T14:41:38.529Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:41:41.535Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":3005,"auth":true}}
+{"timestamp":"2026-11-29T14:41:41.540Z","level":"info","message":"test:precondition","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-005","boardId":"6b0c39a5d5179dea54489ff1"}}
+{"timestamp":"2026-11-29T14:41:41.776Z","level":"info","message":"request","meta":{"method":"POST","path":"customFields","status":200,"duration":235,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.100Z","level":"info","message":"request","meta":{"method":"POST","path":"customFields","status":200,"duration":324,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.197Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39a5d5179dea54489ff1","status":200,"duration":94,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.301Z","level":"info","message":"request","meta":{"method":"GET","path":"customFields/6b0c39a5c9798d6390e2c85b","status":200,"duration":103,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.468Z","level":"info","message":"request","meta":{"method":"DELETE","path":"customFields/6b0c39a5c9798d6390e2c85b","status":200,"duration":164,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.544Z","level":"info","message":"request","meta":{"method":"GET","path":"customFields/6b0c39a5c9798d6390e2c85b","status":404,"duration":76,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.679Z","level":"info","message":"request","meta":{"method":"GET","path":"customFields/6b0c39a589129fd8361d894d","status":200,"duration":135,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.865Z","level":"info","message":"request","meta":{"method":"DELETE","path":"customFields/6b0c39a589129fd8361d894d","status":200,"duration":185,"auth":true}}
+{"timestamp":"2026-11-29T14:41:42.866Z","level":"info","message":"test:result","meta":{"file":"tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js","name":"[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional > debería eliminar un custom field mediante DELETE sin afectar al resto de campos del tablero","state":"passed","duration":764.5031830000003}}
+{"timestamp":"2026-11-29T14:41:43.538Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39a5d5179dea54489ff1","status":200,"duration":672,"auth":true}}
+{"timestamp":"2026-11-29T14:41:43.538Z","level":"info","message":"test:cleanup","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-005","boardId":"6b0c39a5d5179dea54489ff1"}}
+{"timestamp":"2026-11-29T14:41:43.539Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:41:43.822Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js"}}
+{"timestamp":"2026-11-29T14:41:44.382Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":559,"auth":true}}
+{"timestamp":"2026-11-29T14:41:44.387Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-010]","boardId":"6b0c39a7c4b7f1d81e047e3f"}}
+{"timestamp":"2026-11-29T14:41:44.595Z","level":"info","message":"request","meta":{"method":"POST","path":"members/me/boardStars","status":200,"duration":205,"auth":true}}
+{"timestamp":"2026-11-29T14:41:44.598Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-010]","boardStarId":"6b0c39a8b9c1e36382fce0b5"}}
+{"timestamp":"2026-11-29T14:41:44.685Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boards","status":200,"duration":86,"auth":true}}
+{"timestamp":"2026-11-29T14:41:44.782Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boards","status":200,"duration":96,"auth":true}}
+{"timestamp":"2026-11-29T14:41:44.951Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardStars/6b0c39a8b9c1e36382fce0b5","status":200,"duration":165,"auth":true}}
+{"timestamp":"2026-11-29T14:41:44.951Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-010]","boardStarId":"6b0c39a8b9c1e36382fce0b5"}}
+{"timestamp":"2026-11-29T14:41:45.029Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boards","status":200,"duration":77,"auth":true}}
+{"timestamp":"2026-11-29T14:41:45.030Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-010] Verificar los tableros marcados como favoritos por el miembro @priority:medium @type:functional > incluye el tablero con star en filter=starred y lo excluye después de borrar el star","state":"passed","duration":642.149786}}
+{"timestamp":"2026-11-29T14:41:45.718Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39a7c4b7f1d81e047e3f","status":200,"duration":687,"auth":true}}
+{"timestamp":"2026-11-29T14:41:45.718Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-010]","boardId":"6b0c39a7c4b7f1d81e047e3f"}}
+{"timestamp":"2026-11-29T14:41:45.719Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js"}}
+{"timestamp":"2026-11-29T14:41:46.003Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:41:46.533Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":529,"auth":true}}
+{"timestamp":"2026-11-29T14:41:46.538Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-002]","boardId":"6b0c39aa7c30c2692f12bf07"}}
+{"timestamp":"2026-11-29T14:41:46.741Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":203,"auth":true}}
+{"timestamp":"2026-11-29T14:41:47.034Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":292,"auth":true}}
+{"timestamp":"2026-11-29T14:41:47.035Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-002]","boardId":"6b0c39aa7c30c2692f12bf07","listId":"6b0c39aadf59ab9b0d4dbee2","cardId":"6b0c39aac0783aa7881a28a2"}}
+{"timestamp":"2026-11-29T14:41:47.294Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":259,"auth":true}}
+{"timestamp":"2026-11-29T14:41:47.294Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-002]","checklistId":"6b0c39ab504918b0c5f6d977"}}
+{"timestamp":"2026-11-29T14:41:47.615Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists/6b0c39ab504918b0c5f6d977/checkItems","status":200,"duration":319,"auth":true}}
+{"timestamp":"2026-11-29T14:41:47.616Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-002]","action":"add-check-item","checkItemId":"6b0c39abeff4afd2d5afb115"}}
+{"timestamp":"2026-11-29T14:41:47.734Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c39ab504918b0c5f6d977","status":200,"duration":118,"auth":true}}
+{"timestamp":"2026-11-29T14:41:47.739Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance > agrega un check item y verifica que aparece en la checklist","state":"passed","duration":443.6510529999998}}
+{"timestamp":"2026-11-29T14:41:48.406Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39aa7c30c2692f12bf07","status":200,"duration":666,"auth":true}}
+{"timestamp":"2026-11-29T14:41:48.406Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-002]","boardId":"6b0c39aa7c30c2692f12bf07"}}
+{"timestamp":"2026-11-29T14:41:48.407Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:41:48.692Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js"}}
+{"timestamp":"2026-11-29T14:41:49.161Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":468,"auth":true}}
+{"timestamp":"2026-11-29T14:41:49.165Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-008]","boardId":"6b0c39acf2fbbe366dd2767c"}}
+{"timestamp":"2026-11-29T14:41:49.357Z","level":"info","message":"request","meta":{"method":"POST","path":"members/me/boardStars","status":200,"duration":188,"auth":true}}
+{"timestamp":"2026-11-29T14:41:49.360Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-008]","boardStarId":"6b0c39adf6cf3aad38e375e5"}}
+{"timestamp":"2026-11-29T14:41:49.504Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardStars/000000000000000000000000","status":200,"duration":144,"auth":true}}
+{"timestamp":"2026-11-29T14:41:49.580Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardStars/not-a-valid-board-star","status":400,"duration":75,"auth":true}}
+{"timestamp":"2026-11-29T14:41:49.666Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardStars","status":200,"duration":86,"auth":true}}
+{"timestamp":"2026-11-29T14:41:49.822Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardStars/6b0c39adf6cf3aad38e375e5","status":200,"duration":153,"auth":true}}
+{"timestamp":"2026-11-29T14:41:49.822Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-008]","boardStarId":"6b0c39adf6cf3aad38e375e5"}}
+{"timestamp":"2026-11-29T14:41:49.823Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-008] Verificar el borrado de un board star inexistente y de un id malformado @priority:medium @type:negative > borra de forma idempotente un star inexistente y rechaza un id malformado sin afectar el star real","state":"passed","duration":656.4845270000001}}
+{"timestamp":"2026-11-29T14:41:50.408Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39acf2fbbe366dd2767c","status":200,"duration":585,"auth":true}}
+{"timestamp":"2026-11-29T14:41:50.409Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-008]","boardId":"6b0c39acf2fbbe366dd2767c"}}
+{"timestamp":"2026-11-29T14:41:50.409Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js"}}
+{"timestamp":"2026-11-29T14:41:50.696Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:41:51.209Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":512,"auth":true}}
+{"timestamp":"2026-11-29T14:41:51.213Z","level":"info","message":"test:precondition","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-004","boardId":"6b0c39ae146a7ced4f29bbea"}}
+{"timestamp":"2026-11-29T14:41:51.347Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39ae146a7ced4f29bbea","status":200,"duration":130,"auth":true}}
+{"timestamp":"2026-11-29T14:41:51.593Z","level":"info","message":"request","meta":{"method":"POST","path":"customFields","status":200,"duration":246,"auth":true}}
+{"timestamp":"2026-11-29T14:41:51.800Z","level":"info","message":"request","meta":{"method":"GET","path":"customFields/6b0c39af3adbbf012a875e19","status":200,"duration":206,"auth":true}}
+{"timestamp":"2026-11-29T14:41:51.987Z","level":"info","message":"request","meta":{"method":"DELETE","path":"customFields/6b0c39af3adbbf012a875e19","status":200,"duration":181,"auth":true}}
+{"timestamp":"2026-11-29T14:41:51.989Z","level":"info","message":"test:result","meta":{"file":"tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js","name":"[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional > debería manejar valores límite en la longitud del nombre del custom field, validarlo en read-back y eliminarlo","state":"passed","duration":773.786074}}
+{"timestamp":"2026-11-29T14:41:52.537Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39ae146a7ced4f29bbea","status":200,"duration":548,"auth":true}}
+{"timestamp":"2026-11-29T14:41:52.537Z","level":"info","message":"test:cleanup","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-004","boardId":"6b0c39ae146a7ced4f29bbea"}}
+{"timestamp":"2026-11-29T14:41:52.538Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:41:52.829Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:41:53.289Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":459,"auth":true}}
+{"timestamp":"2026-11-29T14:41:53.293Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-004]","boardId":"6b0c39b0985268551fb87328"}}
+{"timestamp":"2026-11-29T14:41:53.503Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":209,"auth":true}}
+{"timestamp":"2026-11-29T14:41:53.954Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":450,"auth":true}}
+{"timestamp":"2026-11-29T14:41:53.955Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-004]","boardId":"6b0c39b0985268551fb87328","listId":"6b0c39b1a7af241a24f56d7c","cardId":"6b0c39b181a9025d2bc51ef3"}}
+{"timestamp":"2026-11-29T14:41:54.333Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":378,"auth":true}}
+{"timestamp":"2026-11-29T14:41:54.334Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-004]","checklistId":"6b0c39b21dbcf3481aabc85b"}}
+{"timestamp":"2026-11-29T14:41:54.558Z","level":"info","message":"request","meta":{"method":"PUT","path":"checklists/6b0c39b21dbcf3481aabc85b","status":200,"duration":222,"auth":true}}
+{"timestamp":"2026-11-29T14:41:54.559Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-004]","action":"rename-checklist","checklistId":"6b0c39b21dbcf3481aabc85b"}}
+{"timestamp":"2026-11-29T14:41:54.683Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c39b21dbcf3481aabc85b","status":200,"duration":124,"auth":true}}
+{"timestamp":"2026-11-29T14:41:54.688Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una checklist @priority:high @type:acceptance > cambia el nombre de una checklist y verifica el valor guardado","state":"passed","duration":352.92283899999984}}
+{"timestamp":"2026-11-29T14:41:55.229Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39b0985268551fb87328","status":200,"duration":541,"auth":true}}
+{"timestamp":"2026-11-29T14:41:55.229Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-004]","boardId":"6b0c39b0985268551fb87328"}}
+{"timestamp":"2026-11-29T14:41:55.230Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:41:55.513Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js"}}
+{"timestamp":"2026-11-29T14:41:55.990Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":475,"auth":true}}
+{"timestamp":"2026-11-29T14:41:55.994Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-006]","boardId":"6b0c39b376c1f51dd3cfea74"}}
+{"timestamp":"2026-11-29T14:41:56.211Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":216,"auth":true}}
+{"timestamp":"2026-11-29T14:41:56.642Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":430,"auth":true}}
+{"timestamp":"2026-11-29T14:41:56.643Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-006]","boardId":"6b0c39b376c1f51dd3cfea74","cardId":"6b0c39b4e65c4c3c7eda11c5"}}
+{"timestamp":"2026-11-29T14:41:56.914Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":271,"auth":true}}
+{"timestamp":"2026-11-29T14:41:57.174Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":254,"auth":true}}
+{"timestamp":"2026-11-29T14:41:57.175Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-006]","checklistId":"6b0c39b59dd3324868c5fd3d"}}
+{"timestamp":"2026-11-29T14:41:57.312Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39b4e65c4c3c7eda11c5","status":200,"duration":137,"auth":true}}
+{"timestamp":"2026-11-29T14:41:57.317Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-006] Verificar que una tarjeta pueda contener varias checklists @priority:medium @type:functional > crea una segunda checklist sin perder la primera","state":"passed","duration":398.0247929999998}}
+{"timestamp":"2026-11-29T14:41:57.946Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39b376c1f51dd3cfea74","status":200,"duration":629,"auth":true}}
+{"timestamp":"2026-11-29T14:41:57.946Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-006]","boardId":"6b0c39b376c1f51dd3cfea74"}}
+{"timestamp":"2026-11-29T14:41:57.947Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js"}}
+{"timestamp":"2026-11-29T14:41:58.187Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/unit/schemas.test.js"}}
+{"timestamp":"2026-11-29T14:41:58.206Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/unit/schemas.test.js"}}
+{"timestamp":"2026-11-29T14:41:58.208Z","level":"info","message":"test:result","meta":{"file":"tests/unit/schemas.test.js","name":"schemas > acepta entidades validas","state":"passed","duration":16.248447}}
+{"timestamp":"2026-11-29T14:41:58.208Z","level":"info","message":"test:result","meta":{"file":"tests/unit/schemas.test.js","name":"schemas > rechaza entidades invalidas","state":"passed","duration":1.001305000000002}}
+{"timestamp":"2026-11-29T14:41:58.497Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:41:58.970Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":472,"auth":true}}
+{"timestamp":"2026-11-29T14:41:58.974Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-005]","boardId":"6b0c39b67de881d440489ee4"}}
+{"timestamp":"2026-11-29T14:41:59.212Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":237,"auth":true}}
+{"timestamp":"2026-11-29T14:41:59.500Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":287,"auth":true}}
+{"timestamp":"2026-11-29T14:41:59.501Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-005]","boardId":"6b0c39b67de881d440489ee4","listId":"6b0c39b7a6fb9d2b13a407dd","cardId":"6b0c39b7edef01cd0e3477b0"}}
+{"timestamp":"2026-11-29T14:42:00.081Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":580,"auth":true}}
+{"timestamp":"2026-11-29T14:42:00.081Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-005]","checklistId":"6b0c39b73af3bb7c9676b2b3"}}
+{"timestamp":"2026-11-29T14:42:00.355Z","level":"info","message":"request","meta":{"method":"DELETE","path":"checklists/6b0c39b73af3bb7c9676b2b3","status":200,"duration":271,"auth":true}}
+{"timestamp":"2026-11-29T14:42:00.356Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-005]","action":"delete-checklist","checklistId":"6b0c39b73af3bb7c9676b2b3","status":200}}
+{"timestamp":"2026-11-29T14:42:00.458Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c39b73af3bb7c9676b2b3","status":404,"duration":102,"auth":true}}
+{"timestamp":"2026-11-29T14:42:00.627Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39b7edef01cd0e3477b0","status":200,"duration":168,"auth":true}}
+{"timestamp":"2026-11-29T14:42:00.633Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checklist @priority:high @type:acceptance > elimina la checklist y verifica que ya no se puede consultar","state":"passed","duration":550.2228050000001}}
+{"timestamp":"2026-11-29T14:42:01.269Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39b67de881d440489ee4","status":200,"duration":636,"auth":true}}
+{"timestamp":"2026-11-29T14:42:01.269Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-005]","boardId":"6b0c39b67de881d440489ee4"}}
+{"timestamp":"2026-11-29T14:42:01.270Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:01.560Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:02.115Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":554,"auth":true}}
+{"timestamp":"2026-11-29T14:42:02.119Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-001]","boardId":"6b0c39b9fb9ce039f29d4baa"}}
+{"timestamp":"2026-11-29T14:42:02.345Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":225,"auth":true}}
+{"timestamp":"2026-11-29T14:42:02.689Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":343,"auth":true}}
+{"timestamp":"2026-11-29T14:42:02.690Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-001]","boardId":"6b0c39b9fb9ce039f29d4baa","listId":"6b0c39ba88fc92d1437687f3","cardId":"6b0c39bad22e5b6834ab78d3"}}
+{"timestamp":"2026-11-29T14:42:02.975Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":200,"duration":282,"auth":true}}
+{"timestamp":"2026-11-29T14:42:02.975Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-001]","action":"create-checklist","checklistId":"6b0c39ba1668c84969badb40"}}
+{"timestamp":"2026-11-29T14:42:03.102Z","level":"info","message":"request","meta":{"method":"GET","path":"checklists/6b0c39ba1668c84969badb40","status":200,"duration":126,"auth":true}}
+{"timestamp":"2026-11-29T14:42:03.107Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checklist dentro de una tarjeta @priority:high @type:acceptance > crea una checklist y confirma que pertenece a la tarjeta","state":"passed","duration":415.621885}}
+{"timestamp":"2026-11-29T14:42:03.768Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39b9fb9ce039f29d4baa","status":200,"duration":660,"auth":true}}
+{"timestamp":"2026-11-29T14:42:03.768Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-001]","boardId":"6b0c39b9fb9ce039f29d4baa"}}
+{"timestamp":"2026-11-29T14:42:03.769Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:04.042Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:04.702Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":657,"auth":true}}
+{"timestamp":"2026-11-29T14:42:04.705Z","level":"info","message":"test:precondition","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-005]","boardId":"6b0c39bc4010201a36e1c080"}}
+{"timestamp":"2026-11-29T14:42:07.414Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":2708,"auth":true}}
+{"timestamp":"2026-11-29T14:42:07.795Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":380,"auth":true}}
+{"timestamp":"2026-11-29T14:42:08.125Z","level":"info","message":"request","meta":{"method":"DELETE","path":"cards/6b0c39bf91b991b282bda92a","status":200,"duration":328,"auth":true}}
+{"timestamp":"2026-11-29T14:42:08.125Z","level":"info","message":"test:action","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-005]","cardId":"6b0c39bf91b991b282bda92a"}}
+{"timestamp":"2026-11-29T14:42:08.203Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39bf91b991b282bda92a","status":404,"duration":77,"auth":true}}
+{"timestamp":"2026-11-29T14:42:08.311Z","level":"info","message":"request","meta":{"method":"GET","path":"lists/6b0c39bf205a3825986f99e2/cards","status":200,"duration":108,"auth":true}}
+{"timestamp":"2026-11-29T14:42:08.316Z","level":"info","message":"test:result","meta":{"file":"tests/cards/[MT]-[FEAT-CARDS]-[HLTC-005].test.js","name":"[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance > elimina la tarjeta y ya no se puede recuperar","state":"passed","duration":519.3017590000004}}
+{"timestamp":"2026-11-29T14:42:08.915Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39bc4010201a36e1c080","status":200,"duration":599,"auth":true}}
+{"timestamp":"2026-11-29T14:42:08.915Z","level":"info","message":"test:cleanup","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-005]","boardId":"6b0c39bc4010201a36e1c080"}}
+{"timestamp":"2026-11-29T14:42:08.916Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:09.204Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js"}}
+{"timestamp":"2026-11-29T14:42:09.793Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":588,"auth":true}}
+{"timestamp":"2026-11-29T14:42:09.797Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-010]","boardId":"6b0c39c1ab072dc1b81a50ea"}}
+{"timestamp":"2026-11-29T14:42:10.090Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":292,"auth":true}}
+{"timestamp":"2026-11-29T14:42:10.580Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":489,"auth":true}}
+{"timestamp":"2026-11-29T14:42:10.581Z","level":"info","message":"test:precondition","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-010]","boardId":"6b0c39c1ab072dc1b81a50ea","cardId":"6b0c39c2f40c64f9e1d2f41d"}}
+{"timestamp":"2026-11-29T14:42:10.692Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39c2f40c64f9e1d2f41d","status":200,"duration":109,"auth":true}}
+{"timestamp":"2026-11-29T14:42:10.778Z","level":"info","message":"request","meta":{"method":"POST","path":"checklists","status":400,"duration":83,"auth":true}}
+{"timestamp":"2026-11-29T14:42:10.778Z","level":"info","message":"test:action","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-010]","status":400}}
+{"timestamp":"2026-11-29T14:42:10.875Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39c2f40c64f9e1d2f41d","status":200,"duration":96,"auth":true}}
+{"timestamp":"2026-11-29T14:42:10.977Z","level":"info","message":"test:result","meta":{"file":"tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js","name":"[MC]-[FEAT-CHECKLISTS]-[HLTC-010] Verificar que una peticion POST sin idCard sea rechazada @priority:medium @type:negative > rechaza crear una checklist sin idCard","state":"passed","duration":295.6471510000001}}
+{"timestamp":"2026-11-29T14:42:11.427Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39c1ab072dc1b81a50ea","status":200,"duration":549,"auth":true}}
+{"timestamp":"2026-11-29T14:42:11.427Z","level":"info","message":"test:cleanup","meta":{"test":"[MC]-[FEAT-CHECKLISTS]-[HLTC-010]","boardId":"6b0c39c1ab072dc1b81a50ea"}}
+{"timestamp":"2026-11-29T14:42:11.428Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js"}}
+{"timestamp":"2026-11-29T14:42:11.718Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:12.222Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":503,"auth":true}}
+{"timestamp":"2026-11-29T14:42:12.227Z","level":"info","message":"test:precondition","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-001","boardId":"6b0c39c3b02d8f8562830b06"}}
+{"timestamp":"2026-11-29T14:42:12.373Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39c3b02d8f8562830b06","status":200,"duration":143,"auth":true}}
+{"timestamp":"2026-11-29T14:42:12.624Z","level":"info","message":"request","meta":{"method":"POST","path":"customFields","status":200,"duration":251,"auth":true}}
+{"timestamp":"2026-11-29T14:42:12.727Z","level":"info","message":"request","meta":{"method":"GET","path":"customFields/6b0c39c4052327c351c9397c","status":200,"duration":102,"auth":true}}
+{"timestamp":"2026-11-29T14:42:12.945Z","level":"info","message":"request","meta":{"method":"PUT","path":"customFields/6b0c39c4052327c351c9397c","status":200,"duration":215,"auth":true}}
+{"timestamp":"2026-11-29T14:42:13.148Z","level":"info","message":"request","meta":{"method":"DELETE","path":"customFields/6b0c39c4052327c351c9397c","status":200,"duration":202,"auth":true}}
+{"timestamp":"2026-11-29T14:42:13.149Z","level":"info","message":"test:result","meta":{"file":"tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js","name":"[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke > debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field","state":"passed","duration":920.3896470000001}}
+{"timestamp":"2026-11-29T14:42:13.859Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39c3b02d8f8562830b06","status":200,"duration":710,"auth":true}}
+{"timestamp":"2026-11-29T14:42:13.859Z","level":"info","message":"test:cleanup","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-001","boardId":"6b0c39c3b02d8f8562830b06"}}
+{"timestamp":"2026-11-29T14:42:13.860Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:14.136Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:14.601Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":464,"auth":true}}
+{"timestamp":"2026-11-29T14:42:14.606Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-002]","boardId":"6b0c39c6ceccdb728aa3d177"}}
+{"timestamp":"2026-11-29T14:42:14.713Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardStars","status":200,"duration":104,"auth":true}}
+{"timestamp":"2026-11-29T14:42:14.890Z","level":"info","message":"request","meta":{"method":"POST","path":"members/me/boardStars","status":200,"duration":176,"auth":true}}
+{"timestamp":"2026-11-29T14:42:14.890Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-002]","boardStarId":"6b0c39c6c6f150d12cb5f165"}}
+{"timestamp":"2026-11-29T14:42:14.964Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardStars/6b0c39c6c6f150d12cb5f165","status":200,"duration":74,"auth":true}}
+{"timestamp":"2026-11-29T14:42:15.104Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardStars/6b0c39c6c6f150d12cb5f165","status":200,"duration":137,"auth":true}}
+{"timestamp":"2026-11-29T14:42:15.105Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-002]","boardStarId":"6b0c39c6c6f150d12cb5f165"}}
+{"timestamp":"2026-11-29T14:42:15.106Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board star @priority:medium @type:acceptance > crea el star, lo consulta y lo elimina","state":"passed","duration":498.158772}}
+{"timestamp":"2026-11-29T14:42:15.853Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39c6ceccdb728aa3d177","status":200,"duration":747,"auth":true}}
+{"timestamp":"2026-11-29T14:42:15.853Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-002]","boardId":"6b0c39c6ceccdb728aa3d177"}}
+{"timestamp":"2026-11-29T14:42:15.854Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:16.145Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:42:16.674Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":528,"auth":true}}
+{"timestamp":"2026-11-29T14:42:16.678Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-004]","boardId":"6b0c39c8479e83fc17d5de7d"}}
+{"timestamp":"2026-11-29T14:42:17.089Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":411,"auth":true}}
+{"timestamp":"2026-11-29T14:42:17.090Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-004]","boardId":"6b0c39c8052327c351c93ed3"}}
+{"timestamp":"2026-11-29T14:42:17.269Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":179,"auth":true}}
+{"timestamp":"2026-11-29T14:42:17.270Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-004]","listId":"6b0c39c9424ac5141f80f5cd"}}
+{"timestamp":"2026-11-29T14:42:18.002Z","level":"info","message":"request","meta":{"method":"PUT","path":"lists/6b0c39c9424ac5141f80f5cd","status":200,"duration":730,"auth":true}}
+{"timestamp":"2026-11-29T14:42:18.003Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-004]","listId":"6b0c39c9424ac5141f80f5cd","movedTo":"6b0c39c8052327c351c93ed3"}}
+{"timestamp":"2026-11-29T14:42:18.099Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39c8052327c351c93ed3/lists","status":200,"duration":96,"auth":true}}
+{"timestamp":"2026-11-29T14:42:18.193Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39c8479e83fc17d5de7d/lists","status":200,"duration":94,"auth":true}}
+{"timestamp":"2026-11-29T14:42:18.198Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-004].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-004] Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression > mueve la lista al tablero destino y ya no está en el origen","state":"passed","duration":927.0043000000001}}
+{"timestamp":"2026-11-29T14:42:18.989Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39c8052327c351c93ed3","status":200,"duration":791,"auth":true}}
+{"timestamp":"2026-11-29T14:42:18.989Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-004]","boardId":"6b0c39c8052327c351c93ed3"}}
+{"timestamp":"2026-11-29T14:42:19.589Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39c8479e83fc17d5de7d","status":200,"duration":600,"auth":true}}
+{"timestamp":"2026-11-29T14:42:19.589Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-004]","boardId":"6b0c39c8479e83fc17d5de7d"}}
+{"timestamp":"2026-11-29T14:42:19.590Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:42:19.868Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:20.499Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":630,"auth":true}}
+{"timestamp":"2026-11-29T14:42:20.503Z","level":"info","message":"test:precondition","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-003]","boardId":"6b0c39ccae0cd8a2d45f0c0f"}}
+{"timestamp":"2026-11-29T14:42:20.852Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":349,"auth":true}}
+{"timestamp":"2026-11-29T14:42:21.160Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":307,"auth":true}}
+{"timestamp":"2026-11-29T14:42:21.337Z","level":"info","message":"request","meta":{"method":"POST","path":"labels","status":200,"duration":176,"auth":true}}
+{"timestamp":"2026-11-29T14:42:21.636Z","level":"info","message":"request","meta":{"method":"PUT","path":"cards/6b0c39ccb065c5a1c94b218d","status":200,"duration":295,"auth":true}}
+{"timestamp":"2026-11-29T14:42:21.636Z","level":"info","message":"test:action","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-003]","cardId":"6b0c39ccb065c5a1c94b218d","labelId":"6b0c39cd93457dd708e27034"}}
+{"timestamp":"2026-11-29T14:42:21.746Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39ccb065c5a1c94b218d","status":200,"duration":109,"auth":true}}
+{"timestamp":"2026-11-29T14:42:21.754Z","level":"info","message":"test:result","meta":{"file":"tests/cards/[MT]-[FEAT-CARDS]-[HLTC-003].test.js","name":"[MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional > vincula la label a la tarjeta y el vínculo persiste","state":"passed","duration":415.12036699999976}}
+{"timestamp":"2026-11-29T14:42:22.280Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39ccae0cd8a2d45f0c0f","status":200,"duration":525,"auth":true}}
+{"timestamp":"2026-11-29T14:42:22.280Z","level":"info","message":"test:cleanup","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-003]","boardId":"6b0c39ccae0cd8a2d45f0c0f"}}
+{"timestamp":"2026-11-29T14:42:22.281Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:22.558Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:23.296Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":737,"auth":true}}
+{"timestamp":"2026-11-29T14:42:23.300Z","level":"info","message":"test:precondition","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-002]","boardId":"6b0c39ce447c109b95cbb59a"}}
+{"timestamp":"2026-11-29T14:42:23.521Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":220,"auth":true}}
+{"timestamp":"2026-11-29T14:42:23.865Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":343,"auth":true}}
+{"timestamp":"2026-11-29T14:42:24.752Z","level":"info","message":"request","meta":{"method":"PUT","path":"cards/6b0c39cfe9b304560db6d430","status":200,"duration":884,"auth":true}}
+{"timestamp":"2026-11-29T14:42:24.752Z","level":"info","message":"test:action","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-002]","cardId":"6b0c39cfe9b304560db6d430"}}
+{"timestamp":"2026-11-29T14:42:24.866Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39cfe9b304560db6d430","status":200,"duration":114,"auth":true}}
+{"timestamp":"2026-11-29T14:42:24.872Z","level":"info","message":"test:result","meta":{"file":"tests/cards/[MT]-[FEAT-CARDS]-[HLTC-002].test.js","name":"[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance > actualiza los datos y el cambio persiste","state":"passed","duration":1005.9311660000001}}
+{"timestamp":"2026-11-29T14:42:25.495Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39ce447c109b95cbb59a","status":200,"duration":622,"auth":true}}
+{"timestamp":"2026-11-29T14:42:25.495Z","level":"info","message":"test:cleanup","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-002]","boardId":"6b0c39ce447c109b95cbb59a"}}
+{"timestamp":"2026-11-29T14:42:25.496Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:25.783Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:42:26.326Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":542,"auth":true}}
+{"timestamp":"2026-11-29T14:42:26.331Z","level":"info","message":"test:precondition","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-004]","boardId":"6b0c39d1b67de00adcb2c9ff"}}
+{"timestamp":"2026-11-29T14:42:26.717Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":386,"auth":true}}
+{"timestamp":"2026-11-29T14:42:26.830Z","level":"info","message":"request","meta":{"method":"GET","path":"lists/6b0c39d2b1ebe16fdd917c0b/cards","status":200,"duration":112,"auth":true}}
+{"timestamp":"2026-11-29T14:42:26.908Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":400,"duration":75,"auth":true}}
+{"timestamp":"2026-11-29T14:42:26.908Z","level":"info","message":"test:action","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-004]","status":400}}
+{"timestamp":"2026-11-29T14:42:27.008Z","level":"info","message":"request","meta":{"method":"GET","path":"lists/6b0c39d2b1ebe16fdd917c0b/cards","status":200,"duration":100,"auth":true}}
+{"timestamp":"2026-11-29T14:42:27.111Z","level":"info","message":"test:result","meta":{"file":"tests/cards/[MT]-[FEAT-CARDS]-[HLTC-004].test.js","name":"[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:negative,validation > rechaza la petición sin idList y no crea ninguna tarjeta","state":"passed","duration":180.278051}}
+{"timestamp":"2026-11-29T14:42:27.857Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39d1b67de00adcb2c9ff","status":200,"duration":845,"auth":true}}
+{"timestamp":"2026-11-29T14:42:27.857Z","level":"info","message":"test:cleanup","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-004]","boardId":"6b0c39d1b67de00adcb2c9ff"}}
+{"timestamp":"2026-11-29T14:42:27.858Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:42:28.135Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:28.657Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":521,"auth":true}}
+{"timestamp":"2026-11-29T14:42:28.661Z","level":"info","message":"test:precondition","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-001]","boardId":"6b0c39d4b5f094049ea5680a"}}
+{"timestamp":"2026-11-29T14:42:28.862Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":201,"auth":true}}
+{"timestamp":"2026-11-29T14:42:29.164Z","level":"info","message":"request","meta":{"method":"POST","path":"cards","status":200,"duration":299,"auth":true}}
+{"timestamp":"2026-11-29T14:42:29.165Z","level":"info","message":"test:action","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-001]","cardId":"6b0c39d49ebc0511b4004b18"}}
+{"timestamp":"2026-11-29T14:42:29.267Z","level":"info","message":"request","meta":{"method":"GET","path":"cards/6b0c39d49ebc0511b4004b18","status":200,"duration":102,"auth":true}}
+{"timestamp":"2026-11-29T14:42:29.382Z","level":"info","message":"request","meta":{"method":"GET","path":"lists/6b0c39d437cd9856c490914d/cards","status":200,"duration":115,"auth":true}}
+{"timestamp":"2026-11-29T14:42:29.388Z","level":"info","message":"test:result","meta":{"file":"tests/cards/[MT]-[FEAT-CARDS]-[HLTC-001].test.js","name":"[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance > crea la tarjeta y queda disponible al consultarla","state":"passed","duration":524.8363229999999}}
+{"timestamp":"2026-11-29T14:42:29.986Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39d4b5f094049ea5680a","status":200,"duration":597,"auth":true}}
+{"timestamp":"2026-11-29T14:42:29.987Z","level":"info","message":"test:cleanup","meta":{"test":"[MT]-[FEAT-CARDS]-[HLTC-001]","boardId":"6b0c39d4b5f094049ea5680a"}}
+{"timestamp":"2026-11-29T14:42:29.988Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/cards/[MT]-[FEAT-CARDS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:30.260Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:30.742Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":481,"auth":true}}
+{"timestamp":"2026-11-29T14:42:30.746Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-003]","boardId":"6b0c39d66addfd4e5387022d"}}
+{"timestamp":"2026-11-29T14:42:30.963Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":216,"auth":true}}
+{"timestamp":"2026-11-29T14:42:30.964Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-003]","listId":"6b0c39d67d9d08e5a419dac0"}}
+{"timestamp":"2026-11-29T14:42:31.225Z","level":"info","message":"request","meta":{"method":"PUT","path":"lists/6b0c39d67d9d08e5a419dac0","status":200,"duration":259,"auth":true}}
+{"timestamp":"2026-11-29T14:42:31.225Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-003]","listId":"6b0c39d67d9d08e5a419dac0","closed":true}}
+{"timestamp":"2026-11-29T14:42:31.319Z","level":"info","message":"request","meta":{"method":"GET","path":"lists/6b0c39d67d9d08e5a419dac0","status":200,"duration":94,"auth":true}}
+{"timestamp":"2026-11-29T14:42:31.435Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39d66addfd4e5387022d/lists","status":200,"duration":115,"auth":true}}
+{"timestamp":"2026-11-29T14:42:31.440Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-003].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-003] Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression > archiva la lista y deja de aparecer entre las listas activas","state":"passed","duration":474.456403}}
+{"timestamp":"2026-11-29T14:42:32.319Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39d66addfd4e5387022d","status":200,"duration":879,"auth":true}}
+{"timestamp":"2026-11-29T14:42:32.319Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-003]","boardId":"6b0c39d66addfd4e5387022d"}}
+{"timestamp":"2026-11-29T14:42:32.320Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:32.594Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:33.148Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":553,"auth":true}}
+{"timestamp":"2026-11-29T14:42:33.152Z","level":"info","message":"test:precondition","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-002","boardId":"6b0c39d8fc85808532748270"}}
+{"timestamp":"2026-11-29T14:42:33.280Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39d8fc85808532748270","status":200,"duration":124,"auth":true}}
+{"timestamp":"2026-11-29T14:42:33.559Z","level":"info","message":"request","meta":{"method":"POST","path":"customFields","status":200,"duration":278,"auth":true}}
+{"timestamp":"2026-11-29T14:42:33.693Z","level":"info","message":"request","meta":{"method":"GET","path":"customFields/6b0c39d959ca0ecfdd0bb9cb","status":200,"duration":133,"auth":true}}
+{"timestamp":"2026-11-29T14:42:33.862Z","level":"info","message":"request","meta":{"method":"DELETE","path":"customFields/6b0c39d959ca0ecfdd0bb9cb","status":200,"duration":163,"auth":true}}
+{"timestamp":"2026-11-29T14:42:33.863Z","level":"info","message":"test:result","meta":{"file":"tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js","name":"[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance > debería crear un custom field de tipo lista, validarlo mediante GET y eliminarlo exitosamente","state":"passed","duration":709.4912599999999}}
+{"timestamp":"2026-11-29T14:42:34.497Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39d8fc85808532748270","status":200,"duration":633,"auth":true}}
+{"timestamp":"2026-11-29T14:42:34.497Z","level":"info","message":"test:cleanup","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-002","boardId":"6b0c39d8fc85808532748270"}}
+{"timestamp":"2026-11-29T14:42:34.498Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:34.767Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:35.259Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":490,"auth":true}}
+{"timestamp":"2026-11-29T14:42:35.263Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-002]","boardId":"6b0c39da912a88b35c5676ec"}}
+{"timestamp":"2026-11-29T14:42:35.483Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":219,"auth":true}}
+{"timestamp":"2026-11-29T14:42:35.483Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-002]","listId":"6b0c39dbcac6909358925194"}}
+{"timestamp":"2026-11-29T14:42:35.651Z","level":"info","message":"request","meta":{"method":"PUT","path":"lists/6b0c39dbcac6909358925194","status":200,"duration":166,"auth":true}}
+{"timestamp":"2026-11-29T14:42:35.652Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-002]","listId":"6b0c39dbcac6909358925194","newName":"Renamed QA List"}}
+{"timestamp":"2026-11-29T14:42:35.763Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39da912a88b35c5676ec/lists","status":200,"duration":111,"auth":true}}
+{"timestamp":"2026-11-29T14:42:35.867Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-002].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-002] Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression > renombra la lista y el nuevo nombre se refleja en el tablero","state":"passed","duration":282.44818900000007}}
+{"timestamp":"2026-11-29T14:42:36.561Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39da912a88b35c5676ec","status":200,"duration":794,"auth":true}}
+{"timestamp":"2026-11-29T14:42:36.562Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-002]","boardId":"6b0c39da912a88b35c5676ec"}}
+{"timestamp":"2026-11-29T14:42:36.562Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-002].test.js"}}
+{"timestamp":"2026-11-29T14:42:36.846Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js"}}
+{"timestamp":"2026-11-29T14:42:37.004Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":156,"auth":true}}
+{"timestamp":"2026-11-29T14:42:37.013Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-007]","memberId":"6af8a4e96e09e6d933fb84f7"}}
+{"timestamp":"2026-11-29T14:42:37.096Z","level":"info","message":"request","meta":{"method":"PUT","path":"members/6af8a4e96e09e6d933fb84f7","status":401,"duration":83,"auth":false}}
+{"timestamp":"2026-11-29T14:42:37.097Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-007]","status":401,"auth":false}}
+{"timestamp":"2026-11-29T14:42:37.192Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":95,"auth":true}}
+{"timestamp":"2026-11-29T14:42:37.195Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-007] Verificar que actualizar el miembro con un token inválido sea rechazado @priority:high @type:negative > rechaza la actualización con token inválido y no cambia el perfil","state":"passed","duration":347.92576999999994}}
+{"timestamp":"2026-11-29T14:42:37.195Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js"}}
+{"timestamp":"2026-11-29T14:42:37.475Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:42:38.452Z","level":"info","message":"request","meta":{"method":"POST","path":"members/me/boardBackgrounds","status":200,"duration":974,"auth":true}}
+{"timestamp":"2026-11-29T14:42:38.456Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-004]","backgroundId":"6b0c39de9bce381a9ec6c248"}}
+{"timestamp":"2026-11-29T14:42:38.576Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boardBackgrounds","status":200,"duration":119,"auth":true}}
+{"timestamp":"2026-11-29T14:42:38.582Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de tablero @priority:high @type:acceptance > sube el background y aparece en el listado","state":"passed","duration":1104.891854}}
+{"timestamp":"2026-11-29T14:42:38.751Z","level":"info","message":"request","meta":{"method":"DELETE","path":"members/me/boardBackgrounds/6b0c39de9bce381a9ec6c248","status":200,"duration":169,"auth":true}}
+{"timestamp":"2026-11-29T14:42:38.751Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-004]","backgroundId":"6b0c39de9bce381a9ec6c248"}}
+{"timestamp":"2026-11-29T14:42:38.751Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js"}}
+{"timestamp":"2026-11-29T14:42:39.030Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:39.491Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":459,"auth":true}}
+{"timestamp":"2026-11-29T14:42:39.495Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-005]","boardId":"6b0c39dfa61bd0cdbeb89d6f"}}
+{"timestamp":"2026-11-29T14:42:39.595Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":400,"duration":97,"auth":true}}
+{"timestamp":"2026-11-29T14:42:39.595Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-005]","case":"sin name","status":400}}
+{"timestamp":"2026-11-29T14:42:39.699Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39dfa61bd0cdbeb89d6f/lists","status":200,"duration":103,"auth":true}}
+{"timestamp":"2026-11-29T14:42:39.703Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative > rechaza crear una lista sin name","state":"passed","duration":206.97876299999996}}
+{"timestamp":"2026-11-29T14:42:39.769Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":400,"duration":66,"auth":true}}
+{"timestamp":"2026-11-29T14:42:39.769Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-005]","case":"sin idBoard","status":400}}
+{"timestamp":"2026-11-29T14:42:39.855Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39dfa61bd0cdbeb89d6f/lists","status":200,"duration":86,"auth":true}}
+{"timestamp":"2026-11-29T14:42:39.856Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative > rechaza crear una lista sin idBoard","state":"passed","duration":152.36291700000004}}
+{"timestamp":"2026-11-29T14:42:39.935Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":400,"duration":79,"auth":true}}
+{"timestamp":"2026-11-29T14:42:39.935Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-005]","case":"sin name ni idBoard","status":400}}
+{"timestamp":"2026-11-29T14:42:40.033Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39dfa61bd0cdbeb89d6f/lists","status":200,"duration":98,"auth":true}}
+{"timestamp":"2026-11-29T14:42:40.034Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative > rechaza crear una lista sin name ni idBoard","state":"passed","duration":178.10281499999996}}
+{"timestamp":"2026-11-29T14:42:40.566Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39dfa61bd0cdbeb89d6f","status":200,"duration":532,"auth":true}}
+{"timestamp":"2026-11-29T14:42:40.566Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-005]","boardId":"6b0c39dfa61bd0cdbeb89d6f"}}
+{"timestamp":"2026-11-29T14:42:40.567Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:40.848Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-006].test.js"}}
+{"timestamp":"2026-11-29T14:42:41.366Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":517,"auth":true}}
+{"timestamp":"2026-11-29T14:42:41.370Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-006]","boardId":"6b0c39e119800177c9ac6b5b"}}
+{"timestamp":"2026-11-29T14:42:41.603Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":233,"auth":true}}
+{"timestamp":"2026-11-29T14:42:41.868Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":263,"auth":true}}
+{"timestamp":"2026-11-29T14:42:41.868Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-006]","listId":"6b0c39e1536ffeda660cf7cb"}}
+{"timestamp":"2026-11-29T14:42:41.967Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39e119800177c9ac6b5b/lists","status":200,"duration":98,"auth":true}}
+{"timestamp":"2026-11-29T14:42:41.973Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-006].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-006] Verificar que una petición POST con pos=top cree la lista en primer lugar @priority:medium > la lista creada con pos=top aparece primera en el tablero","state":"passed","duration":368.18059300000004}}
+{"timestamp":"2026-11-29T14:42:42.755Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39e119800177c9ac6b5b","status":200,"duration":782,"auth":true}}
+{"timestamp":"2026-11-29T14:42:42.755Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-006]","boardId":"6b0c39e119800177c9ac6b5b"}}
+{"timestamp":"2026-11-29T14:42:42.756Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-006].test.js"}}
+{"timestamp":"2026-11-29T14:42:43.036Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js"}}
+{"timestamp":"2026-11-29T14:42:43.560Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":523,"auth":true}}
+{"timestamp":"2026-11-29T14:42:43.565Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-006]","boardId":"6b0c39e314348b815fd7264b"}}
+{"timestamp":"2026-11-29T14:42:46.353Z","level":"info","message":"request","meta":{"method":"PUT","path":"boards/6b0c39e314348b815fd7264b","status":200,"duration":2785,"auth":true}}
+{"timestamp":"2026-11-29T14:42:46.354Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-006]","boardId":"6b0c39e314348b815fd7264b","closed":true}}
+{"timestamp":"2026-11-29T14:42:46.454Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boards","status":200,"duration":100,"auth":true}}
+{"timestamp":"2026-11-29T14:42:46.459Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-006] Verificar los tableros cerrados del miembro @priority:medium @type:functional > devuelve solo tableros cerrados e incluye el tablero cerrado en la prueba","state":"passed","duration":2893.272399}}
+{"timestamp":"2026-11-29T14:42:47.049Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39e314348b815fd7264b","status":200,"duration":589,"auth":true}}
+{"timestamp":"2026-11-29T14:42:47.049Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-006]","boardId":"6b0c39e314348b815fd7264b"}}
+{"timestamp":"2026-11-29T14:42:47.050Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js"}}
+{"timestamp":"2026-11-29T14:42:47.341Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:47.861Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":518,"auth":true}}
+{"timestamp":"2026-11-29T14:42:47.865Z","level":"info","message":"test:precondition","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-001]","boardId":"6b0c39e7367a0909142f76de"}}
+{"timestamp":"2026-11-29T14:42:48.089Z","level":"info","message":"request","meta":{"method":"POST","path":"lists","status":200,"duration":221,"auth":true}}
+{"timestamp":"2026-11-29T14:42:48.089Z","level":"info","message":"test:action","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-001]","listId":"6b0c39e7c19f490172098e79"}}
+{"timestamp":"2026-11-29T14:42:48.199Z","level":"info","message":"request","meta":{"method":"GET","path":"lists/6b0c39e7c19f490172098e79","status":200,"duration":109,"auth":true}}
+{"timestamp":"2026-11-29T14:42:48.204Z","level":"info","message":"test:result","meta":{"file":"tests/lists/[AV]-[FEAT-LISTS]-[HLTC-001].test.js","name":"[AV]-[FEAT-LISTS]-[HLTC-001] Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance > crea la lista y queda disponible al consultarla","state":"passed","duration":336.8425820000001}}
+{"timestamp":"2026-11-29T14:42:49.012Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39e7367a0909142f76de","status":200,"duration":808,"auth":true}}
+{"timestamp":"2026-11-29T14:42:49.012Z","level":"info","message":"test:cleanup","meta":{"test":"[AV]-[FEAT-LISTS]-[HLTC-001]","boardId":"6b0c39e7367a0909142f76de"}}
+{"timestamp":"2026-11-29T14:42:49.013Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/lists/[AV]-[FEAT-LISTS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:49.220Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:49.370Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":148,"auth":true}}
+{"timestamp":"2026-11-29T14:42:49.374Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-003]","memberId":"6af8a4e96e09e6d933fb84f7"}}
+{"timestamp":"2026-11-29T14:42:49.453Z","level":"info","message":"request","meta":{"method":"PUT","path":"members/me","status":400,"duration":79,"auth":false}}
+{"timestamp":"2026-11-29T14:42:49.454Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-003]","status":400,"auth":false}}
+{"timestamp":"2026-11-29T14:42:49.524Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":70,"auth":true}}
+{"timestamp":"2026-11-29T14:42:49.528Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-003] Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative > rechaza la actualización sin token y no cambia el perfil","state":"passed","duration":306.05909199999996}}
+{"timestamp":"2026-11-29T14:42:49.528Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:49.808Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:50.279Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":470,"auth":true}}
+{"timestamp":"2026-11-29T14:42:50.283Z","level":"info","message":"test:precondition","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-005]","boardId":"6b0c39e9145e040df5fc9f16"}}
+{"timestamp":"2026-11-29T14:42:50.447Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me/boards","status":200,"duration":161,"auth":true}}
+{"timestamp":"2026-11-29T14:42:50.447Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-005]","boardCount":9}}
+{"timestamp":"2026-11-29T14:42:50.552Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-005] Verificar los tableros abiertos del miembro @priority:medium @type:functional > devuelve los tableros abiertos del miembro","state":"passed","duration":167.41700100000003}}
+{"timestamp":"2026-11-29T14:42:51.116Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39e9145e040df5fc9f16","status":200,"duration":664,"auth":true}}
+{"timestamp":"2026-11-29T14:42:51.116Z","level":"info","message":"test:cleanup","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-005]","boardId":"6b0c39e9145e040df5fc9f16"}}
+{"timestamp":"2026-11-29T14:42:51.117Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js"}}
+{"timestamp":"2026-11-29T14:42:51.283Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/unit/logger.test.js"}}
+{"timestamp":"2026-11-29T14:42:51.285Z","level":"info","message":"logger-test-1795963371285","meta":{"key":"[REDACTED]","token":"[REDACTED]","apiKey":"[REDACTED]","accessToken":"[REDACTED]","authorization":"[REDACTED]","nested":{"token":"[REDACTED]"},"safe":"visible"}}
+{"timestamp":"2026-11-29T14:42:51.287Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/unit/logger.test.js"}}
+{"timestamp":"2026-11-29T14:42:51.289Z","level":"info","message":"test:result","meta":{"file":"tests/unit/logger.test.js","name":"logger > escribe JSON Lines y redacta valores sensibles","state":"passed","duration":3.2880320000000154}}
+{"timestamp":"2026-11-29T14:42:51.559Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:51.700Z","level":"info","message":"request","meta":{"method":"GET","path":"members/me","status":200,"duration":139,"auth":true}}
+{"timestamp":"2026-11-29T14:42:51.703Z","level":"info","message":"test:action","meta":{"test":"[JP]-[FEAT-MEMBERS]-[HLTC-001]","memberId":"6af8a4e96e09e6d933fb84f7"}}
+{"timestamp":"2026-11-29T14:42:51.814Z","level":"info","message":"request","meta":{"method":"GET","path":"members/6af8a4e96e09e6d933fb84f7","status":200,"duration":111,"auth":true}}
+{"timestamp":"2026-11-29T14:42:51.818Z","level":"info","message":"test:result","meta":{"file":"tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js","name":"[JP]-[FEAT-MEMBERS]-[HLTC-001] Verificar la consulta del perfil del miembro @priority:high @type:smoke > devuelve el perfil con los campos solicitados","state":"passed","duration":258.24883300000005}}
+{"timestamp":"2026-11-29T14:42:51.819Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js"}}
+{"timestamp":"2026-11-29T14:42:52.034Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:52.576Z","level":"info","message":"request","meta":{"method":"POST","path":"boards","status":200,"duration":541,"auth":true}}
+{"timestamp":"2026-11-29T14:42:52.579Z","level":"info","message":"test:precondition","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-003","boardId":"6b0c39ecd726ee4c4f332c89"}}
+{"timestamp":"2026-11-29T14:42:52.713Z","level":"info","message":"request","meta":{"method":"GET","path":"boards/6b0c39ecd726ee4c4f332c89","status":200,"duration":131,"auth":true}}
+{"timestamp":"2026-11-29T14:42:52.783Z","level":"info","message":"request","meta":{"method":"POST","path":"customFields","status":400,"duration":70,"auth":true}}
+{"timestamp":"2026-11-29T14:42:52.786Z","level":"info","message":"test:result","meta":{"file":"tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js","name":"[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al enviar un POST con parámetros obligatorios faltantes @priority:medium @type:functional > debería retornar un código de error (400 o 422) al omitir parámetros obligatorios en el POST","state":"passed","duration":205.36269100000004}}
+{"timestamp":"2026-11-29T14:42:53.441Z","level":"info","message":"request","meta":{"method":"DELETE","path":"boards/6b0c39ecd726ee4c4f332c89","status":200,"duration":655,"auth":true}}
+{"timestamp":"2026-11-29T14:42:53.442Z","level":"info","message":"test:cleanup","meta":{"test":"AO-FEAT-CUSTOMFIELDS-HLTC-003","boardId":"6b0c39ecd726ee4c4f332c89"}}
+{"timestamp":"2026-11-29T14:42:53.443Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js"}}
+{"timestamp":"2026-11-29T14:42:53.650Z","level":"info","message":"file:start","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/unit/request-manager.test.js"}}
+{"timestamp":"2026-11-29T14:42:53.655Z","level":"info","message":"file:end","meta":{"file":"/builds/equipo38734546/equipo3-sqa3/src/Team 3/tests/unit/request-manager.test.js"}}
+{"timestamp":"2026-11-29T14:42:53.656Z","level":"info","message":"test:result","meta":{"file":"tests/unit/request-manager.test.js","name":"[MT]-[INFRA]-[SINGLETON] Verificar comportamiento Singleton de RequestManager @priority:high @type:unit > debe devolver exactamente la misma instancia en múltiples llamadas a getInstance()","state":"passed","duration":1.6218379999999968}}
+{"timestamp":"2026-11-29T14:42:53.656Z","level":"info","message":"test:result","meta":{"file":"tests/unit/request-manager.test.js","name":"[MT]-[INFRA]-[SINGLETON] Verificar comportamiento Singleton de RequestManager @priority:high @type:unit > debe lanzar un error si se intenta instanciar directamente con new RequestManager()","state":"passed","duration":1.0764819999999986}}
+{"timestamp":"2026-11-29T14:42:53.666Z","level":"info","message":"suite:end","meta":{"files":39,"total":43,"passed":43,"failed":0,"skipped":0,"unhandledErrors":0,"reason":"passed","duration":95465}}

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="QA3 Team 3 - Trello - CT" tests="71" time="21.879">
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 0.1 Precondition - Create isolated board" id="d972f774-e813-4d51-9ed1-d0ea104939f0" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.532">
+    <testcase name="Precondition - isolated board created (200)" time="0.532" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.532" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 0.2 Precondition - Create test list" id="50205af1-6d89-4dbd-a3c3-8fbd5da78490" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.282">
+    <testcase name="Precondition - test list created (200)" time="0.282" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost02PreconditionCreateTestList"/>
+    <testcase name="Precondition - list has id and name" time="0.282" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost02PreconditionCreateTestList"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 0.3 Precondition - Create test card" id="9a942bae-6f33-42fe-ad1d-ff4258ac6bfa" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.315">
+    <testcase name="Precondition - test card created (200)" time="0.315" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost03PreconditionCreateTestCard"/>
+    <testcase name="Precondition - card has id, name and target list" time="0.315" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost03PreconditionCreateTestCard"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 2.1 Action - POST create checklist" id="960ab77f-a938-400d-b423-59d8465b5cf8" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.274">
+    <testcase name="1. Status code is 200 OK" time="0.274" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost21ActionPostCreateChecklist"/>
+    <testcase name="2. Response Body returns expected checklist name" time="0.274" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost21ActionPostCreateChecklist"/>
+    <testcase name="3. Schema is valid" time="0.274" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost21ActionPostCreateChecklist"/>
+    <testcase name="4. Data Integrity - card ID matches target card" time="0.274" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost21ActionPostCreateChecklist"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 3.1 Read-back - GET created checklist" id="8701ae0f-8f5b-4b71-b6db-2b863f0c426b" timestamp="2026-11-29T14:49:13.363Z" tests="3" failures="0" errors="0" time="0.114">
+    <testcase name="Read-back - status code is 200 OK" time="0.114" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost31ReadBackGetCreatedChecklist"/>
+    <testcase name="Read-back - checklist name persisted correctly" time="0.114" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost31ReadBackGetCreatedChecklist"/>
+    <testcase name="Read-back - data integrity verified" time="0.114" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost31ReadBackGetCreatedChecklist"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 4.1 Clean up - DELETE checklist" id="760277e1-abc8-4a80-8147-06d95c4aa034" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.273">
+    <testcase name="Clean Up - status code is 200 OK" time="0.273" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost41CleanUpDeleteChecklist"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 4.2 Clean up - Verify checklist deleted (404)" id="c8608632-22a0-40c3-ae69-065d106729e4" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.078">
+    <testcase name="Clean Up - status code is 404 Not Found" time="0.078" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost42CleanUpVerifyChecklistDeleted404"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Create checklist inside a card (POST) / 9.1 Clean up - Delete isolated board" id="bd99a0f4-6125-4229-818b-dd47a015fe37" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.620">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.620" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc001CreateChecklistInsideACardPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 0.1 Precondition - Create isolated board" id="d33eef5c-55bd-4f32-82bb-b37247bb6d8b" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.419">
+    <testcase name="Precondition - isolated board created (200)" time="0.419" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.419" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 0.2 Precondition - Create test list" id="dafdd067-7887-447a-a904-ea59fc21622a" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.220">
+    <testcase name="Precondition - test list created (200)" time="0.220" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost02PreconditionCreateTestList"/>
+    <testcase name="Precondition - list has id and name" time="0.220" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost02PreconditionCreateTestList"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 0.3 Precondition - Create test card" id="b00a3b8c-067c-4ffd-82cc-fd18c5c28721" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.667">
+    <testcase name="Precondition - test card created (200)" time="0.667" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost03PreconditionCreateTestCard"/>
+    <testcase name="Precondition - card has id, name and target list" time="0.667" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost03PreconditionCreateTestCard"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 1.2 Precondition - Create base checklist" id="35b46397-e9ca-4f51-bffc-58fa1b608fe5" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.249">
+    <testcase name="Precondition - checklist created" time="0.249" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost12PreconditionCreateBaseChecklist"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 2.1 Action - POST add check item" id="9fb59a42-fae2-40fb-921f-7cfcac493635" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.225">
+    <testcase name="1. Status code is 200 OK" time="0.225" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost21ActionPostAddCheckItem"/>
+    <testcase name="2. Response Body contains expected item name" time="0.225" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost21ActionPostAddCheckItem"/>
+    <testcase name="3. Schema is valid" time="0.225" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost21ActionPostAddCheckItem"/>
+    <testcase name="4. Data Integrity - item linked to created checklist" time="0.225" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost21ActionPostAddCheckItem"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 3.1 Read-back - GET updated checklist with item" id="398a0b2e-e2bf-4321-92b9-377f1182c39c" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.123">
+    <testcase name="Read-back - status code is 200 OK" time="0.123" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost31ReadBackGetUpdatedChecklistWithItem"/>
+    <testcase name="Read-back - schema is valid" time="0.123" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost31ReadBackGetUpdatedChecklistWithItem"/>
+    <testcase name="Read-back - check item is listed" time="0.123" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost31ReadBackGetUpdatedChecklistWithItem"/>
+    <testcase name="Read-back - data integrity verified" time="0.123" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost31ReadBackGetUpdatedChecklistWithItem"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 4.1 Clean up - DELETE created checklist" id="e48a624e-0ba2-4a46-b253-f525d704c162" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.251">
+    <testcase name="Clean Up - checklist deleted" time="0.251" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost41CleanUpDeleteCreatedChecklist"/>
+  </testsuite>
+  <testsuite name="Checklists - Mayoli Catari / [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Add check item in checklist (POST) / 9.1 Clean up - Delete isolated board" id="41a33c07-ec8e-4ce0-a4ae-e7ca6163f154" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.583">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.583" classname="ChecklistsMayoliCatariMcFeatChecklistsHltc002AddCheckItemInChecklistPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 0.1 Precondition - Create isolated board" id="5a655662-c264-4e11-bab4-91a72ee58116" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.420">
+    <testcase name="Precondition - isolated board created (200)" time="0.420" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.420" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 0.2 Precondition - Verify Custom Fields Power-Up" id="ec43a9ed-4c52-448c-9329-72f961695167" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.113">
+    <testcase name="Precondition - board plugins readable (200)" time="0.113" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost02PreconditionVerifyCustomFieldsPowerUp"/>
+    <testcase name="Precondition - Custom Fields Power-Up is enabled" time="0.113" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost02PreconditionVerifyCustomFieldsPowerUp"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 2.1 Action - POST create text custom field" id="71d938fd-b194-4415-b077-8b46df26efe0" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.236">
+    <testcase name="1. Status code is 200" time="0.236" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost21ActionPostCreateTextCustomField"/>
+    <testcase name="2. Response body contains field id and name" time="0.236" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost21ActionPostCreateTextCustomField"/>
+    <testcase name="3. Schema is valid" time="0.236" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost21ActionPostCreateTextCustomField"/>
+    <testcase name="4. Data Integrity - valid ID generated" time="0.236" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost21ActionPostCreateTextCustomField"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 3.1 Read-back - GET created custom field" id="c6706960-81bd-4b98-8058-0e8529d19953" timestamp="2026-11-29T14:49:13.363Z" tests="3" failures="0" errors="0" time="0.101">
+    <testcase name="Read-back - status code is 200 OK" time="0.101" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost31ReadBackGetCreatedCustomField"/>
+    <testcase name="Read-back - schema is valid" time="0.101" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost31ReadBackGetCreatedCustomField"/>
+    <testcase name="Read-back - data integrity verified" time="0.101" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost31ReadBackGetCreatedCustomField"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 3.2 Action - PUT update custom field name" id="2f22a298-d50a-4eb8-bcf9-2feea1178c27" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.337">
+    <testcase name="Status code is 200 OK" time="0.337" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost32ActionPutUpdateCustomFieldName"/>
+    <testcase name="Name was updated correctly" time="0.337" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost32ActionPutUpdateCustomFieldName"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 4.1 Clean up - DELETE custom field" id="db9f8a30-3515-4f23-8f7b-abafc82ad64b" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.179">
+    <testcase name="Clean Up - status code is 200 OK" time="0.179" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost41CleanUpDeleteCustomField"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Create text custom field (POST) / 9.1 Clean up - Delete isolated board" id="8b46923b-9352-484f-831a-558dc103d393" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.632">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.632" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc001CreateTextCustomFieldPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST) / 0.1 Precondition - Create isolated board" id="87a57080-68ad-4eb7-a224-6bea2e6c48a6" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.593">
+    <testcase name="Precondition - isolated board created (200)" time="0.593" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.593" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST) / 0.2 Precondition - Verify Custom Fields Power-Up" id="92a227c2-fb8b-4fc3-99e4-98e3291f8f2a" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.102">
+    <testcase name="Precondition - board plugins readable (200)" time="0.102" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost02PreconditionVerifyCustomFieldsPowerUp"/>
+    <testcase name="Precondition - Custom Fields Power-Up is enabled" time="0.102" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost02PreconditionVerifyCustomFieldsPowerUp"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST) / 2.1 Action - POST create list custom field" id="06646be2-8acd-4a06-8d70-2b06a13be076" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.210">
+    <testcase name="1. Status code is 200" time="0.210" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost21ActionPostCreateListCustomField"/>
+    <testcase name="2. Response contains list type and options" time="0.210" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost21ActionPostCreateListCustomField"/>
+    <testcase name="3. Schema is valid" time="0.210" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost21ActionPostCreateListCustomField"/>
+    <testcase name="4. Data Integrity - valid custom field ID" time="0.210" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost21ActionPostCreateListCustomField"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST) / 3.1 Read-back - GET custom field with options" id="36edc3eb-bdfc-47b1-8638-cbec72a241d4" timestamp="2026-11-29T14:49:13.363Z" tests="3" failures="0" errors="0" time="0.114">
+    <testcase name="Read-back - status code is 200 OK" time="0.114" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost31ReadBackGetCustomFieldWithOptions"/>
+    <testcase name="Read-back - options field preserved" time="0.114" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost31ReadBackGetCustomFieldWithOptions"/>
+    <testcase name="Read-back - data integrity verified" time="0.114" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost31ReadBackGetCustomFieldWithOptions"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST) / 4.1 Clean up - DELETE custom field with options" id="4ce4d4c6-20ee-49a3-b70f-0eac4672528e" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.280">
+    <testcase name="Clean Up - status code is 200 OK" time="0.280" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost41CleanUpDeleteCustomFieldWithOptions"/>
+  </testsuite>
+  <testsuite name="Custom Fields - Andreina Olivares / [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Create custom field with list options (POST) / 9.1 Clean up - Delete isolated board" id="ddf87cf6-57ac-4bae-ae50-eec511136331" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.717">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.717" classname="CustomFieldsAndreinaOlivaresAoFeatCustomfieldsHltc002CreateCustomFieldWithListOptionsPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST) / 0.1 Precondition - Create isolated board" id="517a45cf-ce4b-416f-ae94-989d9103a228" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.371">
+    <testcase name="Precondition - isolated board created (200)" time="0.371" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.371" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST) / 0.2 Precondition - Create test list" id="b8073bc6-c12c-4058-a754-c9450777dddb" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.320">
+    <testcase name="Precondition - test list created (200)" time="0.320" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost02PreconditionCreateTestList"/>
+    <testcase name="Precondition - list has id and name" time="0.320" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost02PreconditionCreateTestList"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST) / 2.1 Action - POST create card" id="ddac94cb-76f3-48f0-b8ac-9681341db389" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.322">
+    <testcase name="1. Status code is 200 OK" time="0.322" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost21ActionPostCreateCard"/>
+    <testcase name="2. Body contains created card name" time="0.322" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost21ActionPostCreateCard"/>
+    <testcase name="3. Schema is valid" time="0.322" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost21ActionPostCreateCard"/>
+    <testcase name="4. Data Integrity - valid ID generated" time="0.322" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost21ActionPostCreateCard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST) / 3.1 Read-back - GET created card" id="1136e5ed-e39b-410e-9f70-f32ca8f25cb8" timestamp="2026-11-29T14:49:13.363Z" tests="3" failures="0" errors="0" time="0.103">
+    <testcase name="Read-back - status code is 200 OK" time="0.103" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost31ReadBackGetCreatedCard"/>
+    <testcase name="Read-back - schema is valid" time="0.103" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost31ReadBackGetCreatedCard"/>
+    <testcase name="Read-back - card matches created ID" time="0.103" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost31ReadBackGetCreatedCard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST) / 4.1 Clean up - DELETE created card" id="c55e59ec-1968-4129-b2cc-62a19a001fce" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.258">
+    <testcase name="Clean Up - status code is 200 OK" time="0.258" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost41CleanUpDeleteCreatedCard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-001] Create a card (POST) / 9.1 Clean up - Delete isolated board" id="5b82033c-3089-4368-b82d-48d599312ed6" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.603">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.603" classname="CardMaximoTestaMtFeatCardsHltc001CreateACardPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 0.1 Precondition - Create isolated board" id="1f568ed9-bd28-4d0e-9009-01341253b676" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.432">
+    <testcase name="Precondition - isolated board created (200)" time="0.432" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.432" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 0.2 Precondition - Create test list" id="5ef7baaf-77b3-4fed-8711-9b7d90d606ba" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.236">
+    <testcase name="Precondition - test list created (200)" time="0.236" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut02PreconditionCreateTestList"/>
+    <testcase name="Precondition - list has id and name" time="0.236" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut02PreconditionCreateTestList"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 1.2 Precondition - Create card for update test" id="8b6d54f3-f569-4e71-ab78-7e713bbcace6" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.590">
+    <testcase name="Precondition - base card created" time="0.590" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut12PreconditionCreateCardForUpdateTest"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 2.1 Action - PUT update card name and description" id="d3c3273d-bda6-499b-9d2c-7ab3a6b8e2ce" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.334">
+    <testcase name="1. Status code is 200 OK" time="0.334" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut21ActionPutUpdateCardNameAndDescription"/>
+    <testcase name="2. Body contains updated values" time="0.334" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut21ActionPutUpdateCardNameAndDescription"/>
+    <testcase name="3. Schema is valid" time="0.334" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut21ActionPutUpdateCardNameAndDescription"/>
+    <testcase name="4. Data Integrity - values changed from original" time="0.334" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut21ActionPutUpdateCardNameAndDescription"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 3.1 Read-back - GET updated card" id="452dabea-3949-4e5e-b2c6-7df73635d679" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.109">
+    <testcase name="Read-back - status code is 200 OK" time="0.109" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut31ReadBackGetUpdatedCard"/>
+    <testcase name="Read-back - updated name persisted" time="0.109" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut31ReadBackGetUpdatedCard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 4.1 Clean up - DELETE card" id="fea4a706-9daa-4aa6-bb94-4c459570daff" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.261">
+    <testcase name="Clean Up - status code is 200 OK" time="0.261" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut41CleanUpDeleteCard"/>
+  </testsuite>
+  <testsuite name="Card - MaximoTesta / [MT]-[FEAT-CARDS]-[HLTC-002] Update a card (PUT) / 9.1 Clean up - Delete isolated board" id="b5824c36-a07b-49e5-b35b-948035132ccc" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.549">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.549" classname="CardMaximoTestaMtFeatCardsHltc002UpdateACardPut91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-001] Create list on board (POST) / 0.1 Precondition - Create isolated board" id="9d72ea6c-d32c-4667-9bb9-35b1b0729c5f" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.529">
+    <testcase name="Precondition - isolated board created (200)" time="0.529" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.529" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-001] Create list on board (POST) / 2.1 Action - POST create list" id="a61072e7-9f08-45c9-8d47-26d08e269d80" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.213">
+    <testcase name="1. Status code is 200 OK" time="0.213" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost21ActionPostCreateList"/>
+    <testcase name="2. Response Body contains id and name" time="0.213" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost21ActionPostCreateList"/>
+    <testcase name="3. Schema is valid" time="0.213" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost21ActionPostCreateList"/>
+    <testcase name="4. Data Integrity - list is active (closed=false)" time="0.213" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost21ActionPostCreateList"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-001] Create list on board (POST) / 3.1 Read-back - GET created list" id="a967f4fa-363b-40f0-bb87-4ce62a6558c1" timestamp="2026-11-29T14:49:13.363Z" tests="3" failures="0" errors="0" time="0.098">
+    <testcase name="Read-back - status code is 200 OK" time="0.098" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost31ReadBackGetCreatedList"/>
+    <testcase name="Read-back - schema is valid" time="0.098" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost31ReadBackGetCreatedList"/>
+    <testcase name="Read-back - list ID matches created list" time="0.098" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost31ReadBackGetCreatedList"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-001] Create list on board (POST) / 4.1 Clean up - PUT archive list (closed=true)" id="ec8d19ee-c87a-45c0-a06d-f56669918a45" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.266">
+    <testcase name="Clean Up - status code is 200 OK" time="0.266" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost41CleanUpPutArchiveListClosedTrue"/>
+    <testcase name="Clean Up - list archived" time="0.266" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost41CleanUpPutArchiveListClosedTrue"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-001] Create list on board (POST) / 9.1 Clean up - Delete isolated board" id="53edc384-94f8-432f-9cf1-2bd5f286bd37" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.685">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.685" classname="ListsAlejandraValenzuelaAvFeatListsHltc001CreateListOnBoardPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT) / 0.1 Precondition - Create isolated board" id="509662c3-d003-4494-8d63-e2e20a139d88" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.681">
+    <testcase name="Precondition - isolated board created (200)" time="0.681" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.681" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT) / 1.1 Precondition - Create list for rename test" id="b844db99-64a7-40f2-91a7-59291f561b0e" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.324">
+    <testcase name="Precondition - base list created" time="0.324" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut11PreconditionCreateListForRenameTest"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT) / 2.1 Action - PUT rename list" id="19c06f9d-6b42-46ff-812b-c23b486d6c3c" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.184">
+    <testcase name="1. Status code is 200 OK" time="0.184" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut21ActionPutRenameList"/>
+    <testcase name="2. Response Body contains new list name" time="0.184" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut21ActionPutRenameList"/>
+    <testcase name="3. Schema is valid" time="0.184" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut21ActionPutRenameList"/>
+    <testcase name="4. Data Integrity - ID remains consistent" time="0.184" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut21ActionPutRenameList"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT) / 3.1 Read-back - GET renamed list on board" id="88564ef8-7d3f-486f-816e-39e51f237e87" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.103">
+    <testcase name="Read-back - status code is 200 OK" time="0.103" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut31ReadBackGetRenamedListOnBoard"/>
+    <testcase name="Read-back - renamed list found on board" time="0.103" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut31ReadBackGetRenamedListOnBoard"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT) / 4.1 Clean up - PUT archive list (closed=true)" id="be131f7a-84aa-456f-ad04-3d4444ac5eab" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.240">
+    <testcase name="Clean Up - status code is 200 OK" time="0.240" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut41CleanUpPutArchiveListClosedTrue"/>
+    <testcase name="Clean Up - list archived" time="0.240" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut41CleanUpPutArchiveListClosedTrue"/>
+  </testsuite>
+  <testsuite name="Lists - Alejandra Valenzuela / [AV]-[FEAT-LISTS]-[HLTC-002] Rename list (PUT) / 9.1 Clean up - Delete isolated board" id="74151c63-ee37-4562-80e0-251f2272b695" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.704">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.704" classname="ListsAlejandraValenzuelaAvFeatListsHltc002RenameListPut91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [00] Setup - Credentials &amp; token scope / 0.1 Validate key, token and read access" id="0df9eb4d-3999-4143-99a7-61fdb9d6468b" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.076">
+    <testcase name="Environment: key is set (not a placeholder)" time="0.076" classname="MembersJuanPeraza00SetupCredentialsAmpTokenScope01ValidateKeyTokenAndReadAccess"/>
+    <testcase name="Environment: token is set (not a placeholder)" time="0.076" classname="MembersJuanPeraza00SetupCredentialsAmpTokenScope01ValidateKeyTokenAndReadAccess"/>
+    <testcase name="Trello accepts key + token (200)" time="0.076" classname="MembersJuanPeraza00SetupCredentialsAmpTokenScope01ValidateKeyTokenAndReadAccess"/>
+    <testcase name="Environment: protocol / host / basePath are set" time="0.076" classname="MembersJuanPeraza00SetupCredentialsAmpTokenScope01ValidateKeyTokenAndReadAccess"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST) / 0.1 Precondition - Create isolated board" id="c1670703-024c-4711-90cf-9bdae06ee5d0" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.471">
+    <testcase name="Precondition - isolated board created (200)" time="0.471" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost01PreconditionCreateIsolatedBoard"/>
+    <testcase name="Precondition - board has id and expected name" time="0.471" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost01PreconditionCreateIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST) / 1.2 Precondition - Board must not be starred yet" id="4788e538-e7eb-401d-8655-dba9a171b030" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.086">
+    <testcase name="Precondition - boardStars list is readable" time="0.086" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost12PreconditionBoardMustNotBeStarredYet"/>
+    <testcase name="Precondition - board is not starred yet" time="0.086" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost12PreconditionBoardMustNotBeStarredYet"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST) / 2.1 Action - POST create board star" id="8be7f35c-4318-41a3-b8dd-65c1e4e19c72" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.151">
+    <testcase name="1. Status code is 200" time="0.151" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost21ActionPostCreateBoardStar"/>
+    <testcase name="2. Body is linked to requested board" time="0.151" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost21ActionPostCreateBoardStar"/>
+    <testcase name="3. Schema is valid" time="0.151" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost21ActionPostCreateBoardStar"/>
+    <testcase name="4. Star id is valid and saved" time="0.151" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost21ActionPostCreateBoardStar"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST) / 3.1 Read-back - GET the created star" id="ed180a5a-02b2-4e66-957a-6470deac4b1a" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.106">
+    <testcase name="Read-back - status is 200" time="0.106" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost31ReadBackGetTheCreatedStar"/>
+    <testcase name="Read-back - star persisted with same id and board" time="0.106" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost31ReadBackGetTheCreatedStar"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST) / 4.1 Clean up - DELETE the created star" id="4fb127ec-5ddf-40cd-9435-4c948fa875e6" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.199">
+    <testcase name="Clean Up - board star deleted (200)" time="0.199" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost41CleanUpDeleteTheCreatedStar"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-002] Create board star (POST) / 9.1 Clean up - Delete isolated board" id="5de63599-e59e-44d4-9f27-317bf2552b7b" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.869">
+    <testcase name="Clean Up - isolated board deleted (200)" time="0.869" classname="MembersJuanPerazaJpFeatMembersHltc002CreateBoardStarPost91CleanUpDeleteIsolatedBoard"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-003] Update member without token (PUT, negative) / 1.1 Precondition - Control: key + token are valid" id="7279ae92-0cf9-4f96-aef1-b4f5fa22d659" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.101">
+    <testcase name="Precondition - key + token are valid (200)" time="0.101" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative11PreconditionControlKeyTokenAreValid"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-003] Update member without token (PUT, negative) / 2.1 Action - PUT update member WITHOUT token" id="5560e5b2-5ace-4cae-8c89-d9ef2d85c1de" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.052">
+    <testcase name="1. Status code is 400" time="0.052" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative21ActionPutUpdateMemberWithoutToken"/>
+    <testcase name="2. Body says unauthorized or invalid token" time="0.052" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative21ActionPutUpdateMemberWithoutToken"/>
+    <testcase name="3. Error is a non-empty text" time="0.052" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative21ActionPutUpdateMemberWithoutToken"/>
+    <testcase name="4. Data integrity - no member data leaked" time="0.052" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative21ActionPutUpdateMemberWithoutToken"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-003] Update member without token (PUT, negative) / 3.1 Read-back - bio was NOT modified" id="f636813d-d5c1-4b61-ad16-d8186624909f" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.091">
+    <testcase name="Read-back - status is 200" time="0.091" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative31ReadBackBioWasNotModified"/>
+    <testcase name="Read-back - bio unchanged after rejected PUT" time="0.091" classname="MembersJuanPerazaJpFeatMembersHltc003UpdateMemberWithoutTokenPutNegative31ReadBackBioWasNotModified"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-004] Upload custom board background (POST) / 1.1 Precondition - Member backgrounds are readable" id="29e1ff9e-d50c-43fb-9584-25ba9edd4df7" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.117">
+    <testcase name="Precondition - status is 200" time="0.117" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost11PreconditionMemberBackgroundsAreReadable"/>
+    <testcase name="Precondition - response is an array" time="0.117" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost11PreconditionMemberBackgroundsAreReadable"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-004] Upload custom board background (POST) / 2.1 Action - POST upload background file" id="65c08af1-31dd-4666-a74e-c49e59fa8991" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="1.132">
+    <testcase name="1. Status code is 200" time="1.132" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost21ActionPostUploadBackgroundFile"/>
+    <testcase name="2. Body contains background id" time="1.132" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost21ActionPostUploadBackgroundFile"/>
+    <testcase name="3. Schema is valid" time="1.132" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost21ActionPostUploadBackgroundFile"/>
+    <testcase name="4. Background id valid and saved" time="1.132" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost21ActionPostUploadBackgroundFile"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-004] Upload custom board background (POST) / 3.1 Read-back - Background is listed" id="a2af93b5-efc0-4f9b-a34d-1453358999ce" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.081">
+    <testcase name="Read-back - status is 200" time="0.081" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost31ReadBackBackgroundIsListed"/>
+    <testcase name="Read-back - uploaded background listed" time="0.081" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost31ReadBackBackgroundIsListed"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-004] Upload custom board background (POST) / 4.1 Clean up - DELETE the uploaded background" id="203328ef-e11b-4298-bb2a-8336c50d2822" timestamp="2026-11-29T14:49:13.363Z" tests="1" failures="0" errors="0" time="0.203">
+    <testcase name="Clean Up - background deleted (200)" time="0.203" classname="MembersJuanPerazaJpFeatMembersHltc004UploadCustomBoardBackgroundPost41CleanUpDeleteTheUploadedBackground"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[HLTC-005] Get member open boards (GET) / 1.1 Action - GET open boards with field filter" id="54cb49e8-a482-4a51-8681-c466aaeb039f" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.139">
+    <testcase name="1. Status code is 200" time="0.139" classname="MembersJuanPerazaJpFeatMembersHltc005GetMemberOpenBoardsGet11ActionGetOpenBoardsWithFieldFilter"/>
+    <testcase name="2. Body is non-empty array" time="0.139" classname="MembersJuanPerazaJpFeatMembersHltc005GetMemberOpenBoardsGet11ActionGetOpenBoardsWithFieldFilter"/>
+    <testcase name="3. Schema is valid" time="0.139" classname="MembersJuanPerazaJpFeatMembersHltc005GetMemberOpenBoardsGet11ActionGetOpenBoardsWithFieldFilter"/>
+    <testcase name="4. All boards are open" time="0.139" classname="MembersJuanPerazaJpFeatMembersHltc005GetMemberOpenBoardsGet11ActionGetOpenBoardsWithFieldFilter"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[AC-001] GET member - acceptance criteria / 1.1 GET valid member -> 200 (id, username, avatarUrl)" id="213e76f2-75b8-4305-ab30-2569b70516d5" timestamp="2026-11-29T14:49:13.363Z" tests="4" failures="0" errors="0" time="0.095">
+    <testcase name="1. Status code is 200 OK" time="0.095" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria11GetValidMember200IdUsernameAvatarUrl"/>
+    <testcase name="2. Body contains id, username and avatarUrl" time="0.095" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria11GetValidMember200IdUsernameAvatarUrl"/>
+    <testcase name="3. Schema - Member details are valid" time="0.095" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria11GetValidMember200IdUsernameAvatarUrl"/>
+    <testcase name="4. Data integrity - id matches member from setup" time="0.095" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria11GetValidMember200IdUsernameAvatarUrl"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[AC-001] GET member - acceptance criteria / 2.1 GET non-existent member -> 404" id="9ac6053c-56e4-4f38-9575-8afde07b3617" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.082">
+    <testcase name="Status code is 404 Not Found" time="0.082" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria21GetNonExistentMember404"/>
+    <testcase name="Body does not return member data" time="0.082" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria21GetNonExistentMember404"/>
+  </testsuite>
+  <testsuite name="Members - Juan Peraza / [JP]-[FEAT-MEMBERS]-[AC-001] GET member - acceptance criteria / 3.1 GET member without token -> 400" id="b2ea965f-8bf5-43c7-8a8c-f4f1e7ca0554" timestamp="2026-11-29T14:49:13.363Z" tests="2" failures="0" errors="0" time="0.054">
+    <testcase name="Status code is 400 Bad Request" time="0.054" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria31GetMemberWithoutToken400"/>
+    <testcase name="Body states unauthorized / invalid token" time="0.054" classname="MembersJuanPerazaJpFeatMembersAc001GetMemberAcceptanceCriteria31GetMemberWithoutToken400"/>
+  </testsuite>
+</testsuites>

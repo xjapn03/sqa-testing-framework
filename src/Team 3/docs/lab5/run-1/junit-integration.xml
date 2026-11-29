@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="43" failures="0" errors="0" time="84.84224598">
+    <testsuite name="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-001].test.js" timestamp="2026-11-29T14:42:53.689Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.85514457">
+        <testcase classname="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-001].test.js" name="[MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance &gt; crea la tarjeta y queda disponible al consultarla" time="0.524836323">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-002].test.js" timestamp="2026-11-29T14:42:53.690Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.940318676">
+        <testcase classname="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-002].test.js" name="[MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance &gt; actualiza los datos y el cambio persiste" time="1.005931166">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-003].test.js" timestamp="2026-11-29T14:42:53.690Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.415709287">
+        <testcase classname="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-003].test.js" name="[MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional &gt; vincula la label a la tarjeta y el vínculo persiste" time="0.415120367">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-004].test.js" timestamp="2026-11-29T14:42:53.691Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.078347847">
+        <testcase classname="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-004].test.js" name="[MT]-[FEAT-CARDS]-[HLTC-004] Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:negative,validation &gt; rechaza la petición sin idList y no crea ninguna tarjeta" time="0.180278051">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-005].test.js" timestamp="2026-11-29T14:42:53.691Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="4.876014752">
+        <testcase classname="tests/cards/[MT]-[FEAT-CARDS]-[HLTC-005].test.js" name="[MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance &gt; elimina la tarjeta y ya no se puede recuperar" time="0.519301759">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js" timestamp="2026-11-29T14:42:53.692Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.211063282">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checklist dentro de una tarjeta @priority:high @type:acceptance &gt; crea una checklist y confirma que pertenece a la tarjeta" time="0.415621885">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js" timestamp="2026-11-29T14:42:53.692Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.405483779">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance &gt; agrega un check item y verifica que aparece en la checklist" time="0.443651053">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js" timestamp="2026-11-29T14:42:53.692Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="6.254197485">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marcado como completado @priority:high @type:acceptance &gt; marca un check item como completado y comprueba el cambio" time="0.403865539">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js" timestamp="2026-11-29T14:42:53.693Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.4031075">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una checklist @priority:high @type:acceptance &gt; cambia el nombre de una checklist y verifica el valor guardado" time="0.352922839">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js" timestamp="2026-11-29T14:42:53.693Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.774958594">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checklist @priority:high @type:acceptance &gt; elimina la checklist y verifica que ya no se puede consultar" time="0.550222805">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js" timestamp="2026-11-29T14:42:53.693Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.435545541">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-006] Verificar que una tarjeta pueda contener varias checklists @priority:medium @type:functional &gt; crea una segunda checklist sin perder la primera" time="0.398024793">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js" timestamp="2026-11-29T14:42:53.694Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.598442999">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-007] Verificar que una checklist mantenga varios elementos @priority:medium @type:functional &gt; agrega un segundo elemento sin modificar el primero" time="0.408520497">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js" timestamp="2026-11-29T14:42:53.694Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="3.307881192">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-008] Verificar que un elemento completado vuelva al estado incompleto @priority:medium @type:functional &gt; marca un elemento completado como incompleto" time="0.353704595">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js" timestamp="2026-11-29T14:42:53.694Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="5.173422629">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-009] Verificar que se pueda renombrar un elemento de una checklist @priority:medium @type:functional &gt; renombra el check item y comprueba el nombre guardado" time="0.366342336">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js" timestamp="2026-11-29T14:42:53.695Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.226219118">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-010] Verificar que una peticion POST sin idCard sea rechazada @priority:medium @type:negative &gt; rechaza crear una checklist sin idCard" time="0.295647151">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js" timestamp="2026-11-29T14:42:53.696Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.144463974">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke &gt; debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field" time="0.920389647">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js" timestamp="2026-11-29T14:42:53.696Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.906243964">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance &gt; debería crear un custom field de tipo lista, validarlo mediante GET y eliminarlo exitosamente" time="0.70949126">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js" timestamp="2026-11-29T14:42:53.696Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.410371766">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al enviar un POST con parámetros obligatorios faltantes @priority:medium @type:functional &gt; debería retornar un código de error (400 o 422) al omitir parámetros obligatorios en el POST" time="0.205362691">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js" timestamp="2026-11-29T14:42:53.696Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.843700662">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional &gt; debería manejar valores límite en la longitud del nombre del custom field, validarlo en read-back y eliminarlo" time="0.773786074">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js" timestamp="2026-11-29T14:42:53.697Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="5.013103624">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional &gt; debería eliminar un custom field mediante DELETE sin afectar al resto de campos del tablero" time="0.764503183">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-001].test.js" timestamp="2026-11-29T14:42:53.697Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.673625192">
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-001].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-001] Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance &gt; crea la lista y queda disponible al consultarla" time="0.336842582">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-002].test.js" timestamp="2026-11-29T14:42:53.697Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.797147065">
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-002].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-002] Verificar que una petición PUT renombre una lista existente @priority:medium @type:regression &gt; renombra la lista y el nuevo nombre se refleja en el tablero" time="0.282448189">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-003].test.js" timestamp="2026-11-29T14:42:53.697Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="2.061914265">
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-003].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-003] Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression &gt; archiva la lista y deja de aparecer entre las listas activas" time="0.474456403">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-004].test.js" timestamp="2026-11-29T14:42:53.698Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="3.447754279">
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-004].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-004] Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression &gt; mueve la lista al tablero destino y ya no está en el origen" time="0.9270043">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js" timestamp="2026-11-29T14:42:53.698Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="3" failures="0" errors="0" skipped="0" time="1.539625582">
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative &gt; rechaza crear una lista sin name" time="0.206978763">
+        </testcase>
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative &gt; rechaza crear una lista sin idBoard" time="0.152362917">
+        </testcase>
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-005] Verificar que una petición POST sin datos obligatorios sea rechazada con 400 @priority:high @type:negative &gt; rechaza crear una lista sin name ni idBoard" time="0.178102815">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-006].test.js" timestamp="2026-11-29T14:42:53.698Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.911181941">
+        <testcase classname="tests/lists/[AV]-[FEAT-LISTS]-[HLTC-006].test.js" name="[AV]-[FEAT-LISTS]-[HLTC-006] Verificar que una petición POST con pos=top cree la lista en primer lugar @priority:medium &gt; la lista creada con pos=top aparece primera en el tablero" time="0.368180593">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js" timestamp="2026-11-29T14:42:53.699Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="0.262408109">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-001] Verificar la consulta del perfil del miembro @priority:high @type:smoke &gt; devuelve el perfil con los campos solicitados" time="0.258248833">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js" timestamp="2026-11-29T14:42:53.699Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.720636145">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board star @priority:medium @type:acceptance &gt; crea el star, lo consulta y lo elimina" time="0.498158772">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js" timestamp="2026-11-29T14:42:53.699Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="0.310262271">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-003] Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative &gt; rechaza la actualización sin token y no cambia el perfil" time="0.306059092">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js" timestamp="2026-11-29T14:42:53.699Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.278590155">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de tablero @priority:high @type:acceptance &gt; sube el background y aparece en el listado" time="1.104891854">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js" timestamp="2026-11-29T14:42:53.700Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.311212681">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-005] Verificar los tableros abiertos del miembro @priority:medium @type:functional &gt; devuelve los tableros abiertos del miembro" time="0.167417001">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js" timestamp="2026-11-29T14:42:53.700Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="4.016996856">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-006] Verificar los tableros cerrados del miembro @priority:medium @type:functional &gt; devuelve solo tableros cerrados e incluye el tablero cerrado en la prueba" time="2.893272399">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js" timestamp="2026-11-29T14:42:53.700Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="0.352075193">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-007] Verificar que actualizar el miembro con un token inválido sea rechazado @priority:high @type:negative &gt; rechaza la actualización con token inválido y no cambia el perfil" time="0.34792577">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js" timestamp="2026-11-29T14:42:53.700Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.719985378">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-008] Verificar el borrado de un board star inexistente y de un id malformado @priority:medium @type:negative &gt; borra de forma idempotente un star inexistente y rechaza un id malformado sin afectar el star real" time="0.656484527">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js" timestamp="2026-11-29T14:42:53.701Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.228430089">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-009] Verificar el listado de backgrounds del miembro con filtros custom, default e inválido @priority:medium @type:functional &gt; distingue los backgrounds custom de los default y rechaza un filtro inválido" time="1.224004091">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js" timestamp="2026-11-29T14:42:53.701Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="1.899682672">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-010] Verificar los tableros marcados como favoritos por el miembro @priority:medium @type:functional &gt; incluye el tablero con star en filter=starred y lo excluye después de borrar el star" time="0.642149786">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/logger.test.js" timestamp="2026-11-29T14:42:53.702Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="1" failures="0" errors="0" skipped="0" time="0.008367124">
+        <testcase classname="tests/unit/logger.test.js" name="logger &gt; escribe JSON Lines y redacta valores sensibles" time="0.003288032">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/request-manager.test.js" timestamp="2026-11-29T14:42:53.702Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="2" failures="0" errors="0" skipped="0" time="0.006395974">
+        <testcase classname="tests/unit/request-manager.test.js" name="[MT]-[INFRA]-[SINGLETON] Verificar comportamiento Singleton de RequestManager @priority:high @type:unit &gt; debe devolver exactamente la misma instancia en múltiples llamadas a getInstance()" time="0.001621838">
+        </testcase>
+        <testcase classname="tests/unit/request-manager.test.js" name="[MT]-[INFRA]-[SINGLETON] Verificar comportamiento Singleton de RequestManager @priority:high @type:unit &gt; debe lanzar un error si se intenta instanciar directamente con new RequestManager()" time="0.001076482">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/schemas.test.js" timestamp="2026-11-29T14:42:53.703Z" hostname="runner-nezyxejex-project-88863401-concurrent-0" tests="2" failures="0" errors="0" skipped="0" time="0.022213768">
+        <testcase classname="tests/unit/schemas.test.js" name="schemas &gt; acepta entidades validas" time="0.016248447">
+        </testcase>
+        <testcase classname="tests/unit/schemas.test.js" name="schemas &gt; rechaza entidades invalidas" time="0.001001305">
+        </testcase>
+    </testsuite>
+</testsuites>
