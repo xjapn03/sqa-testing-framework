@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="11.742320081">
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js" timestamp="2026-11-29T19:49:27.725Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="0.334657704">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-001] Verificar la consulta del perfil del miembro @priority:high @type:smoke &gt; devuelve el perfil con los campos solicitados" time="0.326305171">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js" timestamp="2026-11-29T19:49:27.727Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.759143365">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board star @priority:medium @type:acceptance &gt; crea el star, lo consulta y lo elimina" time="0.720763055">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js" timestamp="2026-11-29T19:49:27.729Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="0.4325058">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-003] Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative &gt; rechaza la actualización sin token y no cambia el perfil" time="0.424117298">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js" timestamp="2026-11-29T19:49:27.730Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.062398664">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de tablero @priority:high @type:acceptance &gt; sube el background y aparece en el listado" time="0.825540724">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js" timestamp="2026-11-29T19:49:27.733Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.215586904">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-005] Verificar los tableros abiertos del miembro @priority:medium @type:functional &gt; devuelve los tableros abiertos del miembro" time="0.159595607">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js" timestamp="2026-11-29T19:49:27.734Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.370713676">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-006] Verificar los tableros cerrados del miembro @priority:medium @type:functional &gt; devuelve solo tableros cerrados e incluye el tablero cerrado en la prueba" time="0.452082487">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js" timestamp="2026-11-29T19:49:27.735Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="0.606651642">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-007] Verificar que actualizar el miembro con un token inválido sea rechazado @priority:high @type:negative &gt; rechaza la actualización con token inválido y no cambia el perfil" time="0.598843805">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js" timestamp="2026-11-29T19:49:27.737Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.74059524">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-008] Verificar el borrado de un board star inexistente y de un id malformado @priority:medium @type:negative &gt; borra de forma idempotente un star inexistente y rechaza un id malformado sin afectar el star real" time="0.784153946">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js" timestamp="2026-11-29T19:49:27.738Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.29886067">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-009] Verificar el listado de backgrounds del miembro con filtros custom, default e inválido @priority:medium @type:functional &gt; distingue los backgrounds custom de los default y rechaza un filtro inválido" time="1.293393445">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js" timestamp="2026-11-29T19:49:27.739Z" hostname="192.168.12.19" tests="1" failures="0" errors="0" skipped="0" time="1.921206416">
+        <testcase classname="tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js" name="[JP]-[FEAT-MEMBERS]-[HLTC-010] Verificar los tableros marcados como favoritos por el miembro @priority:medium @type:functional &gt; incluye el tablero con star en filter=starred y lo excluye después de borrar el star" time="0.89107667">
+        </testcase>
+    </testsuite>
+</testsuites>
