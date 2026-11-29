@@ -92,3 +92,35 @@
 ![alt text](image-5.png)
 ![alt text](image-6.png)
 ![alt text](image-7.png)
+
+# Corrida 4 - Feature Lists
+
+## Casos ejecutados
+
+| Caso | Descripción | Resultado | Comentario |
+|--------|--------|--------|--------|
+| HLTC-001 | Crear una lista nueva en un tablero | Pass | - |
+| HLTC-002 | Renombrar una lista existente | Pass | - |
+| HLTC-003 | Archivar una lista existente | Pass | - |
+| HLTC-004 | Mover una lista a otro tablero | Pass | - |
+| HLTC-005 | Validar rechazo al crear listas sin datos obligatorios | Pass | - |
+| HLTC-006 | Crear una lista en la primera posición del tablero | Pass | - |
+| HLTC-007 | Desarchivar una lista existente | Pass | - |
+| HLTC-008 | Reordenar listas utilizando pos=top | Pass | - |
+| HLTC-009 | Validar rechazo al crear una lista sin credenciales | Pass | - |
+| HLTC-010 | - | Failed | No test suite found |
+
+### Hallazgos
+- Se implementó y ejecutó correctamente el caso HLTC-009, validando que una petición sin credenciales sea rechazada con código 401.
+- El caso HLTC-010 continúa sin una suite de pruebas implementada, por lo que Vitest reporta el mensaje "No test suite found in file".
+
+## Métricas
+- Casos implementados ejecutados: 10.
+- Casos aprobados: 9.
+- Casos fallidos: 1.
+- Casos pendientes de implementación: 1.
+
+## Imagen
+![alt text](image-8.png)
+![alt text](image-9.png)
+![alt text](image-10.png)
