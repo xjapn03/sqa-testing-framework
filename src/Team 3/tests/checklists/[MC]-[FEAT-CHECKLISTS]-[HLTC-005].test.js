@@ -13,7 +13,7 @@ const LIST_NAME = "QA Checklists List";
 const CARD_NAME = "QA Checklists Card";
 const CHECKLIST_NAME = "Checklist QA";
 
-describe(`${TEST_ID} Verificar que se elimine una checklist @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que se elimine una checklist @priority:high @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   // Precondicion y limpieza: tablero aislado (hook comun)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
