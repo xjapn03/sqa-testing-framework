@@ -7,7 +7,7 @@ import { logger } from "../../shared/core/logger.js";
 
 const PROJECT_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
-describe("logger", () => {
+describe("logger", { tags: ["unit"] }, () => {
   it("escribe JSON Lines y redacta valores sensibles", () => {
     const marker = `logger-test-${Date.now()}`;
     const previousLevel = config.logLevel;

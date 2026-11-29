@@ -25,5 +25,17 @@ export default defineConfig({
     outputFile: {
       junit: "reports/junit.xml",
     },
+    coverage: {
+      provider: "v8",
+      include: ["shared/api/**/*.js", "shared/core/**/*.js", "shared/support/**/*.js"],
+      exclude: [
+        "**/*.test.js",
+        "shared/support/setup.js",
+        "shared/reporters/**",
+        "shared/fixtures/**",
+      ],
+      reporter: ["text", "html", "cobertura", "json-summary"],
+      reportsDirectory: "coverage",
+    },
   },
 });

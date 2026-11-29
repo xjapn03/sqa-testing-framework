@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { RequestManager } from "../../shared/api/request-manager.js";
 
-describe("[MT]-[INFRA]-[SINGLETON] Verificar comportamiento Singleton de RequestManager @priority:high @type:unit", () => {
+describe("[MT]-[INFRA]-[SINGLETON] Verificar comportamiento Singleton de RequestManager @priority:high @type:unit", { tags: ["unit"] }, () => {
   it("debe devolver exactamente la misma instancia en múltiples llamadas a getInstance()", () => {
     const instance1 = RequestManager.getInstance();
     const instance2 = RequestManager.getInstance();

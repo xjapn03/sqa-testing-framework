@@ -14,7 +14,7 @@ const BOARD_NAME_PREFIX = "QA3-T3-Members-HLTC-002";
 const BOARD_STAR_POS = "top";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar el ciclo de vida de un board star @priority:medium @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar el ciclo de vida de un board star @priority:medium @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   // Precondición y limpieza del tablero: hook común
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let starId;

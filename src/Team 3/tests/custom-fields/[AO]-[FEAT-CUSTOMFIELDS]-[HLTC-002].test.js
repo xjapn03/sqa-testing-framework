@@ -13,7 +13,7 @@ const MODEL_TYPE_BOARD = "board";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance", () => {
+describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance", { tags: ["acceptance", "regression"] }, () => {
   // 0.1 Precondición - Crear tablero
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customField;

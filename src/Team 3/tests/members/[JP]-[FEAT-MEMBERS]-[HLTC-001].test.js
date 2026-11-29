@@ -12,7 +12,7 @@ const MEMBER_FIELDS = "id,username,fullName,bio,url,avatarUrl";
 const MEMBER_ID_PATTERN = /^[0-9a-f]{24}$/i;
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar la consulta del perfil del miembro @priority:high @type:smoke`, () => {
+describe(`${TEST_ID} Verificar la consulta del perfil del miembro @priority:high @type:smoke`, { tags: ["functional", "smoke"] }, () => {
   it("devuelve el perfil con los campos solicitados", async () => {
     const res = await requestManager.get(endpoints.members.byId(config.idMember), {
       fields: MEMBER_FIELDS,

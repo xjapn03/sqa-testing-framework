@@ -1,0 +1,119 @@
+[CT] Vitest 2026-11-29T15:34:11Z
+[CT] Commit fa3d4bdb35bdd1bb617de994c71c51ab22936510
+
+> team-3@1.0.0 test:ci
+> vitest run --reporter=default --reporter=./shared/reporters/file-reporter.js --reporter=./shared/reporters/html-reporter.js --reporter=junit --reporter=json --outputFile.junit=reports/junit-integration.xml --outputFile.json=reports/results.json
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90m/builds/equipo38734546/equipo3-sqa3/src/Team 3[39m
+
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3071[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-007] Verificar que una checklist mantenga varios elementos @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m agrega un segundo elemento sin modificar el primero[33m 583[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3476[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-008] Verificar que un elemento completado vuelva al estado incompleto @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m marca un elemento completado como incompleto[33m 500[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3230[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marcado como completado @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m marca un check item como completado y comprueba el cambio[33m 491[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-009].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1454[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-009] Verificar el listado de backgrounds del miembro con filtros custom, default e inválido @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m distingue los backgrounds custom de los default y rechaza un filtro inválido[33m 1449[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3433[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-009] Verificar que se pueda renombrar un elemento de una checklist @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m renombra el check item y comprueba el nombre guardado[33m 420[2mms[22m[39m
+ [32m✓[39m tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3194[2mms[22m[39m
+   [32m✓[39m [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m debería eliminar un custom field mediante DELETE sin afectar al resto de campos del tablero[33m 1059[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-010].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2166[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-010] Verificar los tableros marcados como favoritos por el miembro @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m incluye el tablero con star en filter=starred y lo excluye después de borrar el star[33m 877[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2541[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m agrega un check item y verifica que aparece en la checklist[33m 454[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-008].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2190[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-008] Verificar el borrado de un board star inexistente y de un id malformado @priority:medium @type:negative [2m(1)[22m
+     [33m[2m✓[22m[39m borra de forma idempotente un star inexistente y rechaza un id malformado sin afectar el star real[33m 847[2mms[22m[39m
+ [32m✓[39m tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2188[2mms[22m[39m
+   [32m✓[39m [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m debería manejar valores límite en la longitud del nombre del custom field, validarlo en read-back y eliminarlo[33m 898[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2355[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una checklist @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m cambia el nombre de una checklist y verifica el valor guardado[33m 309[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2594[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-006] Verificar que una tarjeta pueda contener varias checklists @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m crea una segunda checklist sin perder la primera[33m 571[2mms[22m[39m
+ [32m✓[39m tests/unit/schemas.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2757[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checklist @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m elimina la checklist y verifica que ya no se puede consultar[33m 418[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1947[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checklist dentro de una tarjeta @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m crea una checklist y confirma que pertenece a la tarjeta[33m 417[2mms[22m[39m
+ [32m✓[39m tests/cards/[MT]-[FEAT-CARDS]-[HLTC-005].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2182[2mms[22m[39m
+   [32m✓[39m [MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m elimina la tarjeta y ya no se puede recuperar[33m 410[2mms[22m[39m
+ [32m✓[39m tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2237[2mms[22m[39m
+   [32m✓[39m [MC]-[FEAT-CHECKLISTS]-[HLTC-010] Verificar que una peticion POST sin idCard sea rechazada @priority:medium @type:negative [2m(1)[22m
+     [33m[2m✓[22m[39m rechaza crear una checklist sin idCard[33m 313[2mms[22m[39m
+ [32m✓[39m tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2149[2mms[22m[39m
+   [32m✓[39m [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke [2m(1)[22m
+     [33m[2m✓[22m[39m debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field[33m 987[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-002].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2171[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-002] Verificar el ciclo de vida de un board star @priority:medium @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m crea el star, lo consulta y lo elimina[33m 527[2mms[22m[39m
+ [32m✓[39m tests/lists/[AV]-[FEAT-LISTS]-[HLTC-004].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3530[2mms[22m[39m
+   [32m✓[39m [AV]-[FEAT-LISTS]-[HLTC-004] Verificar que una petición PUT mueva una lista a otro tablero @priority:medium @type:regression [2m(1)[22m
+     [33m[2m✓[22m[39m mueve la lista al tablero destino y ya no está en el origen[33m 740[2mms[22m[39m
+ [32m✓[39m tests/cards/[MT]-[FEAT-CARDS]-[HLTC-003].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2536[2mms[22m[39m
+   [32m✓[39m [MT]-[FEAT-CARDS]-[HLTC-003] Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional [2m(1)[22m
+     [33m[2m✓[22m[39m vincula la label a la tarjeta y el vínculo persiste[33m 405[2mms[22m[39m
+ [32m✓[39m tests/cards/[MT]-[FEAT-CARDS]-[HLTC-002].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 3062[2mms[22m[39m
+   [32m✓[39m [MT]-[FEAT-CARDS]-[HLTC-002] Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m actualiza los datos y el cambio persiste[33m 741[2mms[22m[39m
+ [32m✓[39m tests/cards/[MT]-[FEAT-CARDS]-[HLTC-004].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2059[2mms[22m[39m
+ [32m✓[39m tests/cards/[MT]-[FEAT-CARDS]-[HLTC-001].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2212[2mms[22m[39m
+   [32m✓[39m [MT]-[FEAT-CARDS]-[HLTC-001] Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m crea la tarjeta y queda disponible al consultarla[33m 564[2mms[22m[39m
+ [32m✓[39m tests/lists/[AV]-[FEAT-LISTS]-[HLTC-003].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1665[2mms[22m[39m
+   [32m✓[39m [AV]-[FEAT-LISTS]-[HLTC-003] Verificar que una petición PUT archive una lista (closed=true) @priority:medium @type:regression [2m(1)[22m
+     [33m[2m✓[22m[39m archiva la lista y deja de aparecer entre las listas activas[33m 434[2mms[22m[39m
+ [32m✓[39m tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 2112[2mms[22m[39m
+   [32m✓[39m [AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m debería crear un custom field de tipo lista, validarlo mediante GET y eliminarlo exitosamente[33m 895[2mms[22m[39m
+ [32m✓[39m tests/lists/[AV]-[FEAT-LISTS]-[HLTC-002].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1616[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-007].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 328[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-007] Verificar que actualizar el miembro con un token inválido sea rechazado @priority:high @type:negative [2m(1)[22m
+     [33m[2m✓[22m[39m rechaza la actualización con token inválido y no cambia el perfil[33m 324[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-004].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 917[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-004] Verificar la subida de un background de tablero @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m sube el background y aparece en el listado[33m 733[2mms[22m[39m
+ [32m✓[39m tests/lists/[AV]-[FEAT-LISTS]-[HLTC-005].test.js [2m([22m[2m3 tests[22m[2m)[22m[33m 1784[2mms[22m[39m
+ [32m✓[39m tests/lists/[AV]-[FEAT-LISTS]-[HLTC-006].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1597[2mms[22m[39m
+   [32m✓[39m [AV]-[FEAT-LISTS]-[HLTC-006] Verificar que una petición POST con pos=top cree la lista en primer lugar @priority:medium [2m(1)[22m
+     [33m[2m✓[22m[39m la lista creada con pos=top aparece primera en el tablero[33m 321[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-006].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1512[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-006] Verificar los tableros cerrados del miembro @priority:medium @type:functional [2m(1)[22m
+     [33m[2m✓[22m[39m devuelve solo tableros cerrados e incluye el tablero cerrado en la prueba[33m 475[2mms[22m[39m
+ [32m✓[39m tests/lists/[AV]-[FEAT-LISTS]-[HLTC-001].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1895[2mms[22m[39m
+   [32m✓[39m [AV]-[FEAT-LISTS]-[HLTC-001] Verificar que una petición POST cree una lista nueva en el tablero @priority:high @type:acceptance [2m(1)[22m
+     [33m[2m✓[22m[39m crea la lista y queda disponible al consultarla[33m 328[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-003].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 324[2mms[22m[39m
+   [32m✓[39m [JP]-[FEAT-MEMBERS]-[HLTC-003] Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative [2m(1)[22m
+     [33m[2m✓[22m[39m rechaza la actualización sin token y no cambia el perfil[33m 319[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-005].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1198[2mms[22m[39m
+ [32m✓[39m tests/unit/logger.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/members/[JP]-[FEAT-MEMBERS]-[HLTC-001].test.js [2m([22m[2m1 test[22m[2m)[22m[32m 255[2mms[22m[39m
+ [32m✓[39m tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js [2m([22m[2m1 test[22m[2m)[22m[33m 1358[2mms[22m[39m
+ [32m✓[39m tests/unit/request-manager.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m      Tests [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 15:34:11
+[2m   Duration [22m 86.39s[2m (tests 93%, import 6%, setup 1%)[22m
+
+[2m    Isolate [22m [33m39 workers spawned[39m[2m · ~129ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~4.89s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+JSON report written to /builds/equipo38734546/equipo3-sqa3/src/Team 3/reports/results.json
+JUNIT report written to /builds/equipo38734546/equipo3-sqa3/src/Team 3/reports/junit-integration.xml

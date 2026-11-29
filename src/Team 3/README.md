@@ -70,7 +70,7 @@ src/Team 3/
 │  │  └─ test-data.js            Fixtures compartidos (Members)
 │  ├─ reporters/
 │  │  ├─ file-reporter.js        Reporter de Vitest que escribe en el log
-│  │  └─ html-reporter.js        Reporter que genera reports/html/index.html
+│  │  └─ html-reporter.js        Reporter HTML de Vitest
 │  └─ support/
 │     ├─ helpers.js              Crear/borrar datos para hooks
 │     ├─ hooks.js                Hooks comunes (useTempBoard)
@@ -78,12 +78,14 @@ src/Team 3/
 ├─ tests/
 │  ├─ unit/
 │  │  ├─ logger.test.js
-│  │  └─ request-manager.test.js
+│  │  ├─ request-manager.test.js
+│  │  └─ schemas.test.js
 │  ├─ cards/
 │  ├─ checklists/
 │  ├─ custom-fields/
 │  ├─ lists/
 │  └─ members/
+├─ docs/                         Evidencia y documento del Lab 5
 ├─ reports/                      Generado por las corridas (no se versiona)
 ├─ logs/                         Generado por las corridas (no se versiona)
 ├─ .env.example
@@ -128,6 +130,23 @@ Cada carpeta de `tests/<feature>` contiene un archivo por caso de prueba: `[XX]-
 La creación de saved searches responde `401 unauthorized feature requested` con la API key actual; por eso HLTC-001 valida la lectura del perfil y HLTC-003 la actualización rechazada sin token.
 
 HLTC-002, HLTC-005, HLTC-006, HLTC-008 y HLTC-010 usan `useTempBoard` para el tablero aislado; HLTC-001, HLTC-003, HLTC-004, HLTC-007 y HLTC-009 no necesitan tablero.
+
+### Casos de Cards
+
+| Caso | Endpoint | Qué valida |
+|---|---|---|
+| HLTC-001 | `POST /cards`, `GET /cards/{id}` | Creación de una tarjeta en una lista |
+| HLTC-002 | `PUT /cards/{id}` | Actualización de nombre y descripción |
+| HLTC-003 | `PUT /cards/{id}` (`idLabels`) | Vinculación de una label a una tarjeta |
+| HLTC-004 | `POST /cards` sin `idList` | Rechazo 400 y ninguna tarjeta creada |
+| HLTC-005 | `DELETE /cards/{id}` | Eliminación permanente de la tarjeta |
+| HLTC-006 | `DELETE /cards/{id}/idLabels/{idLabel}` | Desvinculación de una label; la tarjeta y la label siguen existiendo |
+| HLTC-007 | `POST /cards` (`idCardSource`) | Copia de una tarjeta; la copia es independiente y el origen no cambia |
+| HLTC-008 | `POST /cards/{id}/idMembers`, `GET /cards/{id}/members` | Asignación de un miembro a una tarjeta |
+| HLTC-009 | `PUT /cards/{id}` (`idList`) | Movimiento de una tarjeta entre listas del mismo tablero |
+| HLTC-010 | `POST/GET/PUT/DELETE /cards/{id}/actions/comments` | Ciclo de vida de un comentario: crear, editar y eliminar |
+
+Todos los casos usan `useTempBoard` para el tablero aislado.
 
 ## Convenciones
 
@@ -353,14 +372,21 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 |---|---|
 | `npm test` | Toda la suite y el log |
 | `npm run test:report` | Toda la suite, el log y `reports/results.json` |
-| `npm run test:unit` | Solo los tests unitarios (`logger` y `RequestManager`) |
-| `npm run test:ci` | Toda la suite con reporter JUnit y JSON (usado por el pipeline) |
+| `npm run test:unit` | Todos los tests unitarios (`logger`, `RequestManager`, `schemas`) |
+| `npm run test:coverage` | Unitarios con cobertura v8 (texto, HTML y cobertura) |
+| `npm run test:ci` | Toda la suite con reporter JUnit y JSON (usado por CT) |
 | `npm run test:logger` | Solo el test del logger |
 | `npm run test:cards` | Solo Cards |
 | `npm run test:checklists` | Solo Checklists |
 | `npm run test:customfields` | Solo Custom Fields |
 | `npm run test:lists` | Solo Lists |
 | `npm run test:members` | Solo Members |
+| `npm run test:tag -- <tag>` | Solo tests con el tag indicado |
+| `npm run test:smoke` | Solo tests con tag `smoke` |
+| `npm run test:regression` | Solo tests con tag `regression` |
+| `npm run test:functional` | Solo tests con tag `functional` |
+| `npm run test:negative` | Solo tests con tag `negative` |
+| `npm run test:acceptance` | Solo tests con tag `acceptance` |
 | `npm run lint` | Análisis estático con ESLint |
 | `npm run test:tag -- "<expresión>"` | Tests que cumplan la expresión de tags |
 | `npm run test:smoke` | Solo tests con tag `smoke` |
@@ -376,14 +402,27 @@ Además del log, `shared/reporters/html-reporter.js` genera `reports/html/index.
 
 ## Integración continua con GitLab CI
 
-El pipeline vive en `.gitlab-ci.yml` (raíz del repositorio) y trabaja siempre dentro de `src/Team 3`.
+El pipeline raíz (`.gitlab-ci.yml`) incluye dos configuraciones separadas:
 
-| Stage | Job | Qué hace | Se ejecuta en |
-|---|---|---|---|
-| `validate` | `lint` | `eslint .` con `--max-warnings=0` | MRs, `main` y pipelines manuales |
-| `test` | `unit` | Tests de `logger` y `RequestManager`, sin red ni credenciales reales | MRs, `main` y pipelines manuales |
-| `integration` | `integration` | Suite completa contra la API real de Trello (`npm run test:ci`) | `main`, pipelines programados y pipelines manuales sobre `main` |
-| `publish` | `publish` | Empaqueta reportes y logs como artifacts descargables | Siempre, incluso si un test falla |
+- `.gitlab/ci/ci.yml`: pipeline **CI**, corre en MRs y `main`.
+- `.gitlab/ci/ct.yml`: pipeline **CT**, corre en `main`, pipelines programados, manuales y `api`.
+
+### Pipeline CI
+
+| Job | Qué hace | Evidencia |
+|---|---|---|
+| `ci:lint` | `eslint . --max-warnings=0` y guard de archivos `*.test.js` vacíos | — |
+| `ci:unit` | Tests de `tests/unit/` sin red ni credenciales reales | `reports/junit-unit.xml` |
+| `ci:coverage` | Cobertura v8 del core (`shared/api`, `shared/core`, `shared/support`) | `coverage/html/index.html`, `coverage/cobertura-coverage.xml` |
+
+### Pipeline CT
+
+`ct:run` ejecuta la suite completa y genera la evidencia:
+
+1. `npm run test:ci` → `reports/junit-integration.xml`, `reports/results.json`, `reports/html/index.html`.
+2. Todo se registra en `reports/ct-run-<pipeline-id>.log` (con `key`/`token` redactados).
+
+`ct:publish` agrupa la evidencia en `ct-artifacts/`, genera un `index.html` con enlaces y publica el artifact descargable.
 
 ### Variables de CI/CD
 
@@ -395,26 +434,21 @@ Las credenciales se configuran en *Settings → CI/CD → Variables* con los fla
 | `TRELLO_TOKEN` | Sí | Token asociado a la API key |
 | `TRELLO_ID_MEMBER` | No | Miembro usado por los tests de Members (`me` por defecto) |
 
-La URL base por defecto vive en `shared/core/constants.js` (`TRELLO_API_BASE_URL`). Si se necesita apuntar a otro entorno, se define `TRELLO_BASE_URL` como variable de CI/CD. El job `unit` define valores dummy a nivel de job para que `shared/core/config.js` no falle al importarse.
+La URL base por defecto vive en `shared/core/constants.js` (`TRELLO_API_BASE_URL`). Si se necesita apuntar a otro entorno, se define `TRELLO_BASE_URL` como variable de CI/CD.
 
-Como las variables son **protegidas**, solo se inyectan en ramas o tags protegidos. Por eso la suite de integración corre en `main` y no en los MRs: así las credenciales nunca quedan expuestas a pipelines de ramas de feature ni a MRs de forks en un repositorio público.
+El log de CT se filtra con `sed` para reemplazar cualquier `key`/`token` que aparezca en una URL por `[REDACTED]` antes de publicarse como artifact.
 
-### Artifacts
+### Retención y evidencia
 
-Cada corrida publica, con retención de una semana:
+Los artifacts de CI y CT se retienen **4 semanas**. La evidencia final del Lab 5 se copia además en `docs/lab5/run-{1..5}/` para que no dependa de la retención de GitLab.
 
-- `reports/results.json`: resultados completos en formato JSON de Vitest.
-- `reports/junit-unit.xml` y `reports/junit-integration.xml`: resultados en JUnit, que alimentan la pestaña **Tests** del MR y del pipeline.
-- `logs/test-run.log`: log estructurado de la corrida.
-
-El job `publish` agrupa todo en `ci-artifacts/` con retención de dos semanas y el link expuesto como **Reporte de pruebas** en la página del pipeline.
-
-Para reproducir el pipeline en local:
+Para reproducir en local:
 
 ```bash
 cd "src/Team 3"
 mkdir -p reports logs
 npm run test:unit
+npm run test:coverage
 npm run test:ci
 ```
 

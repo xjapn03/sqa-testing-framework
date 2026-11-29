@@ -19,7 +19,7 @@ const STARRED_FILTER = "starred";
 const OPEN_FILTER = "open";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar los tableros marcados como favoritos por el miembro @priority:medium @type:functional`, () => {
+describe(`${TEST_ID} Verificar los tableros marcados como favoritos por el miembro @priority:medium @type:functional`, { tags: ["functional", "regression"] }, () => {
   // Precondición y limpieza del tablero: hook común
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let starId;

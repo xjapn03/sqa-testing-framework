@@ -97,3 +97,11 @@ export const boardBackgroundSchema = z.object({
   tile: z.boolean().optional(),
   scaled: z.array(z.unknown()).optional(),
 });
+
+export const commentActionSchema = z.object({
+  id: z.string(),
+  idMemberCreator: z.string(),
+  type: z.literal("commentCard"),
+  date: z.string(),
+  data: z.object({ text: z.string() }).passthrough(),
+}).passthrough();

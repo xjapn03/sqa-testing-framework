@@ -16,6 +16,14 @@ export const endpoints = {
     byId: (id) => `cards/${segment(id)}`,
     checkItem: (cardId, checkItemId) =>
       `cards/${segment(cardId)}/checkItem/${segment(checkItemId)}`,
+    label: (cardId, labelId) =>
+      `cards/${segment(cardId)}/idLabels/${segment(labelId)}`,
+    idMembers: (cardId) => `cards/${segment(cardId)}/idMembers`,
+    members: (cardId) => `cards/${segment(cardId)}/members`,
+    actions: (cardId) => `cards/${segment(cardId)}/actions`,
+    comments: (cardId) => `cards/${segment(cardId)}/actions/comments`,
+    comment: (cardId, actionId) =>
+      `cards/${segment(cardId)}/actions/${segment(actionId)}/comments`,
   },
   checklists: {
     root: "checklists",
