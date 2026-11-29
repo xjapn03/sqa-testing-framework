@@ -15,7 +15,7 @@ const TARGET_LIST_NAME = "QA Target List Maximo";
 const CARD_NAME = "QA Card To Move";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar que una petición PUT con idList mueva la tarjeta a otra lista del mismo tablero @priority:medium @type:functional`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT con idList mueva la tarjeta a otra lista del mismo tablero @priority:medium @type:functional`, { tags: ["functional", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let sourceList;

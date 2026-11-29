@@ -15,7 +15,7 @@ const LIST_NAME = "QA List Maximo";
 const CARD_NAME = "QA Card With Member";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar que una petición POST asigne un miembro a una tarjeta @priority:medium @type:functional`, () => {
+describe(`${TEST_ID} Verificar que una petición POST asigne un miembro a una tarjeta @priority:medium @type:functional`, { tags: ["functional", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;
