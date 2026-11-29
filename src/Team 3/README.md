@@ -69,7 +69,8 @@ src/Team 3/
 │  ├─ fixtures/
 │  │  └─ test-data.js            Fixtures compartidos (Members)
 │  ├─ reporters/
-│  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
+│  │  ├─ file-reporter.js        Reporter de Vitest que escribe en el log
+│  │  └─ html-reporter.js        Reporter que genera reports/html/index.html
 │  └─ support/
 │     ├─ helpers.js              Crear/borrar datos para hooks
 │     ├─ hooks.js                Hooks comunes (useTempBoard)
@@ -103,6 +104,11 @@ Cada carpeta de `tests/<feature>` contiene un archivo por caso de prueba: `[XX]-
 | HLTC-003 | `PUT /lists/{id}` (`closed=true`) | Archivado de una lista |
 | HLTC-004 | `PUT /lists/{id}` (`idBoard`) | Movimiento de una lista a otro tablero |
 | HLTC-005 | `POST /lists` sin datos obligatorios | Rechazo 400 (3 casos: sin `name`, sin `idBoard`, sin ambos) |
+| HLTC-006 | `POST /lists` (`pos=top`) | La lista creada con `pos=top` queda primera en el tablero |
+| HLTC-007 | `PUT /lists/{id}` (`closed=false`) | Desarchivado de una lista y reaparición entre las activas |
+| HLTC-008 | `PUT /lists/{id}` (`pos=top`) | Reordenamiento de listas dentro del tablero |
+| HLTC-009 | `POST /lists` sin credenciales | Rechazo 401 y tablero sin listas nuevas |
+| HLTC-010 | `POST /lists/{id}/archiveAllCards` | Archivado de todas las tarjetas de una lista |
 
 ### Casos de Members
 
@@ -128,7 +134,7 @@ HLTC-002, HLTC-005, HLTC-006, HLTC-008 y HLTC-010 usan `useTempBoard` para el ta
 ### Nombre de los tests
 
 ```
-[MT]-[FEAT-<MÓDULO>]-[HLTC-00X] <descripción clara del comportamiento> @priority:<high|medium|low> @type:<tipo>
+[MT]-[FEAT-<MÓDULO>]-[HLTC-00X] <descripción clara del comportamiento> @priority:<high|medium|low>
 ```
 
 Ejemplo:
@@ -136,6 +142,19 @@ Ejemplo:
 ```
 [MT]-[FEAT-CARDS]-[HLTC-005] Verificar que una petición DELETE elimine permanentemente la tarjeta @priority:high @type:acceptance
 ```
+### Tags y filtrado
+
+Cada `describe` declara tags reales de Vitest, registrados en `vitest.config.js` (con `strictTags: true`, un tag no declarado hace fallar la corrida):
+
+- Tipo: `functional`, `negative`, `acceptance`, `unit`
+- Momento de ejecución: `smoke`, `regression`
+
+```javascript
+describe(`${TEST_ID} <título> @priority:high`, { tags: ["acceptance", "smoke"] }, () => { /* ... */ });
+```
+
+Para correr por tag: `npm run test:smoke`, o cualquier expresión con `npm run test:tag -- "negative and smoke"`.
+
 
 ### Estructura de cada test
 
@@ -173,6 +192,14 @@ describe(`${TEST_ID} <título> @priority:high @type:acceptance`, () => { /* ... 
 ```
 
 Las credenciales, la URL base y los IDs configurables nunca van en el código: se leen desde `shared/core/config.js`.
+
+Los status codes esperados no se escriben como números: se importan de `HTTP_STATUS` (`shared/core/constants.js`), y los valores esperados (por ejemplo `closed: false`) también van como constantes al inicio del archivo:
+
+```javascript
+import { HTTP_STATUS } from "../../shared/core/constants.js";
+
+expect(res.status).toBe(HTTP_STATUS.OK);
+```
 
 ### Endpoints centralizados
 
@@ -220,7 +247,7 @@ const requestManager = RequestManager.getInstance();
 
 const TEST_ID = "[MT]-[FEAT-CARDS]-[HLTC-00X]";
 
-describe(`${TEST_ID} <título> @priority:high @type:functional`, () => {
+describe(`${TEST_ID} <título> @priority:high`, { tags: ["functional", "regression"] }, () => {
   let card;
 
   beforeAll(async () => {
@@ -335,8 +362,17 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 | `npm run test:lists` | Solo Lists |
 | `npm run test:members` | Solo Members |
 | `npm run lint` | Análisis estático con ESLint |
+| `npm run test:tag -- "<expresión>"` | Tests que cumplan la expresión de tags |
+| `npm run test:smoke` | Solo tests con tag `smoke` |
+| `npm run test:regression` | Solo tests con tag `regression` |
+| `npm run test:functional` | Solo tests con tag `functional` |
+| `npm run test:negative` | Solo tests con tag `negative` |
+| `npm run test:acceptance` | Solo tests con tag `acceptance` |
+| `npm run test:coverage` | Tests unitarios con reporte de cobertura en `coverage/` |
 
 La suite corre con `fileParallelism: false` para no agotar el cupo de tableros ni el límite de peticiones de Trello.
+
+Además del log, `shared/reporters/html-reporter.js` genera `reports/html/index.html` (resumen, tabla por archivo y detalle de fallos) y Vitest escribe `reports/junit.xml`. Los reportes de cada corrida del laboratorio se guardan en `docs/lab5/run-N/` y se analizan en `docs/LAB5-CONTINUOUS-TESTING.md`.
 
 ## Integración continua con GitLab CI
 
@@ -393,3 +429,7 @@ Toda MR nueva usa la plantilla de `.gitlab/merge_request_templates/Default.md`.
 - La evidencia se adjunta siempre, incluso en cambios de infraestructura: salida de la corrida, `logs/test-run.log` y `reports/results.json`.
 - Un MR no mezcla infraestructura con casos de prueba nuevos.
 - Todo cambio mecánico sobre archivos de otro integrante se anuncia en el MR y se pide revisión al dueño.
+
+### Cobertura de código
+
+`npm run test:coverage` genera el reporte con el proveedor v8 (`@vitest/coverage-v8`) sobre la capa `shared/`, en `coverage/index.html`. El job `unit` del pipeline publica el reporte y el porcentaje.
