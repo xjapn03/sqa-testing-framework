@@ -12,7 +12,7 @@ const HTTP_BAD_REQUEST = 400;
 const UNAUTHORIZED_BIO = `QA3-T3-unauthorized-${Date.now()}`;
 const INVALID_TOKEN_PATTERN = /unauthorized|invalid token/i;
 
-describe(`${TEST_ID} Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative`, () => {
+describe(`${TEST_ID} Verificar que actualizar el miembro sin token sea rechazado @priority:high @type:negative`, { tags: ["negative", "regression"] }, () => {
   it("rechaza la actualización sin token y no cambia el perfil", async () => {
     // Precondición: estado actual del perfil
     const before = await getMember();

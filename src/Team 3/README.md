@@ -69,7 +69,8 @@ src/Team 3/
 │  ├─ fixtures/
 │  │  └─ test-data.js            Fixtures compartidos (Members)
 │  ├─ reporters/
-│  │  └─ file-reporter.js        Reporter de Vitest que escribe en el log
+│  │  ├─ file-reporter.js        Reporter de Vitest que escribe en el log
+│  │  └─ html-reporter.js        Reporter HTML de Vitest
 │  └─ support/
 │     ├─ helpers.js              Crear/borrar datos para hooks
 │     ├─ hooks.js                Hooks comunes (useTempBoard)
@@ -77,12 +78,14 @@ src/Team 3/
 ├─ tests/
 │  ├─ unit/
 │  │  ├─ logger.test.js
-│  │  └─ request-manager.test.js
+│  │  ├─ request-manager.test.js
+│  │  └─ schemas.test.js
 │  ├─ cards/
 │  ├─ checklists/
 │  ├─ custom-fields/
 │  ├─ lists/
 │  └─ members/
+├─ docs/                         Evidencia y documento del Lab 5
 ├─ reports/                      Generado por las corridas (no se versiona)
 ├─ logs/                         Generado por las corridas (no se versiona)
 ├─ .env.example
@@ -103,6 +106,7 @@ Cada carpeta de `tests/<feature>` contiene un archivo por caso de prueba: `[XX]-
 | HLTC-003 | `PUT /lists/{id}` (`closed=true`) | Archivado de una lista |
 | HLTC-004 | `PUT /lists/{id}` (`idBoard`) | Movimiento de una lista a otro tablero |
 | HLTC-005 | `POST /lists` sin datos obligatorios | Rechazo 400 (3 casos: sin `name`, sin `idBoard`, sin ambos) |
+| HLTC-006 | `POST /lists` (`pos=top`), `GET /boards/{id}/lists` | Creación de una lista en la primera posición |
 
 ### Casos de Members
 
@@ -343,28 +347,48 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 |---|---|
 | `npm test` | Toda la suite y el log |
 | `npm run test:report` | Toda la suite, el log y `reports/results.json` |
-| `npm run test:unit` | Solo los tests unitarios (`logger` y `RequestManager`) |
-| `npm run test:ci` | Toda la suite con reporter JUnit y JSON (usado por el pipeline) |
+| `npm run test:unit` | Todos los tests unitarios (`logger`, `RequestManager`, `schemas`) |
+| `npm run test:coverage` | Unitarios con cobertura v8 (texto, HTML y cobertura) |
+| `npm run test:ci` | Toda la suite con reporter JUnit y JSON (usado por CT) |
 | `npm run test:logger` | Solo el test del logger |
 | `npm run test:cards` | Solo Cards |
 | `npm run test:checklists` | Solo Checklists |
 | `npm run test:customfields` | Solo Custom Fields |
 | `npm run test:lists` | Solo Lists |
 | `npm run test:members` | Solo Members |
+| `npm run test:tag -- <tag>` | Solo tests con el tag indicado |
+| `npm run test:smoke` | Solo tests con tag `smoke` |
+| `npm run test:regression` | Solo tests con tag `regression` |
+| `npm run test:functional` | Solo tests con tag `functional` |
+| `npm run test:negative` | Solo tests con tag `negative` |
+| `npm run test:acceptance` | Solo tests con tag `acceptance` |
 | `npm run lint` | Análisis estático con ESLint |
 
 La suite corre con `fileParallelism: false` para no agotar el cupo de tableros ni el límite de peticiones de Trello.
 
 ## Integración continua con GitLab CI
 
-El pipeline vive en `.gitlab-ci.yml` (raíz del repositorio) y trabaja siempre dentro de `src/Team 3`.
+El pipeline raíz (`.gitlab-ci.yml`) incluye dos configuraciones separadas:
 
-| Stage | Job | Qué hace | Se ejecuta en |
-|---|---|---|---|
-| `validate` | `lint` | `eslint .` con `--max-warnings=0` | MRs, `main` y pipelines manuales |
-| `test` | `unit` | Tests de `logger` y `RequestManager`, sin red ni credenciales reales | MRs, `main` y pipelines manuales |
-| `integration` | `integration` | Suite completa contra la API real de Trello (`npm run test:ci`) | `main`, pipelines programados y pipelines manuales sobre `main` |
-| `publish` | `publish` | Empaqueta reportes y logs como artifacts descargables | Siempre, incluso si un test falla |
+- `.gitlab/ci/ci.yml`: pipeline **CI**, corre en MRs y `main`.
+- `.gitlab/ci/ct.yml`: pipeline **CT**, corre en `main`, pipelines programados, manuales y `api`.
+
+### Pipeline CI
+
+| Job | Qué hace | Evidencia |
+|---|---|---|
+| `ci:lint` | `eslint . --max-warnings=0` y guard de archivos `*.test.js` vacíos | — |
+| `ci:unit` | Tests de `tests/unit/` sin red ni credenciales reales | `reports/junit-unit.xml` |
+| `ci:coverage` | Cobertura v8 del core (`shared/api`, `shared/core`, `shared/support`) | `coverage/html/index.html`, `coverage/cobertura-coverage.xml` |
+
+### Pipeline CT
+
+`ct:run` ejecuta la suite completa y genera la evidencia:
+
+1. `npm run test:ci` → `reports/junit-integration.xml`, `reports/results.json`, `reports/html/index.html`.
+2. Todo se registra en `reports/ct-run-<pipeline-id>.log` (con `key`/`token` redactados).
+
+`ct:publish` agrupa la evidencia en `ct-artifacts/`, genera un `index.html` con enlaces y publica el artifact descargable.
 
 ### Variables de CI/CD
 
@@ -376,26 +400,21 @@ Las credenciales se configuran en *Settings → CI/CD → Variables* con los fla
 | `TRELLO_TOKEN` | Sí | Token asociado a la API key |
 | `TRELLO_ID_MEMBER` | No | Miembro usado por los tests de Members (`me` por defecto) |
 
-La URL base por defecto vive en `shared/core/constants.js` (`TRELLO_API_BASE_URL`). Si se necesita apuntar a otro entorno, se define `TRELLO_BASE_URL` como variable de CI/CD. El job `unit` define valores dummy a nivel de job para que `shared/core/config.js` no falle al importarse.
+La URL base por defecto vive en `shared/core/constants.js` (`TRELLO_API_BASE_URL`). Si se necesita apuntar a otro entorno, se define `TRELLO_BASE_URL` como variable de CI/CD.
 
-Como las variables son **protegidas**, solo se inyectan en ramas o tags protegidos. Por eso la suite de integración corre en `main` y no en los MRs: así las credenciales nunca quedan expuestas a pipelines de ramas de feature ni a MRs de forks en un repositorio público.
+El log de CT se filtra con `sed` para reemplazar cualquier `key`/`token` que aparezca en una URL por `[REDACTED]` antes de publicarse como artifact.
 
-### Artifacts
+### Retención y evidencia
 
-Cada corrida publica, con retención de una semana:
+Los artifacts de CI y CT se retienen **4 semanas**. La evidencia final del Lab 5 se copia además en `docs/lab5/run-{1..5}/` para que no dependa de la retención de GitLab.
 
-- `reports/results.json`: resultados completos en formato JSON de Vitest.
-- `reports/junit-unit.xml` y `reports/junit-integration.xml`: resultados en JUnit, que alimentan la pestaña **Tests** del MR y del pipeline.
-- `logs/test-run.log`: log estructurado de la corrida.
-
-El job `publish` agrupa todo en `ci-artifacts/` con retención de dos semanas y el link expuesto como **Reporte de pruebas** en la página del pipeline.
-
-Para reproducir el pipeline en local:
+Para reproducir en local:
 
 ```bash
 cd "src/Team 3"
 mkdir -p reports logs
 npm run test:unit
+npm run test:coverage
 npm run test:ci
 ```
 

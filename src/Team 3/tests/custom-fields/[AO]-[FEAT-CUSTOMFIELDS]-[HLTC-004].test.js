@@ -16,7 +16,7 @@ const MIN_PERSISTED_NAME_LENGTH = 10;
 
 const requestManager = RequestManager.getInstance();
 
-describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional", () => {
+describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional", { tags: ["functional", "regression"] }, () => {
   // 0.1 Precondición - Crear tablero
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customField;

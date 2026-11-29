@@ -14,7 +14,7 @@ const INVALID_BIO = `QA3-T3-invalid-token-${Date.now()}`;
 const INVALID_TOKEN_PATTERN = /invalid app token|invalid token|unauthorized/i;
 const HTTP_UNAUTHORIZED = 401;
 
-describe(`${TEST_ID} Verificar que actualizar el miembro con un token inválido sea rechazado @priority:high @type:negative`, () => {
+describe(`${TEST_ID} Verificar que actualizar el miembro con un token inválido sea rechazado @priority:high @type:negative`, { tags: ["negative", "regression"] }, () => {
   it("rechaza la actualización con token inválido y no cambia el perfil", async () => {
     // Precondición: estado actual del perfil
     const before = await getMember();

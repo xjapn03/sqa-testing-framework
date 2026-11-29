@@ -16,7 +16,7 @@ const TEST_ID = "[JP]-[FEAT-MEMBERS]-[HLTC-004]";
 const BACKGROUND_FILTER = "custom";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar la subida de un background de tablero @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar la subida de un background de tablero @priority:high @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   let backgroundId;
 
   // Limpieza

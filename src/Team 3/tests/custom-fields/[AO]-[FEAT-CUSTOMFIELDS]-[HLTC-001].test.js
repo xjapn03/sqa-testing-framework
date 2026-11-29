@@ -14,7 +14,7 @@ const MODEL_TYPE_BOARD = "board";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke", () => {
+describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke", { tags: ["functional", "smoke"] }, () => {
   // 0.1 Precondición - Crear tablero
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customField;

@@ -20,7 +20,7 @@ const INVALID_ID_PATTERN = /invalid value for idBoardStar/i;
 const HTTP_OK = 200;
 const HTTP_BAD_REQUEST = 400;
 
-describe(`${TEST_ID} Verificar el borrado de un board star inexistente y de un id malformado @priority:medium @type:negative`, () => {
+describe(`${TEST_ID} Verificar el borrado de un board star inexistente y de un id malformado @priority:medium @type:negative`, { tags: ["negative", "regression"] }, () => {
   // Precondición y limpieza del tablero: hook común
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let starId;

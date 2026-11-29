@@ -6,7 +6,7 @@
   "scripts": {
     "test": "vitest run",
     "test:report": "vitest run --reporter=default --reporter=json --reporter=./shared/reporters/file-reporter.js --reporter=./shared/reporters/html-reporter.js --outputFile=reports/results.json",
-    "test:unit": "vitest run tests/unit/logger.test.js tests/unit/request-manager.test.js",
+    "test:unit": "vitest run tests/unit",
     "test:ci": "vitest run --reporter=default --reporter=./shared/reporters/file-reporter.js --reporter=./shared/reporters/html-reporter.js --reporter=junit --reporter=json --outputFile.junit=reports/junit-integration.xml --outputFile.json=reports/results.json",
     "test:logger": "vitest run tests/unit/logger.test.js",
     "test:cards": "vitest run \"tests/cards\"",
@@ -20,7 +20,8 @@
     "test:functional": "vitest run --tagsFilter functional --passWithNoTests",
     "test:negative": "vitest run --tagsFilter negative --passWithNoTests",
     "test:acceptance": "vitest run --tagsFilter acceptance --passWithNoTests",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:coverage": "vitest run --coverage --tagsFilter unit --passWithNoTests"
   },
   "keywords": [],
   "author": "",
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.0",
     "dotenv": "^18.0.10",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",

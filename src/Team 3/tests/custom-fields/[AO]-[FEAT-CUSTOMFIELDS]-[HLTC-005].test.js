@@ -15,7 +15,7 @@ const BOTTOM_POS = "bottom";
 
 const requestManager = RequestManager.getInstance();
 
-describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional", () => {
+describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional", { tags: ["functional", "regression"] }, () => {
   // 0.1 Precondición - Crear tablero
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let customFieldToDelete;

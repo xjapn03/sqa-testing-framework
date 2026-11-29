@@ -14,7 +14,7 @@ const BOARD_FIELDS = "id,name,closed,url";
 const CLOSED_FILTER = "closed";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar los tableros cerrados del miembro @priority:medium @type:functional`, () => {
+describe(`${TEST_ID} Verificar los tableros cerrados del miembro @priority:medium @type:functional`, { tags: ["functional", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado con el hook común
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 
