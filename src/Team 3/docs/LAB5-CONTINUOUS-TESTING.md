@@ -111,7 +111,6 @@ La Actividad 2 tuvo observaciones (principalmente los placeholders vacíos de Li
 | Juan Peraza | Members | 10 | 0 | Sin fallos | CT |
 | Equipo | Unitarios | 5 | 1 (`schemas.test.js`) | Cobertura del core | CI coverage |
 
-> **Pendiente si el docente exige la otra vía de la rúbrica:** agregar 3 a 5 tests nuevos por integrante en Lists, Custom Fields, Checklists y Members. Hoy la evidencia principal es la vía de fixes + 5 corridas verdes.
 
 ## 5. Activity 4 - Unit tests y coverage
 
