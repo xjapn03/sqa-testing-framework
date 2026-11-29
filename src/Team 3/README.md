@@ -85,8 +85,6 @@ src/Team 3/
 │  ├─ custom-fields/
 │  ├─ lists/
 │  └─ members/
-├─ postman/                      Coleccion y environment sanitizado para CT
-├─ scripts/                      Utilidades de CI (redaccion de secretos)
 ├─ docs/                         Evidencia y documento del Lab 5
 ├─ reports/                      Generado por las corridas (no se versiona)
 ├─ logs/                         Generado por las corridas (no se versiona)
@@ -108,6 +106,7 @@ Cada carpeta de `tests/<feature>` contiene un archivo por caso de prueba: `[XX]-
 | HLTC-003 | `PUT /lists/{id}` (`closed=true`) | Archivado de una lista |
 | HLTC-004 | `PUT /lists/{id}` (`idBoard`) | Movimiento de una lista a otro tablero |
 | HLTC-005 | `POST /lists` sin datos obligatorios | Rechazo 400 (3 casos: sin `name`, sin `idBoard`, sin ambos) |
+| HLTC-006 | `POST /lists` (`pos=top`), `GET /boards/{id}/lists` | Creación de una lista en la primera posición |
 
 ### Casos de Members
 
@@ -340,6 +339,7 @@ Cada corrida agrega entradas en formato JSON Lines a `logs/test-run.log`:
 | `npm run test:customfields` | Solo Custom Fields |
 | `npm run test:lists` | Solo Lists |
 | `npm run test:members` | Solo Members |
+| `npm run test:tag -- <tag>` | Solo tests con el tag indicado |
 | `npm run test:smoke` | Solo tests con tag `smoke` |
 | `npm run test:regression` | Solo tests con tag `regression` |
 | `npm run test:functional` | Solo tests con tag `functional` |
@@ -366,13 +366,12 @@ El pipeline raíz (`.gitlab-ci.yml`) incluye dos configuraciones separadas:
 
 ### Pipeline CT
 
-`ct:run` ejecuta secuencialmente:
+`ct:run` ejecuta la suite completa y genera la evidencia:
 
 1. `npm run test:ci` → `reports/junit-integration.xml`, `reports/results.json`, `reports/html/index.html`.
-2. `newman run postman/QA3-Team3-Trello.postman_collection.json` → `reports/newman-<pipeline-id>.html` y `.xml`.
-3. Todo se registra en `reports/ct-run-<pipeline-id>.log`.
+2. Todo se registra en `reports/ct-run-<pipeline-id>.log` (con `key`/`token` redactados).
 
-`ct:publish` agrupa la evidencia en `ct-artifacts/` y la expone como **Reporte CT**.
+`ct:publish` agrupa la evidencia en `ct-artifacts/`, genera un `index.html` con enlaces y publica el artifact descargable.
 
 ### Variables de CI/CD
 
@@ -386,7 +385,7 @@ Las credenciales se configuran en *Settings → CI/CD → Variables* con los fla
 
 La URL base por defecto vive en `shared/core/constants.js` (`TRELLO_API_BASE_URL`). Si se necesita apuntar a otro entorno, se define `TRELLO_BASE_URL` como variable de CI/CD.
 
-El environment de Postman se versiona **sin secretos**: `key` y `token` se inyectan con `--env-var` desde las variables protegidas. El reporte HTML/XML y el log de CT pasan por `scripts/sanitize-newman-report.js`, que reemplaza cualquier credencial por `[REDACTED]`.
+El log de CT se filtra con `sed` para reemplazar cualquier `key`/`token` que aparezca en una URL por `[REDACTED]` antes de publicarse como artifact.
 
 ### Retención y evidencia
 
@@ -401,8 +400,6 @@ npm run test:unit
 npm run test:coverage
 npm run test:ci
 ```
-
-Para ejecutar Postman localmente, exportar `TRELLO_KEY` y `TRELLO_TOKEN` y usar el environment sanitizado con `--env-var`.
 
 > **Limitación conocida:** los tests de Custom Fields necesitan el Power-Up *Custom Fields* habilitado en el tablero, que depende del plan de Trello de la cuenta. Si el plan no lo incluye, la API responde `403 Custom Fields Power-Up disabled for board` y solo fallan esos casos; el resto de la suite no se ve afectado.
 

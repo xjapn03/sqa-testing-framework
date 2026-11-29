@@ -10,34 +10,22 @@ ct:run:
     - mkdir -p reports logs
     - |
       set -o pipefail
-      status=0
       {
         echo "[CT] Vitest $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        echo "[CT] Commit $CI_COMMIT_SHA"
         npm run test:ci
-      } 2>&1 | tee "reports/ct-run-${CI_PIPELINE_ID}.log" || status=1
-      {
-        echo "[CT] Newman $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-        npx newman run postman/QA3-Team3-Trello.postman_collection.json \
-          -e postman/qa3-team3.postman_environment.json \
-          --env-var "key=$TRELLO_KEY" \
-          --env-var "token=$TRELLO_TOKEN" \
-          --reporters junit,htmlextra \
-          --reporter-junit-export "reports/newman-${CI_PIPELINE_ID}.xml" \
-          --reporter-htmlextra-export "reports/newman-${CI_PIPELINE_ID}.html"
-      } 2>&1 | tee -a "reports/ct-run-${CI_PIPELINE_ID}.log" || status=1
-      node scripts/sanitize-newman-report.js \
-        "reports/newman-${CI_PIPELINE_ID}.html" \
-        "reports/newman-${CI_PIPELINE_ID}.xml" \
-        "reports/ct-run-${CI_PIPELINE_ID}.log" || true
-      exit $status
+      } 2>&1 | sed -E 's/([?&](key|token)=)[^&" ]+/\1[REDACTED]/g' | tee "reports/ct-run-${CI_PIPELINE_ID}.log"
   artifacts:
     when: always
     expire_in: 4 weeks
     paths:
       - "src/Team 3/reports/"
       - "src/Team 3/logs/"
+    reports:
+      junit: "src/Team 3/reports/junit-integration.xml"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "feat/lab5-completion" && $CI_PIPELINE_SOURCE == "api"
 
 ct:publish:
   stage: ct-publish
@@ -50,12 +38,23 @@ ct:publish:
     - |
       printf '# QA3 Team 3 - evidencia CT\n\n- Commit: `%s`\n- Pipeline: %s\n- Ejecucion: %s\n\n' \
         "$CI_COMMIT_SHORT_SHA" "$CI_PIPELINE_URL" "$CI_PIPELINE_ID" > ct-artifacts/README.md
+    - |
+      {
+        echo '<!doctype html><html lang="es"><meta charset="utf-8"><title>QA3 Team 3 - CT</title>'
+        echo '<h1>QA3 Team 3 - Evidencia CT</h1>'
+        echo "<p>Commit <code>$CI_COMMIT_SHORT_SHA</code> · Pipeline <a href=\"$CI_PIPELINE_URL\">$CI_PIPELINE_ID</a></p>"
+        echo '<ul>'
+        find ct-artifacts -type f ! -name index.html | sort | sed 's|^ct-artifacts/||' | while read -r f; do
+          echo "<li><a href=\"$f\">$f</a></li>"
+        done
+        echo '</ul></html>'
+      } > ct-artifacts/index.html
     - ls -R ct-artifacts
   artifacts:
     name: "qa3-team3-ct-$CI_PIPELINE_ID"
     paths:
       - ct-artifacts/
-    expose_as: "Reporte CT"
     expire_in: 4 weeks
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "feat/lab5-completion" && $CI_PIPELINE_SOURCE == "api"

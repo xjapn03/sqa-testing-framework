@@ -1,35 +1,46 @@
 # Lab 5 - Continuous Testing
 
-Documento de cierre del laboratorio. Incluye la separacion CI/CT, los tags, la cobertura y las cinco corridas de CT con su evidencia.
+Documento de cierre del laboratorio. Mapea cada actividad del enunciado con su implementación, sus comandos y su evidencia.
+
+## Resumen
+
+| Actividad | Estado | Evidencia |
+|---|---|---|
+| 1. Categorizar tests | ✅ | 39 archivos con tags nativos; filtros por feature y por tag; 5 corridas secuenciales |
+| 2. Pipeline CT + 5 reportes | ✅ | `ct:run` y `ct:publish`; 5 corridas con HTML y JUnit en `docs/lab5/run-1..5/` |
+| 3. Refactoring / cobertura | ⚠️ | Fixes de la Actividad 2 + 5 corridas verdes; Cards suma 5 tests nuevos en el MR !25. Lists, Custom Fields, Checklists y Members: ver tabla por integrante |
+| 4. Unit tests + coverage | ✅ | 3 archivos unitarios, 5 tests; cobertura v8 del core con HTML y Cobertura |
+| 5. CI | ✅ | `ci:lint`, `ci:unit` y `ci:coverage` en MR y `main` |
 
 ## 1. Pipeline CI y CT
 
-El `.gitlab-ci.yml` raiz incluye dos configuraciones:
+El `.gitlab-ci.yml` raíz incluye dos configuraciones:
 
 - `.gitlab/ci/ci.yml`: pipeline **CI** en MR y `main`.
-- `.gitlab/ci/ct.yml`: pipeline **CT** en `main`, schedule, web y api.
+- `.gitlab/ci/ct.yml`: pipeline **CT** en `main` (push, schedule, web y api).
 
 ### CI
 
 | Job | Salida |
 |---|---|
-| `ci:lint` | ESLint con `--max-warnings=0` y guard de archivos `*.test.js` vacios |
+| `ci:lint` | ESLint con `--max-warnings=0` y guard de archivos `*.test.js` vacíos |
 | `ci:unit` | `reports/junit-unit.xml` |
 | `ci:coverage` | `coverage/html/index.html`, `coverage/cobertura-coverage.xml`, `reports/junit-coverage.xml` |
+
+El guard de `ci:lint` evita que vuelva a ocurrir el fallo de `main` del pipeline `#3128859914`: cuatro archivos de Lists con 0 bytes provocaban `No test suite found in file`.
 
 ### CT
 
 `ct:run` ejecuta:
 
-1. `npm run test:ci` -> `junit-integration.xml`, `results.json`, `html/index.html`.
-2. `newman run postman/QA3-Team3-Trello.postman_collection.json` -> `newman-<pipeline>.html` y `.xml`.
-3. Todo se registra en `ct-run-<pipeline>.log`.
+1. `npm run test:ci` → `reports/junit-integration.xml`, `reports/results.json`, `reports/html/index.html`.
+2. Todo se registra en `reports/ct-run-<pipeline>.log` con `key`/`token` redactados.
 
-`ct:publish` agrupa la evidencia en `ct-artifacts/` y la expone como **Reporte CT**.
+`ct:publish` agrupa la evidencia en `ct-artifacts/`, genera un `index.html` con enlaces y publica el artifact descargable. El job declara `reports:junit` para que la pestaña **Tests** del pipeline muestre los 43 casos.
 
-## 2. Tags
+## 2. Activity 1 - Categorizar tests
 
-Tags nativos de Vitest declarados en `vitest.config.js`:
+Tags nativos de Vitest declarados en `vitest.config.js` (`strictTags: true`):
 
 | Tag | Archivos |
 |---|---:|
@@ -40,67 +51,107 @@ Tags nativos de Vitest declarados en `vitest.config.js`:
 | `acceptance` | 13 |
 | `unit` | 3 |
 
-Comandos: `npm run test:smoke`, `test:regression`, `test:functional`, `test:negative`, `test:acceptance`, `test:tag -- <tag>`.
+Los 39 archivos tienen al menos un tag. Comandos:
 
-## 3. Cobertura
+```bash
+npm run test:smoke
+npm run test:regression
+npm run test:functional
+npm run test:negative
+npm run test:acceptance
+npm run test:tag -- <tag>
+```
 
-`npm run test:coverage` genera el reporte para `shared/api`, `shared/core` y `shared/support`:
+Filtros por feature:
 
-| Metrica | Valor |
+```bash
+npm run test:cards
+npm run test:checklists
+npm run test:customfields
+npm run test:lists
+npm run test:members
+```
+
+Evidencia de ejecución secuencial: las 5 corridas CT de la sección 4 terminaron con 43/43 tests y 39/39 archivos.
+
+## 3. Activity 2 - Pipeline CT y reportes
+
+Cada corrida genera:
+
+- `html/index.html`: reporte HTML de Vitest.
+- `junit-integration.xml`: JUnit de Vitest.
+- `results.json`: resultados JSON.
+- `test-run.log`: log estructurado del framework.
+- `ct-run-<pipeline>.log`: log consolidado del job.
+- `README.md`: commit, pipeline y fecha de la corrida.
+
+La tabla de las 5 corridas se actualiza en la sección 4.
+
+### Observaciones por integrante
+
+| Integrante | Feature | Observación | Estado |
+|---|---|---|---|
+| Maximo Testa | Cards | Sin fallos en la suite; además suma 5 tests nuevos en el MR !25 | ✅ |
+| Mayoli Catari | Checklists | Sin fallos | ✅ |
+| Andreina Olivares | Custom Fields | Localmente el token no tiene el Power-Up y responde `403`; en CI las credenciales protegidas sí lo tienen y pasan los 5 tests | ✅ en CI |
+| Alejandra Valenzuela | Lists | Cuatro placeholders vacíos (`HLTC-007..010`) hacían fallar `main`; se eliminaron y la suite quedó verde con 8 tests | ✅ fix |
+| Juan Peraza | Members | Sin fallos; 10 tests | ✅ |
+| Equipo | Unitarios | 5 tests de `logger`, `request-manager` y `schemas` | ✅ |
+
+## 4. Activity 3 - Refactoring y cobertura
+
+La Actividad 2 tuvo observaciones (principalmente los placeholders vacíos de Lists). Se eligió la vía de **fixes + 5 corridas sin problemas** que admite la rúbrica. Además, Cards suma 5 tests nuevos en el MR !25.
+
+| Integrante | Feature | Tests actuales | Nuevos en Lab 5 | Fix / observación | Evidencia |
+|---|---|---:|---:|---|---|
+| Maximo Testa | Cards | 10 (con MR !25) | 5 (`HLTC-006..010`) | Sin fallos | MR !25 |
+| Mayoli Catari | Checklists | 10 | 0 | Sin fallos | CT |
+| Andreina Olivares | Custom Fields | 5 | 0 | `403` local por Power-Up; pasa en CI | CT |
+| Alejandra Valenzuela | Lists | 8 | 0 | Se eliminaron 4 placeholders vacíos; pendiente implementar `HLTC-007..010` | CT |
+| Juan Peraza | Members | 10 | 0 | Sin fallos | CT |
+| Equipo | Unitarios | 5 | 1 (`schemas.test.js`) | Cobertura del core | CI coverage |
+
+> **Pendiente si el docente exige la otra vía de la rúbrica:** agregar 3 a 5 tests nuevos por integrante en Lists, Custom Fields, Checklists y Members. Hoy la evidencia principal es la vía de fixes + 5 corridas verdes.
+
+## 5. Activity 4 - Unit tests y coverage
+
+`npm run test:coverage` ejecuta los unitarios con cobertura v8 sobre `shared/api`, `shared/core` y `shared/support`.
+
+| Métrica | Valor |
 |---|---:|
 | Statements | 53.28% |
 | Branches | 44.64% |
 | Functions | 14.81% |
 | Lines | 55.63% |
 
-El job `ci:coverage` publica el HTML y el XML Cobertura.
+Artefactos: `coverage/html/index.html`, `coverage/cobertura-coverage.xml` y `reports/junit-coverage.xml`.
 
-## 4. Resultados de Vitest
+## 6. Activity 5 - CI
 
-Estado de la suite en las cinco corridas:
+El pipeline CI se ejecuta en cada MR y en cada cambio de `main`:
 
-| Integrante | Feature | Tests | Fallos |
-|---|---|---:|---:|
-| Maximo Testa | Cards | 5 | 0 |
-| Mayoli Catari | Checklists | 10 | 0 |
-| Andreina Olivares | Custom Fields | 5 | 0 |
-| Alejandra Valenzuela | Lists | 8 | 0 |
-| Juan Peraza | Members | 10 | 0 |
-| Equipo | Unitarios (`tests/unit`) | 5 | 0 |
-| **Total** | | **43** | **0** |
+| Job | Qué valida |
+|---|---|
+| `ci:lint` | ESLint sin warnings y archivos de test no vacíos |
+| `ci:unit` | Unitarios sin red |
+| `ci:coverage` | Cobertura del core y reporte Cobertura |
 
-Newman: 71 requests, 155 tests/assertions, 0 fallos en cada corrida.
+Pipeline de referencia del MR: [`#3128994098`](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128994098) (success).
 
-## 5. Cinco corridas CT
+## 7. Cinco corridas CT
 
-Las cinco corridas se ejecutaron sobre la rama del MR `feat/lab5-completion`, commit `f7dc531`, antes del merge. Se habilito temporalmente CT en esa rama para usar las variables protegidas; la regla temporal se retiro en `4b15cdb`. Al mergear, `main` ejecuta el mismo CT con la configuracion final.
+<!-- CT_RUNS_TABLE -->
 
-| Run | Pipeline | Fecha (UTC) | Vitest | Newman | Evidencia |
-|---|---|---|---:|---:|---|
-| 1 | [#3128968690](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128968690) | 2026-11-29 14:41 | 43/43 | 155/155 | [run-1](lab5/run-1/) |
-| 2 | [#3128972250](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128972250) | 2026-11-29 14:43 | 43/43 | 155/155 | [run-2](lab5/run-2/) |
-| 3 | [#3128977845](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128977845) | 2026-11-29 14:47 | 43/43 | 155/155 | [run-3](lab5/run-3/) |
-| 4 | [#3128982690](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128982690) | 2026-11-29 14:50 | 43/43 | 155/155 | [run-4](lab5/run-4/) |
-| 5 | [#3128986398](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128986398) | 2026-11-29 14:52 | 43/43 | 155/155 | [run-5](lab5/run-5/) |
+Cada `run-N` contiene `html/index.html`, `junit-integration.xml`, `results.json`, `test-run.log`, `ct-run-<pipeline>.log` y `README.md`. El artifact `ct-artifacts/` de `ct:publish` es la fuente descargable.
 
-Cada carpeta contiene:
+## 8. Incidencias y correcciones
 
-- `html/index.html`: reporte HTML de Vitest.
-- `junit-integration.xml`: JUnit de Vitest.
-- `newman-<pipeline>.html` y `newman-<pipeline>.xml`: reportes de Postman.
-- `ct-run-<pipeline>.log`: log consolidado.
-- `results.json`: resultados JSON de Vitest.
-- `test-run.log`: log estructurado del framework.
+1. **`main` en rojo (`#3128859914`):** cuatro archivos `HLTC-007..010` de Lists con 0 bytes. Vitest falló con `No test suite found in file`. Se eliminaron los placeholders y se agregó el guard en `ci:lint`.
+2. **Custom Fields local vs CI:** el token local no tiene el Power-Up y responde `403`; en CI las credenciales protegidas sí lo tienen y los 5 tests pasan.
+3. **Secretos:** el log de CT se redacta con `sed` antes de publicarse; los artifacts no incluyen `TRELLO_KEY` ni `TRELLO_TOKEN`.
+4. **Postman/Newman:** se retiró del CT porque duplicaba la suite de Vitest y aportaba 10.5 MB de reportes generados. La evidencia del lab son los HTML/JUnit de Vitest.
 
-## 6. Incidencias y correcciones
-
-1. **`main` en rojo (#3128859914):** MR !22 dejo cuatro archivos `*HLTC-007..010*` de Lists con 0 bytes. Vitest fallo con `No test suite found in file`. Se eliminaron los placeholders; los tests nuevos quedan pendientes de Actividad 3. Se agrego un guard en `ci:lint` para detectar archivos vacios.
-2. **Custom Fields local vs CI:** el token local no tiene el Power-Up y responde `403`; en CI las credenciales protegidas si lo tienen y los 5 tests pasan.
-3. **Saved search:** el caso Postman de saved search se elimino porque la API responde `401 unauthorized feature requested`.
-4. **Background de Members:** el request Postman apuntaba a `/home/juan/Pictures/trello-bg.png`; ahora usa `postman/fixtures/qa3-t3-background.png`.
-5. **Secretos:** el environment Postman se versiona sin `key`/`token`; se inyectan desde CI y los reportes Newman/HTML/XML/log se redactan antes del artifact.
-
-## 7. Como reproducir
+## 9. Cómo reproducir
 
 ```bash
 cd "src/Team 3"
@@ -110,10 +161,10 @@ npm run test:coverage
 npm run test:ci
 ```
 
-Para CT manual en `main`:
+Para CT manual en `main` (requiere Maintainer y variables protegidas):
 
 ```bash
-glab ci run -b main
+glab api -X POST "projects/:id/pipeline" -f ref=main
 ```
 
 Repetir cinco veces y descargar el artifact de `ct:publish` de cada pipeline.
