@@ -72,7 +72,7 @@ npm run test:lists
 npm run test:members
 ```
 
-Evidencia de ejecución secuencial: las 5 corridas CT de la sección 4 terminaron con 43/43 tests y 39/39 archivos.
+Evidencia de ejecución secuencial: las 5 corridas CT de la sección 7 terminaron con 43/43 tests y 39/39 archivos.
 
 ## 3. Activity 2 - Pipeline CT y reportes
 
@@ -85,7 +85,7 @@ Cada corrida genera:
 - `ct-run-<pipeline>.log`: log consolidado del job.
 - `README.md`: commit, pipeline y fecha de la corrida.
 
-La tabla de las 5 corridas se actualiza en la sección 4.
+La tabla de las 5 corridas está en la sección 7.
 
 ### Observaciones por integrante
 
@@ -136,11 +136,25 @@ El pipeline CI se ejecuta en cada MR y en cada cambio de `main`:
 | `ci:unit` | Unitarios sin red |
 | `ci:coverage` | Cobertura del core y reporte Cobertura |
 
-Pipeline de referencia del MR: [`#3128994098`](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3128994098) (success).
+Pipeline de referencia del MR: [`#3129051111`](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129051111) (success).
+
+| Job | ID | Artifacts |
+|---|---|---|
+| `ci:lint` | 18465777694 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465777694/artifacts/browse) |
+| `ci:unit` | 18465777695 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465777695/artifacts/browse) |
+| `ci:coverage` | 18465777696 | [browse](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465777696/artifacts/browse) |
 
 ## 7. Cinco corridas CT
 
-<!-- CT_RUNS_TABLE -->
+| Run | Pipeline | Job `ct:publish` | Fecha (UTC) | Vitest | Evidencia |
+|---|---|---|---|---|---|
+| 1 | [#3129051288](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129051288) | [18465778587](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465778587/artifacts/browse) | 2026-11-29 15:33 | 43/43 | [run-1](lab5/run-1/) |
+| 2 | [#3129056118](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129056118) | [18465803992](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465803992/artifacts/browse) | 2026-11-29 15:36 | 43/43 | [run-2](lab5/run-2/) |
+| 3 | [#3129058660](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129058660) | [18465819596](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465819596/artifacts/browse) | 2026-11-29 15:38 | 43/43 | [run-3](lab5/run-3/) |
+| 4 | [#3129061338](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129061338) | [18465835833](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465835833/artifacts/browse) | 2026-11-29 15:40 | 43/43 | [run-4](lab5/run-4/) |
+| 5 | [#3129064245](https://gitlab.com/equipo38734546/equipo3-sqa3/-/pipelines/3129064245) | [18465854185](https://gitlab.com/equipo38734546/equipo3-sqa3/-/jobs/18465854185/artifacts/browse) | 2026-11-29 15:43 | 43/43 | [run-5](lab5/run-5/) |
+
+Las cinco corridas se ejecutaron sobre la rama del MR `feat/lab5-completion` (`fa3d4bd`), con la configuración final (CT solo Vitest). `main` está protegida para **Maintainers**; al mergear, el push a `main` dispara el mismo `ct:run`/`ct:publish`. Para dejar 5 corridas en `main`, un Maintainer debe lanzar los 5 pipelines (ver sección 9) y reemplazar los links de esta tabla.
 
 Cada `run-N` contiene `html/index.html`, `junit-integration.xml`, `results.json`, `test-run.log`, `ct-run-<pipeline>.log` y `README.md`. El artifact `ct-artifacts/` de `ct:publish` es la fuente descargable.
 
