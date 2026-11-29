@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="24.9419977">
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js" timestamp="2026-11-29T18:22:26.489Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="3.4904426">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-001] Verificar la creación exitosa de un custom Field de tipo texto mediante POST en un tablero valido @priority:high @type:smoke &gt; debería ejecutar el flujo completo de creación, lectura, actualización y eliminación del Custom Field" time="1.1824787">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js" timestamp="2026-11-29T18:22:26.491Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="2.0666012">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-002] Verificar creación de un custom Field de tipo lista con opciones mediante POST y disponibilidad en el tablero @priority:high @type:acceptance &gt; debería crear un custom field de tipo lista, validarlo mediante GET y eliminarlo exitosamente" time="0.8463912">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js" timestamp="2026-11-29T18:22:26.492Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="1.394845">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al enviar un POST con parámetros obligatorios faltantes @priority:medium @type:functional &gt; debería retornar un código de error (400 o 422) al omitir parámetros obligatorios en el POST" time="0.2547836">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js" timestamp="2026-11-29T18:22:26.495Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="2.2225477">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-004] Verificar comportamiento del POST con valores limite en la longitud del nombre del Custom Field @priority:low @type:functional &gt; debería manejar valores límite en la longitud del nombre del custom field, validarlo en read-back y eliminarlo" time="0.9071287">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js" timestamp="2026-11-29T18:22:26.495Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="2.9070995">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-005] Verificar la eliminación de un custom Field mediante DELETE sin afectar a los demás campos del tablero @priority:medium @type:functional &gt; debería eliminar un custom field mediante DELETE sin afectar al resto de campos del tablero" time="1.0208403">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-006].test.js" timestamp="2026-11-29T18:22:26.496Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="2.7882835">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-006].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-006] Verificar consulta de todos los Custom Fields de un tablero mediante GET @priority:high @type:acceptance &gt; debería listar todos los custom fields creados en el tablero y validar cada esquema" time="1.4578876">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-007].test.js" timestamp="2026-11-29T18:22:26.497Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="2.4796069">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-007].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-007] Verificar creación y consulta de opciones en un Custom Field de tipo list @priority:high @type:functional &gt; debería agregar una opción a un custom field tipo lista y recuperarla con GET" time="1.0406562">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-008].test.js" timestamp="2026-11-29T18:22:26.497Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="2.9231638">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-008].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-008] Verificar eliminación de una opción de un Custom Field tipo list mediante DELETE @priority:medium @type:functional &gt; debería eliminar una opción específica de un custom field tipo lista sin eliminar el campo padre" time="1.2652974">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-009].test.js" timestamp="2026-11-29T18:22:26.498Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="3.0536179">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-009].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-009] Verificar asignación y lectura de valor de Custom Field en una Card @priority:high @type:acceptance &gt; debería asignar un valor a un custom field en una card y verificarlo en customFieldItems" time="1.5914715">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-010].test.js" timestamp="2026-11-29T18:22:26.498Z" hostname="Andreina" tests="1" failures="0" errors="0" skipped="0" time="1.6157896">
+        <testcase classname="tests/custom-fields/[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-010].test.js" name="[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-010] Verificar rechazo al crear un Custom Field con un type inválido @priority:medium @type:negative &gt; debería retornar código de error 400 al enviar un tipo de dato no soportado por Trello" time="0.2514831">
+        </testcase>
+    </testsuite>
+</testsuites>
