@@ -30,5 +30,6 @@ Carpetas existentes:
 |---|---|---|
 | Alejandra Valenzuela | Lists | [`Alejandra Valenzuela/`](Alejandra%20Valenzuela/LAB5-HTML-REPORTS-LIST.md) |
 | Juan Peraza | Members | [`Juan Peraza/`](Juan%20Peraza/LAB5-HTML-REPORTS-MEMBERS.md) |
+| Andreina Olivares Cabrera | Custom Fields | [MR !28](https://gitlab.com/equipo38734546/equipo3-sqa3/-/merge_requests/28) (en revisión) |
 
 Cada integrante incorpora la carpeta de su feature en su propio MR.
