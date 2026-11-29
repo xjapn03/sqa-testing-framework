@@ -38,7 +38,6 @@ ct:run:
       - "src/Team 3/logs/"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_BRANCH == "feat/lab5-completion"
 
 ct:publish:
   stage: ct-publish
@@ -60,4 +59,3 @@ ct:publish:
     expire_in: 4 weeks
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_BRANCH == "feat/lab5-completion"
