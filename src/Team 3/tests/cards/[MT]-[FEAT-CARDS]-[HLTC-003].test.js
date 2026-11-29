@@ -15,7 +15,7 @@ const CARD_NAME = "QA Card With Label";
 const LABEL_NAME = `QA Label ${Date.now()}`;
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT vincule una nueva label a una tarjeta previamente creada @priority:medium @type:acceptance,functional`, { tags: ["acceptance", "functional", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado 
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let card;

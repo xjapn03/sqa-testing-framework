@@ -10,7 +10,7 @@ const EXPECTED_ERROR_STATUSES = [400];
 
 const requestManager = RequestManager.getInstance();
 
-describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al enviar un POST con parámetros obligatorios faltantes @priority:medium @type:functional", () => {
+describe("[AO]-[FEAT-CUSTOMFIELDS]-[HLTC-003] Verificar respuesta de error al enviar un POST con parámetros obligatorios faltantes @priority:medium @type:functional", { tags: ["functional", "regression"] }, () => {
   // 0.1 Precondición - Crear tablero
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
 

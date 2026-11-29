@@ -17,7 +17,7 @@ const INVALID_FILTER_PATTERN = /invalid value for filter/i;
 const HTTP_OK = 200;
 const HTTP_BAD_REQUEST = 400;
 
-describe(`${TEST_ID} Verificar el listado de backgrounds del miembro con filtros custom, default e inválido @priority:medium @type:functional`, () => {
+describe(`${TEST_ID} Verificar el listado de backgrounds del miembro con filtros custom, default e inválido @priority:medium @type:functional`, { tags: ["functional", "regression"] }, () => {
   let backgroundId;
 
   // Limpieza

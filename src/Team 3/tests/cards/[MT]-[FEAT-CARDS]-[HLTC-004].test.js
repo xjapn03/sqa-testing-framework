@@ -18,7 +18,7 @@ const CONTENT_TYPE_TEXT = "text/plain";
 const HTTP_OK = 200;
 const HTTP_BAD_REQUEST = 400;
 
-describe(`${TEST_ID} Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:negative,validation`, () => {
+describe(`${TEST_ID} Verificar que una petición POST no cree una tarjeta nueva si se omite el campo obligatorio idList @priority:high @type:negative,validation`, { tags: ["negative", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado 
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let list;

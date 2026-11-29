@@ -21,7 +21,7 @@ const HTTP_NOT_FOUND = 404;
 // Respuesta de Trello al borrar una tarjeta: {"limits":{}}
 const deleteResponseSchema = z.object({ limits: z.object({}) }).strict();
 
-describe(`${TEST_ID} Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que una petición DELETE elimine permanentemente la tarjeta del tablero @priority:high @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado (hook común).
   // Al borrar el tablero también se limpia la tarjeta si el test falla antes del DELETE.
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);

@@ -17,7 +17,7 @@ const CARD_NAME_UPDATED = `QA Updated Card ${Date.now()}`;
 const CARD_DESC_UPDATED = "Updated from Vitest";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que una petición PUT actualice el nombre y la descripción de una tarjeta @priority:high @type:acceptance`, { tags: ["acceptance", "regression"] }, () => {
   // Precondición y limpieza: tablero aislado (hook común)
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let list;

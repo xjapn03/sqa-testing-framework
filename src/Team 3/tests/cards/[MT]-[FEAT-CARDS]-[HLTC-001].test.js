@@ -16,7 +16,7 @@ const CARD_DESC = "Created from Vitest";
 const CARD_URL_FRAGMENT = "trello.com/c/";
 const HTTP_OK = 200;
 
-describe(`${TEST_ID} Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance`, () => {
+describe(`${TEST_ID} Verificar que una petición POST cree una tarjeta nueva en la lista @priority:high @type:acceptance`, { tags: ["acceptance", "smoke"] }, () => {
   // Precondición y limpieza: tablero aislado 
   const board = useTempBoard(TEST_ID, BOARD_NAME_PREFIX);
   let list;
