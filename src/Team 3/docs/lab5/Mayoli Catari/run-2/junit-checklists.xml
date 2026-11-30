@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="54.656774639">
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js" timestamp="2026-11-29T23:45:51.436Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="3.813960668">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-001].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-001] Verificar la creacion de una checklist dentro de una tarjeta @priority:high @type:acceptance &gt; crea una checklist y confirma que pertenece a la tarjeta" time="0.824255054">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js" timestamp="2026-11-29T23:45:51.441Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="5.227820675">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-002].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-002] Verificar que se agregue un elemento a una checklist @priority:high @type:acceptance &gt; agrega un check item y verifica que aparece en la checklist" time="1.031110204">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js" timestamp="2026-11-29T23:45:51.442Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="5.917446533">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-003].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-003] Verificar que un elemento quede marcado como completado @priority:high @type:acceptance &gt; marca un check item como completado y comprueba el cambio" time="0.701599729">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js" timestamp="2026-11-29T23:45:51.443Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="4.66628669">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-004].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-004] Verificar que se pueda renombrar una checklist @priority:high @type:acceptance &gt; cambia el nombre de una checklist y verifica el valor guardado" time="0.715934208">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js" timestamp="2026-11-29T23:45:51.444Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="5.607615474">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-005].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-005] Verificar que se elimine una checklist @priority:high @type:acceptance &gt; elimina la checklist y verifica que ya no se puede consultar" time="1.255770952">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js" timestamp="2026-11-29T23:45:51.445Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="4.691114556">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-006].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-006] Verificar que una tarjeta pueda contener varias checklists @priority:medium @type:functional &gt; crea una segunda checklist sin perder la primera" time="0.935953818">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js" timestamp="2026-11-29T23:45:51.449Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="4.650141295">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-007].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-007] Verificar que una checklist mantenga varios elementos @priority:medium @type:functional &gt; agrega un segundo elemento sin modificar el primero" time="0.722489098">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js" timestamp="2026-11-29T23:45:51.451Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="11.063547796">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-008].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-008] Verificar que un elemento completado vuelva al estado incompleto @priority:medium @type:functional &gt; marca un elemento completado como incompleto" time="0.919961566">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js" timestamp="2026-11-29T23:45:51.453Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="4.645945759">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-009].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-009] Verificar que se pueda renombrar un elemento de una checklist @priority:medium @type:functional &gt; renombra el check item y comprueba el nombre guardado" time="0.821702665">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js" timestamp="2026-11-29T23:45:51.455Z" hostname="university-NJx0MU" tests="1" failures="0" errors="0" skipped="0" time="4.372895193">
+        <testcase classname="tests/checklists/[MC]-[FEAT-CHECKLISTS]-[HLTC-010].test.js" name="[MC]-[FEAT-CHECKLISTS]-[HLTC-010] Verificar que una peticion POST sin idCard sea rechazada @priority:medium @type:negative &gt; rechaza crear una checklist sin idCard" time="0.817446382">
+        </testcase>
+    </testsuite>
+</testsuites>
