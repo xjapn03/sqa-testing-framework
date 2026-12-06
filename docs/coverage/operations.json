@@ -1,0 +1,679 @@
+{
+  "scope": "focused",
+  "total": 96,
+  "operations": [
+    {
+      "method": "POST",
+      "path": "boards",
+      "names": [
+        "Create a Board"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "boards/{id}",
+      "names": [
+        "Delete a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}",
+      "names": [
+        "Get a Board"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "boards/{id}",
+      "names": [
+        "Update a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/actions",
+      "names": [
+        "Get Actions of a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/boardStars",
+      "names": [
+        "Get boardStars on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/cards",
+      "names": [
+        "Get Cards on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/cards/{id}",
+      "names": [
+        "Get filtered Cards on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/checklists",
+      "names": [
+        "Get Checklists on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/customFields",
+      "names": [
+        "Get Custom Fields for Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/labels",
+      "names": [
+        "Get Labels on a Board"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "boards/{id}/labels",
+      "names": [
+        "Create a Label on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/lists",
+      "names": [
+        "Get Lists on a Board"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "boards/{id}/lists",
+      "names": [
+        "Create a List on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/lists/{id}",
+      "names": [
+        "Get filtered Lists on a Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "boards/{id}/members",
+      "names": [
+        "Get the Members of a Board"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "boards/{id}/members",
+      "names": [
+        "Invite Member to Board via email"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "boards/{id}/members/{id}",
+      "names": [
+        "Remove Member from Board"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "boards/{id}/members/{id}",
+      "names": [
+        "Add a Member to a Board"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "cards",
+      "names": [
+        "Create a new Card"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "cards/{id}",
+      "names": [
+        "Delete a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}",
+      "names": [
+        "Get a Card"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "cards/{id}",
+      "names": [
+        "Update a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/actions",
+      "names": [
+        "Get Actions on a Card"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "cards/{id}/actions/{id}/comments",
+      "names": [
+        "Delete a comment on a Card"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "cards/{id}/actions/{id}/comments",
+      "names": [
+        "Update Comment Action on a Card"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "cards/{id}/actions/comments",
+      "names": [
+        "Add a new comment to a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/board",
+      "names": [
+        "Get the Board the Card is on"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "cards/{id}/checkItem/{id}",
+      "names": [
+        "Delete checkItem on a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/checkItem/{id}",
+      "names": [
+        "Get checkItem on a Card"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "cards/{id}/checkItem/{id}",
+      "names": [
+        "Update a checkItem on a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/checkItemStates",
+      "names": [
+        "Get checkItems on a Card"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "cards/{id}/checklist/{id}/checkItem/{id}",
+      "names": [
+        "Update Checkitem on Checklist on Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/checklists",
+      "names": [
+        "Get Checklists on a Card"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "cards/{id}/checklists",
+      "names": [
+        "Create Checklist on a Card"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "cards/{id}/checklists/{id}",
+      "names": [
+        "Delete a Checklist on a Card"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "cards/{id}/customField/{id}/item",
+      "names": [
+        "Update Custom Field item on Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/customFieldItems",
+      "names": [
+        "Get Custom Field Items for a Card"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "cards/{id}/customFields",
+      "names": [
+        "Update Multiple Custom Field items on Card"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "cards/{id}/idLabels",
+      "names": [
+        "Add a Label to a Card"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "cards/{id}/idLabels/{id}",
+      "names": [
+        "Remove a Label from a Card"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "cards/{id}/idMembers",
+      "names": [
+        "Add a Member to a Card"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "cards/{id}/idMembers/{id}",
+      "names": [
+        "Remove a Member from a Card"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "cards/{id}/labels",
+      "names": [
+        "Create a new Label on a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/list",
+      "names": [
+        "Get the List of a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/members",
+      "names": [
+        "Get the Members of a Card"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "cards/{id}/pluginData",
+      "names": [
+        "Get pluginData on a Card"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "checklists",
+      "names": [
+        "Create a Checklist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "checklists/{id}",
+      "names": [
+        "Delete a Checklist"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "checklists/{id}",
+      "names": [
+        "Get a Checklist"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "checklists/{id}",
+      "names": [
+        "Update a Checklist"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "checklists/{id}/board",
+      "names": [
+        "Get the Board the Checklist is on"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "checklists/{id}/cards",
+      "names": [
+        "Get the Card a Checklist is on"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "checklists/{id}/checkItems",
+      "names": [
+        "Get Checkitems on a Checklist"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "checklists/{id}/checkItems",
+      "names": [
+        "Create Checkitem on Checklist"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "checklists/{id}/checkItems/{id}",
+      "names": [
+        "Delete Checkitem from Checklist"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "checklists/{id}/checkItems/{id}",
+      "names": [
+        "Get a Checkitem on a Checklist"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "customFields",
+      "names": [
+        "Create a new Custom Field on a Board"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "customFields/{id}",
+      "names": [
+        "Delete a Custom Field definition"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "customFields/{id}",
+      "names": [
+        "Get a Custom Field"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "customFields/{id}",
+      "names": [
+        "Update a Custom Field definition"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "customFields/{id}/options",
+      "names": [
+        "Get Options of Custom Field drop down"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "customFields/{id}/options",
+      "names": [
+        "Add Option to Custom Field dropdown"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "customFields/{id}/options/{id}",
+      "names": [
+        "Delete Option of Custom Field dropdown"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "customFields/{id}/options/{id}",
+      "names": [
+        "Get Option of Custom Field dropdown"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "labels",
+      "names": [
+        "Create a Label"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "labels/{id}",
+      "names": [
+        "Delete a Label"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "labels/{id}",
+      "names": [
+        "Get a Label"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "labels/{id}",
+      "names": [
+        "Update a Label"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "lists",
+      "names": [
+        "Create a new List"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "lists/{id}",
+      "names": [
+        "Get a List"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "lists/{id}",
+      "names": [
+        "Update a List"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "lists/{id}/actions",
+      "names": [
+        "Get Actions for a List"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "lists/{id}/archiveAllCards",
+      "names": [
+        "Archive all Cards in List"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "lists/{id}/board",
+      "names": [
+        "Get the Board a List is on"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "lists/{id}/cards",
+      "names": [
+        "Get Cards in a List"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "lists/{id}/closed",
+      "names": [
+        "Archive or unarchive a list"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "lists/{id}/idBoard",
+      "names": [
+        "Move List to Board"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "lists/{id}/moveAllCards",
+      "names": [
+        "Move all Cards in List"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}",
+      "names": [
+        "Get a Member"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "members/{id}",
+      "names": [
+        "Update a Member"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/actions",
+      "names": [
+        "Get a Member's Actions"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "members/{id}/avatar",
+      "names": [
+        "Create Avatar for Member"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/boardBackgrounds",
+      "names": [
+        "Get Member's custom Board backgrounds"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "members/{id}/boardBackgrounds",
+      "names": [
+        "Upload new boardBackground for Member"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "members/{id}/boardBackgrounds/{id}",
+      "names": [
+        "Delete a Member's custom Board background"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/boardBackgrounds/{id}",
+      "names": [
+        "Get a boardBackground of a Member"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "members/{id}/boardBackgrounds/{id}",
+      "names": [
+        "Update a Member's custom Board background"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/boards",
+      "names": [
+        "Get Boards that Member belongs to"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/boardStars",
+      "names": [
+        "Get a Member's boardStars"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "members/{id}/boardStars",
+      "names": [
+        "Create Star for Board"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "members/{id}/boardStars/{id}",
+      "names": [
+        "Delete Star for Board"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/boardStars/{id}",
+      "names": [
+        "Get a boardStar of Member"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "members/{id}/boardStars/{id}",
+      "names": [
+        "Update the position of a boardStar of Member"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "members/{id}/cards",
+      "names": [
+        "Get Cards the Member is on"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "members/{id}/oneTimeMessagesDismissed",
+      "names": [
+        "Dismiss a message for Member"
+      ]
+    }
+  ],
+  "source": "Trello REST API - coleccion oficial (trello.postman(1).json)"
+}

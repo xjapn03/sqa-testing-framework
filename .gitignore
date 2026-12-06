@@ -6,13 +6,13 @@ node_modules/
 .env.*
 !.env.example
 
-# Generated artifacts
-reports/
-logs/
-coverage/
-allure-results/
-allure-report/
-ct-artifacts/
+# Generated artifacts (root only)
+/coverage/
+/reports/
+/logs/
+/allure-results/
+/allure-report/
+/ct-artifacts/
 *.log
 
 # Temporary test files
