@@ -1,0 +1,65 @@
+name: Integration tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: Shard to run
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - "1/2"
+          - "2/2"
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Trello end-to-end suite
+    runs-on: ubuntu-latest
+    env:
+      TRELLO_KEY: ${{ secrets.TRELLO_KEY }}
+      TRELLO_TOKEN: ${{ secrets.TRELLO_TOKEN }}
+      TRELLO_ID_MEMBER: ${{ secrets.TRELLO_ID_MEMBER }}
+      FAIL_FAST: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate secrets
+        run: |
+          if [ -z "$TRELLO_KEY" ] || [ -z "$TRELLO_TOKEN" ]; then
+            echo "::error::Configure TRELLO_KEY and TRELLO_TOKEN repository secrets."
+            exit 1
+          fi
+
+      - name: Run integration suite
+        run: |
+          if [ "${{ inputs.shard }}" = "all" ]; then
+            npm run test:ci
+          else
+            npx vitest run --shard=${{ inputs.shard }}
+          fi
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-reports
+          path: |
+            reports/
+            logs/
+            allure-results/
+          if-no-files-found: ignore

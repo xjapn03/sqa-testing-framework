@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Generated artifacts
+reports/
+logs/
+coverage/
+allure-results/
+allure-report/
+ct-artifacts/
+*.log
+
+# Temporary test files
+tests/unit/tmp-*.test.js
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

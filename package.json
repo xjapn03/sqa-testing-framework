@@ -1,0 +1,74 @@
+{
+  "name": "trello-api-testing-framework",
+  "version": "1.0.0",
+  "description": "End-to-end API testing framework for the Trello REST API built with Vitest, Zod schema validation, soft assertions, coverage and CI/CD.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:report": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:ci": "vitest run",
+    "test:failfast": "vitest run --bail=1",
+    "test:no-failfast": "vitest run --bail=0",
+    "test:logger": "vitest run tests/unit/logger.test.js",
+    "test:cards": "vitest run \"tests/cards\"",
+    "test:checklists": "vitest run \"tests/checklists\"",
+    "test:customfields": "vitest run \"tests/custom-fields\"",
+    "test:lists": "vitest run \"tests/lists\"",
+    "test:members": "vitest run \"tests/members\"",
+    "test:tag": "vitest run --tagsFilter",
+    "test:smoke": "vitest run --tagsFilter smoke --passWithNoTests",
+    "test:regression": "vitest run --tagsFilter regression --passWithNoTests",
+    "test:functional": "vitest run --tagsFilter functional --passWithNoTests",
+    "test:negative": "vitest run --tagsFilter negative --passWithNoTests",
+    "test:acceptance": "vitest run --tagsFilter acceptance --passWithNoTests",
+    "lint": "eslint .",
+    "test:coverage": "vitest run --coverage --tagsFilter unit --passWithNoTests",
+    "coverage:api": "node scripts/api-coverage.js",
+    "ct:summary": "node scripts/ct-summary.js",
+    "merge:results": "node scripts/merge-results.js",
+    "demo:failfast": "node scripts/demo-fail-fast.js",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "keywords": [
+    "api-testing",
+    "automation",
+    "vitest",
+    "zod",
+    "schema-validation",
+    "trello",
+    "rest-api",
+    "qa",
+    "ci-cd",
+    "github-actions",
+    "allure"
+  ],
+  "author": "Juan Esteban Peraza Pinzón and contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xjapn03/sqa-testing-framework.git"
+  },
+  "homepage": "https://github.com/xjapn03/sqa-testing-framework#readme",
+  "bugs": {
+    "url": "https://github.com/xjapn03/sqa-testing-framework/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ky": "^2.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.0",
+    "allure": "^3.33.0",
+    "allure-vitest": "^3.15.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "vitest": "^5.1.0"
+  }
+}
